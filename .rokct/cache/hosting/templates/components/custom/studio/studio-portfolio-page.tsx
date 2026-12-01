@@ -110,9 +110,18 @@ export function StudioPortfolio({ fontClassName, portfolio: p }: { fontClassName
                       <p className="pf-tag">{s.tagline}</p>
                       {s.features.length > 0 ? (
                         <ul className="pf-feat">
-                          {s.features.map((f) => (
-                            <li key={f}>{f}</li>
-                          ))}
+                          {s.features.map((f, i) => (
+                <li key={f}>
+                  {f}
+                  {s.featureShots[i]?.length ? (
+                    <span className="pf-fshots">
+                      {s.featureShots[i].map((u) => (
+                        <img key={u} src={u} alt="" loading="lazy" />
+                      ))}
+                    </span>
+                  ) : null}
+                </li>
+              ))}
                         </ul>
                       ) : null}
                       {s.award ? <p className="pf-award">{s.award.label}{s.award.detail ? ` · ${s.award.detail}` : ""}</p> : null}
@@ -315,8 +324,17 @@ export function StudioPortfolioPrint({ fontClassName, portfolio: p }: { fontClas
           <p className="pp-tag">{s.tagline}</p>
           {s.features.length > 0 ? (
             <ul className="pp-feat">
-              {s.features.map((f) => (
-                <li key={f}>{f}</li>
+              {s.features.map((f, i) => (
+                <li key={f}>
+                  {f}
+                  {s.featureShots[i]?.length ? (
+                    <span className="pp-fshots">
+                      {s.featureShots[i].map((u) => (
+                        <img key={u} src={u} alt="" loading="lazy" />
+                      ))}
+                    </span>
+                  ) : null}
+                </li>
               ))}
             </ul>
           ) : null}
