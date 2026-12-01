@@ -198,6 +198,7 @@ export function parseSnapshotItem(raw: unknown): ShowcaseEntry | null {
   }
   if (out.logo) out.logo = { light: pic("logo-light") ?? out.logo.light, dark: pic("logo-dark") ?? out.logo.dark };
   out.apps = out.apps.map((a, i) => ({ ...a, phone: pic(`app-${i}`) ?? a.phone }));
+  out.featureShots = out.featureShots.map((row, i) => row.map((u, j) => pic(`feat-${i}-${j}`) ?? u));
   return out;
 }
 

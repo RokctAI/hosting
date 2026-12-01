@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.30.0
+
+* feat(portfolio): pictures beside a feature (Ray 2026-11-27). A showcase
+  card may add `feature_shots`, one list of up to 3 paths on its main branch
+  per feature line; the portfolio and its PDF draw them under that line, and
+  each version freezes them like the other pictures. First user: Sticks
+  "Ask before it acts" (invoice, contact change and plugin cards).
+
 ## 1.29.0
 
 * feat(portfolio): CORTEX tender portfolio (Ray 2026-11-21). `/portfolio`

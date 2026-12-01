@@ -174,6 +174,8 @@ interface ShowcaseCommon {
   apps: ShowcaseApp[];
   /** 1.27.0: what THIS client's work does beyond what every client gets (up to 6 lines); [] when none. */
   features: string[];
+  /** 1.30.0: pictures for each feature line (same order; up to 3 each), from the site repo's main branch; [] when none. */
+  featureShots: string[][];
   /** The site this page is served from (no out-link on its card); set by markOwnSite. */
   own?: boolean;
 }
@@ -381,6 +383,23 @@ export function showcaseFeatures(v: unknown): string[] {
   return out;
 }
 
+/** 1.30.0: a card's `feature_shots`, one list of up to 3 paths per feature line, kept on the site repo's main branch (curated with the card, e.g. .rokct/features/). */
+export function showcaseFeatureShots(v: unknown, count: number, repo: string): string[][] {
+  const branch = "main";
+  const out: string[][] = [];
+  const list = Array.isArray(v) ? v : [];
+  for (let i = 0; i < count; i++) {
+    const row = Array.isArray(list[i]) ? (list[i] as unknown[]) : [];
+    const pics: string[] = [];
+    for (const x of row) {
+      const p = shotPath(x);
+      if (p && pics.length < 3) pics.push(showcaseShotUrl(repo, branch, p));
+    }
+    out.push(pics);
+  }
+  return out;
+}
+
 export function parseShowcaseEntry(raw: unknown, fileName?: string): ShowcaseEntry | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const o = raw as Record<string, unknown>;
@@ -425,7 +444,8 @@ export function parseShowcaseEntry(raw: unknown, fileName?: string): ShowcaseEnt
   );
   const award = showcaseAward(o.award);
   const features = showcaseFeatures(o.features);
-  const common = { repo, name, kind, tagline, rank, services, logoBack, logo, award, apps, features };
+  const featureShots = showcaseFeatureShots(o.feature_shots, features.length, repo);
+  const common = { repo, name, kind, tagline, rank, services, logoBack, logo, award, apps, features, featureShots };
   if (!website) {
     if (!art) return null;
     return { ...common, website: false, url };
@@ -508,6 +528,7 @@ export const STUDIO_SHOWCASE_FALLBACK: ShowcaseSite[] = [
     award: null,
     apps: [],
     features: [],
+    featureShots: [],
     services: ["website", "logo"],
     website: true,
   },
@@ -525,6 +546,7 @@ export const STUDIO_SHOWCASE_FALLBACK: ShowcaseSite[] = [
     award: null,
     apps: [],
     features: [],
+    featureShots: [],
     services: ["website"],
     website: true,
   },
@@ -542,6 +564,7 @@ export const STUDIO_SHOWCASE_FALLBACK: ShowcaseSite[] = [
     award: null,
     apps: [],
     features: [],
+    featureShots: [],
     services: ["website"],
     website: true,
   },
