@@ -154,6 +154,7 @@ next-env.d.ts
 /app/opengraph-image.tsx
 /app/order/page.tsx
 /app/page.tsx
+/app/portfolio/download/route.ts
 /app/portfolio/page.tsx
 /app/portfolio/print/page.tsx
 /app/services/base/gateway-constants.ts
