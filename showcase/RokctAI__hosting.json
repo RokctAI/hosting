@@ -10,7 +10,7 @@
     "desktop": "latest/desktop-dark.webp",
     "phone": "latest/phone-dark.webp"
   },
-  "logo_back": "rokct",
+  "logo_back": null,
   "features": [
     "Brief taken on WhatsApp in ten questions",
     "Prices in rand, shown in the visitor's currency",
