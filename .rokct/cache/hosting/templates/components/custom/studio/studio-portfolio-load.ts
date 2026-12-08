@@ -24,6 +24,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import { PORTFOLIO_DIR, PORTFOLIO_MAX_BYTES, buildPortfolio, parsePrint, parseSnapshot, type Portfolio } from "./studio-portfolio";
+import { parseElements } from "./studio-portfolio-elements";
 import { loadShowcase } from "./studio-showcase-load";
 
 function readSmall(p: string): string | null {
@@ -46,9 +47,10 @@ export function loadPortfolio(root: string = process.cwd()): Portfolio {
       /* a broken print.json shows no print work */
     }
   }
-  const snap = parseSnapshot(readSmall(join(dir, "current.json")), print);
+  const elements = parseElements(readSmall(join(dir, "elements.json")));
+  const snap = parseSnapshot(readSmall(join(dir, "current.json")), print, elements);
   if (snap) return snap;
   console.warn("[studio] portfolio/current.json: missing or invalid; /portfolio shows the current cards unversioned");
   const { sites } = loadShowcase(root);
-  return buildPortfolio({ version: null, date: null, changes: [], sites, print });
+  return buildPortfolio({ version: null, date: null, changes: [], sites, print, elements });
 }

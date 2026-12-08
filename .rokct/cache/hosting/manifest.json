@@ -1,6 +1,7 @@
 {
   "name": "hosting_sdk",
-  "version": "1.30.3",
+  "version": "1.31.0",
+  "_comment_version_1_31_0": "1.31.0: the portfolio shows off our design and engineering (Ray 2026-12-08, \"everything here is intentional\"): each site is a landscape pair, the full site then its real elements taken apart with callouts, read from the shell's portfolio/elements.json (curated by us); shared capabilities get their own page; the PDF prints those pages in A4 landscape. Feature bullets are gone from site pages. Nothing to install by hand.",
   "_comment_version_1_30_3": "1.30.3: the portfolio Download PDF link is our own /portfolio/download route (no raw.githubusercontent.com address; Ray 2026-12-08). Nothing to install by hand.",
   "_comment_version_1_30_2": "1.30.2: built-in showcase cards use cortexagency.co and polaris.cortexagency.co (Ray 2026-12-08, domains moved). Nothing to install by hand.",
   "_comment_version_1_30_1": "1.30.1: hero separators render as real dots (no literal &nbsp;), and the header currency pill (R ZAR / $ USD) is back (Ray 2026-12-08). Nothing to install by hand.",
@@ -301,6 +302,14 @@
         {
           "from": "templates/components/custom/studio/studio-portfolio-page.tsx",
           "to": "components/custom/studio/studio-portfolio-page.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-elements.ts",
+          "to": "components/custom/studio/studio-portfolio-elements.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-spec.tsx",
+          "to": "components/custom/studio/studio-portfolio-spec.tsx"
         },
         {
           "from": "templates/components/custom/studio/studio-portfolio.css",

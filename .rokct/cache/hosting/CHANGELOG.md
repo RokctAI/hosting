@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.31.0
+
+* The portfolio shows off our design and engineering, not a list of sites
+  (Ray 2026-12-08: "this is where we show everything is intentional").
+  Each site is a landscape pair: the full site, then its real elements,
+  lifted from the live site and taken apart with callouts like a phone
+  launch (studio-portfolio-spec.tsx). The elements and callouts come from
+  the shell's `portfolio/elements.json`, curated by us
+  (studio-portfolio-elements.ts has the format and the rules: never the
+  same element on two sites unless the approach or use differs; a
+  capability many sites share gets its own page).
+* The PDF prints those pages in A4 landscape.
+* Heading: "Everything here is intentional." Feature bullets and feature
+  pictures are no longer drawn on site pages.
+
 ## 1.30.3
 
 * Download PDF on /portfolio links to /portfolio/download, which serves the
