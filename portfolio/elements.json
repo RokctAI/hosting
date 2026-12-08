@@ -1,0 +1,230 @@
+{
+  "_comment": "Curated by us (hosting_sdk 1.31.0 studio-portfolio-elements.ts). Pictures in portfolio/elements/, lifted from the live sites. Never the same element on two sites unless the approach or use differs (Ray 2026-12-08).",
+  "sites": {
+    "RokctAI/sticks-web": [
+      {
+        "title": "The approval card",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-approval.webp",
+        "w": 1120,
+        "h": 1370,
+        "callouts": [
+          {
+            "x": 0.14,
+            "y": 0.08,
+            "side": "L",
+            "title": "Type before content",
+            "line": "Read order runs from kind, to headline, to detail."
+          },
+          {
+            "x": 0.5,
+            "y": 0.33,
+            "side": "R",
+            "title": "Provenance chain",
+            "line": "Who asked, who did it and who decides, on every action."
+          },
+          {
+            "x": 0.3,
+            "y": 0.62,
+            "side": "L",
+            "title": "No summary layer",
+            "line": "The card shows the real message, so what you approve is what goes out."
+          },
+          {
+            "x": 0.4,
+            "y": 0.77,
+            "side": "R",
+            "title": "Human in the loop",
+            "line": "Nothing leaves until the owner answers."
+          },
+          {
+            "x": 0.5,
+            "y": 0.89,
+            "side": "L",
+            "title": "Thumb-zone actions",
+            "line": "Primary action full width, the two alternatives paired below."
+          }
+        ]
+      },
+      {
+        "title": "The live team feed",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-team.webp",
+        "w": 1200,
+        "h": 1226,
+        "callouts": [
+          {
+            "x": 0.9,
+            "y": 0.045,
+            "side": "R",
+            "title": "Live, labelled",
+            "line": "A live marker says the feed is moving, not a snapshot."
+          },
+          {
+            "x": 0.5,
+            "y": 0.2,
+            "side": "L",
+            "title": "State in a glance",
+            "line": "Each Stick's status in one word and one colour dot."
+          },
+          {
+            "x": 0.24,
+            "y": 0.61,
+            "side": "L",
+            "title": "Only what needs you",
+            "line": "Badges flag just the items waiting on the owner."
+          },
+          {
+            "x": 0.4,
+            "y": 0.97,
+            "side": "R",
+            "title": "Honest demo",
+            "line": "Says plainly that it shows the app's example team."
+          }
+        ]
+      }
+    ],
+    "RokctAI/polaris-web": [
+      {
+        "title": "The loan calculator",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-calculator.webp",
+        "w": 2320,
+        "h": 1264,
+        "callouts": [
+          {
+            "x": 0.18,
+            "y": 0.31,
+            "side": "L",
+            "title": "One slider, the legal range",
+            "line": "R500 to R8 000, the National Credit Act's short-term cap."
+          },
+          {
+            "x": 0.1,
+            "y": 0.5,
+            "side": "L",
+            "title": "Locked, with the reason",
+            "line": "Terms that can't be offered stay visible, locked, and say why."
+          },
+          {
+            "x": 0.1,
+            "y": 0.76,
+            "side": "L",
+            "title": "The law, drawn",
+            "line": "A bar measures the cost of credit against its legal maximum."
+          },
+          {
+            "x": 0.78,
+            "y": 0.69,
+            "side": "R",
+            "title": "Receipt before the offer",
+            "line": "Every fee line, VAT included, before anyone applies."
+          },
+          {
+            "x": 0.78,
+            "y": 0.84,
+            "side": "R",
+            "title": "The button states the amount",
+            "line": "Apply for R3 000, not just Apply."
+          }
+        ]
+      },
+      {
+        "title": "The loan tracker",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-tracker.webp",
+        "w": 582,
+        "h": 712,
+        "callouts": [
+          {
+            "x": 0.1,
+            "y": 0.2,
+            "side": "L",
+            "title": "Past, ticked",
+            "line": "Done steps get a tick, so progress reads at a glance."
+          },
+          {
+            "x": 0.1,
+            "y": 0.34,
+            "side": "R",
+            "title": "One amber now",
+            "line": "Exactly one step is current, and it says what happens next."
+          },
+          {
+            "x": 0.3,
+            "y": 0.84,
+            "side": "R",
+            "title": "No surprise at the end",
+            "line": "Even how it's collected is named up front."
+          }
+        ]
+      }
+    ],
+    "RokctAI/southriver-web": [
+      {
+        "title": "The pricing card",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/southriver-pricing.webp",
+        "w": 1136,
+        "h": 1110,
+        "callouts": [
+          {
+            "x": 0.25,
+            "y": 0.2,
+            "side": "L",
+            "title": "Display type as hero",
+            "line": "A heavy italic face carries the price, and everything else steps back."
+          },
+          {
+            "x": 0.78,
+            "y": 0.45,
+            "side": "R",
+            "title": "SVG, not a photo",
+            "line": "Zero image bytes, and the label can wear any client's name."
+          },
+          {
+            "x": 0.25,
+            "y": 0.54,
+            "side": "L",
+            "title": "Copy from data",
+            "line": "Every line is a template filled from one pricing file."
+          },
+          {
+            "x": 0.22,
+            "y": 0.89,
+            "side": "L",
+            "title": "Zero-backend ordering",
+            "line": "The order is written into a WhatsApp message, with no server to run."
+          }
+        ]
+      }
+    ],
+    "RokctAI/telephony-frontend": [
+      {
+        "title": "The phone menu",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/telephony-menu.webp",
+        "w": 580,
+        "h": 750,
+        "callouts": [
+          {
+            "x": 0.86,
+            "y": 0.06,
+            "side": "R",
+            "title": "Feature gating, shown",
+            "line": "Tells you which plan unlocks it."
+          },
+          {
+            "x": 0.5,
+            "y": 0.22,
+            "side": "L",
+            "title": "Real copy, not lorem",
+            "line": "The greeting a caller would actually hear."
+          },
+          {
+            "x": 0.5,
+            "y": 0.42,
+            "side": "R",
+            "title": "A choreographed demo",
+            "line": "Keys light up on a timer, so the product shows itself working."
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": []
+}
