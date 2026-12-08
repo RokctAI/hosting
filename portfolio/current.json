@@ -1,14 +1,10 @@
 {
-  "version": "2026.50",
+  "version": "2026.50-b",
   "date": "2026-12-08",
-  "previous": "2026.49",
+  "previous": "2026.50",
   "changes": [
-    "Updated Juvo Platforms",
-    "Updated Polaris",
-    "Updated South River",
-    "Updated Sticks",
-    "Updated Supacharge",
-    "Updated Rokct Telecom"
+    "Updated Cortex",
+    "Updated Sticks"
   ],
   "notes": [],
   "items": [
@@ -88,8 +84,8 @@
     },
     {
       "repo": "RokctAI/hosting",
-      "hash": "d7051c0afaf88f6675839f0c43ad721e86bcad6876bd80372ebe243467ff1cd2",
-      "since": "2026.49",
+      "hash": "3efb8010401ed94af9884bca8464bb68f7d45a703fd15567133b68d4d2a203df",
+      "since": "2026.50-b",
       "card": {
         "name": "Cortex",
         "kind": "Our own work",
@@ -102,7 +98,7 @@
           "desktop": "latest/desktop-dark.webp",
           "phone": "latest/phone-dark.webp"
         },
-        "logo_back": "rokct",
+        "logo_back": null,
         "features": [
           "Brief taken on WhatsApp in ten questions",
           "Prices in rand, shown in the visitor's currency",
@@ -110,8 +106,8 @@
         ]
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.49/rokctai__hosting-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.49/rokctai__hosting-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__hosting-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__hosting-phone.webp"
       }
     },
     {
@@ -209,8 +205,8 @@
     },
     {
       "repo": "RokctAI/sticks-web",
-      "hash": "4ece2dbe6bcb11515434973fe49c43ffc43960d8a5131aaf2e3acae0fbf3f600",
-      "since": "2026.50",
+      "hash": "9f85e165ae4dfb7b304e3bda7d514ef2e3880ecda036460891b9a6397aac17e0",
+      "since": "2026.50-b",
       "card": {
         "name": "Sticks",
         "kind": "AI employees",
@@ -247,12 +243,12 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-desktop.webp",
-        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-feat-1-0.png",
-        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-feat-1-1.png",
-        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-feat-1-2.png",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__sticks-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-desktop.webp",
+        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-feat-1-0.png",
+        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-feat-1-1.png",
+        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-feat-1-2.png",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__sticks-web-phone.webp"
       }
     },
     {
