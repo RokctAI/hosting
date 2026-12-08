@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.30.3
+
+* Download PDF on /portfolio links to /portfolio/download, which serves the
+  current version's PDF from the assets branch as an attachment, so no
+  raw.githubusercontent.com address shows (Ray 2026-12-08, "hide it like we
+  hide apk"). The page no longer carries the direct link.
+
 ## 1.30.2
 
 * The built-in showcase list (used only when the shell's showcase/ folder

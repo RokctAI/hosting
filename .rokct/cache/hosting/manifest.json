@@ -1,6 +1,7 @@
 {
   "name": "hosting_sdk",
-  "version": "1.30.2",
+  "version": "1.30.3",
+  "_comment_version_1_30_3": "1.30.3: the portfolio Download PDF link is our own /portfolio/download route (no raw.githubusercontent.com address; Ray 2026-12-08). Nothing to install by hand.",
   "_comment_version_1_30_2": "1.30.2: built-in showcase cards use cortexagency.co and polaris.cortexagency.co (Ray 2026-12-08, domains moved). Nothing to install by hand.",
   "_comment_version_1_30_1": "1.30.1: hero separators render as real dots (no literal &nbsp;), and the header currency pill (R ZAR / $ USD) is back (Ray 2026-12-08). Nothing to install by hand.",
   "_comment_version_1_30_0": "1.30.0: showcase cards may add feature_shots (up to 3 main-branch pictures per feature line); the portfolio and its PDF draw them under the line and each version freezes them. Nothing to install by hand.",
@@ -284,6 +285,10 @@
         {
           "from": "templates/app/portfolio/print/page.tsx",
           "to": "app/portfolio/print/page.tsx"
+        },
+        {
+          "from": "templates/app/portfolio/download/route.ts",
+          "to": "app/portfolio/download/route.ts"
         },
         {
           "from": "templates/components/custom/studio/studio-portfolio.ts",

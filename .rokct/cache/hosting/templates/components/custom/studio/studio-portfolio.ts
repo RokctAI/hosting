@@ -45,6 +45,23 @@ export const PORTFOLIO_PRINT_HREF = "/portfolio/print";
 export const PORTFOLIO_DIR = "portfolio";
 export const PORTFOLIO_MAX_BYTES = 512 * 1024;
 
+/**
+ * 1.30.3 (Ray 2026-12-08, "hide it like we hide apk"): the page links to our
+ * own route, which serves the current version's PDF from the assets branch,
+ * so no raw.githubusercontent.com address shows.
+ */
+export const PORTFOLIO_PDF_ROUTE = "/portfolio/download";
+
+/** The file name the PDF downloads as. */
+export function portfolioPdfName(version: string): string {
+  return `cortex-portfolio-${version}.pdf`;
+}
+
+/** Where the robot published a version's PDF; read on the server only. */
+export function portfolioPdfSource(version: string): string {
+  return `${PORTFOLIO_ASSETS_BASE}/${version}/${portfolioPdfName(version)}`;
+}
+
 /** Where the robot publishes each version's PDF (the registry's assets branch). */
 /** The bidder's registered details (CIPC). Only facts on record; nothing typed from memory.
  * These are ROKCT Intelligence's until CORTEX is registered separately (Ray 2026-11-21); swap here then. */
@@ -227,7 +244,7 @@ export function buildPortfolio(input: {
     apps,
     logos,
     print: input.print,
-    pdf: input.version ? `${PORTFOLIO_ASSETS_BASE}/${input.version}/cortex-portfolio-${input.version}.pdf` : null,
+    pdf: input.version ? PORTFOLIO_PDF_ROUTE : null,
   };
 }
 
