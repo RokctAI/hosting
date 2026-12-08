@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.30.2
+
+* The built-in showcase list (used only when the shell's showcase/ folder
+  gives no site) points at the new addresses: CORTEX at cortexagency.co and
+  Polaris at polaris.cortexagency.co (Ray 2026-12-08).
+
+## 1.30.1
+
+Ray 2026-12-08, on the live cortexagency.co.
+
+* The hero kicker and the phone line showed a literal "&nbsp;·&nbsp;": the
+  1.23 phrase-book pass wrapped the JSX entity in `tx("...")`, which turns it
+  into a plain string. The separator is now a real no-break space, dot,
+  no-break space.
+* The header currency pill (R ZAR / $ USD) is back, with the saved choice
+  and the IP default. Prices are still set and charged in rand; dollars are
+  the rand figure at the live rate. The footer keeps its one plain rate line.
+
 ## 1.30.0
 
 * feat(portfolio): pictures beside a feature (Ray 2026-11-27). A showcase

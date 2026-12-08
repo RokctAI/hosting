@@ -1,6 +1,8 @@
 {
   "name": "hosting_sdk",
-  "version": "1.30.0",
+  "version": "1.30.2",
+  "_comment_version_1_30_2": "1.30.2: built-in showcase cards use cortexagency.co and polaris.cortexagency.co (Ray 2026-12-08, domains moved). Nothing to install by hand.",
+  "_comment_version_1_30_1": "1.30.1: hero separators render as real dots (no literal &nbsp;), and the header currency pill (R ZAR / $ USD) is back (Ray 2026-12-08). Nothing to install by hand.",
   "_comment_version_1_30_0": "1.30.0: showcase cards may add feature_shots (up to 3 main-branch pictures per feature line); the portfolio and its PDF draw them under the line and each version freezes them. Nothing to install by hand.",
   "_comment_version_1_29_0": "1.29.0: CORTEX tender portfolio (Ray 2026-11-21): /portfolio and its A4 twin /portfolio/print, read from the shell's portfolio/ snapshot that shared-workflows portfolio-weekly.yml writes weekly and only on change, versioned, with a PDF; shared features shown once; websites, apps, brand and print in separate sections; showcase cards gain optional `features`. /work links to it. Nothing to install by hand.",
   "_comment_version_1_25_1": "1.25.1: landing sections rise and fade in as they scroll into view (CSS scroll-driven, no JS, off under reduced motion; Ray 2026-11-20 motion pass). Nothing to install.",

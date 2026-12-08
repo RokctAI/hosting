@@ -184,8 +184,8 @@ class TestListLoading(unittest.TestCase):
             self.assertEqual([s["name"] for s in r["sites"]], ["CORTEX", "Polaris", "Supacharge"], root)
             urls = {s["name"]: s["url"] for s in r["sites"]}
             self.assertEqual(urls, {
-                "CORTEX": "https://hosting-beta-one.vercel.app",
-                "Polaris": "https://polaris-web-nu.vercel.app",
+                "CORTEX": "https://cortexagency.co",
+                "Polaris": "https://polaris.cortexagency.co",
                 "Supacharge": "https://supacharge.school",
             })
 

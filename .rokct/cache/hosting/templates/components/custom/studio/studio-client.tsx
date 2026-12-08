@@ -61,11 +61,24 @@ import {
 } from "./studio-copy";
 
 import { tx } from "@/app/lib/i18n/phrases";
-// 1.21.2 (Ray): prices are shown in rand only; there is no currency toggle.
-// The context still carries the live rate, for the one plain rate line in
-// the footer (StudioRateLine).
-const CurrencyContext = createContext<{ cur: StudioCurrency; usdPerZar: number; live: boolean }>({
+const KEY = "rokct-cur";
+
+function readSaved(): StudioCurrency | null {
+  try {
+    const v = window.localStorage.getItem(KEY);
+    return v === "USD" || v === "ZAR" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+// 1.30.1 (Ray 2026-12-08): the header currency pill is back. Prices are set
+// and charged in rand; dollars are the rand figure at the live rate. One
+// context carries the chosen currency and the rate, so every price reads the
+// same figures.
+const CurrencyContext = createContext<{ cur: StudioCurrency; setCur: (c: StudioCurrency) => void; usdPerZar: number; live: boolean }>({
   cur: "ZAR",
+  setCur: () => {},
   usdPerZar: STUDIO_USD_PER_ZAR_FIXED,
   live: false,
 });
@@ -76,25 +89,37 @@ export function useStudioCurrency() {
 }
 
 export function StudioCurrencyProvider({ children }: { children: ReactNode }) {
+  const [cur, setState] = useState<StudioCurrency>("ZAR");
   const [rate, setRate] = useState({ usdPerZar: STUDIO_USD_PER_ZAR_FIXED, live: false });
   useEffect(() => {
-    // Our own route answers the server-fetched rate; on any failure the
-    // fixed rate stays. Prices stay in rand either way.
+    const saved = readSaved();
+    if (saved) setState(saved);
+    // Our own route answers the IP default and the server-fetched rate;
+    // on any failure the fixed rate and rand stay.
     let gone = false;
     fetch("/api/studio/currency")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { usdPerZar?: unknown; live?: unknown } | null) => {
+      .then((d: { cur?: unknown; usdPerZar?: unknown; live?: unknown } | null) => {
         if (gone || !d) return;
         if (typeof d.usdPerZar === "number" && Number.isFinite(d.usdPerZar) && d.usdPerZar > 0) {
           setRate({ usdPerZar: d.usdPerZar, live: d.live === true });
         }
+        if (!saved && (d.cur === "ZAR" || d.cur === "USD")) setState(d.cur);
       })
       .catch(() => {});
     return () => {
       gone = true;
     };
   }, []);
-  return <CurrencyContext.Provider value={{ cur: "ZAR", ...rate }}>{children}</CurrencyContext.Provider>;
+  const setCur = (c: StudioCurrency) => {
+    setState(c);
+    try {
+      window.localStorage.setItem(KEY, c);
+    } catch {
+      /* private window: the choice lasts this visit only */
+    }
+  };
+  return <CurrencyContext.Provider value={{ cur, setCur, ...rate }}>{children}</CurrencyContext.Provider>;
 }
 
 /** One price, in the visitor's currency (`main`, `from`) or the other one (`alt`, `about`). */
@@ -182,6 +207,7 @@ const STUDIO_AUTH_MENU = { login: "mnav-auth", signup: "mnav-auth" };
 export const STUDIO_HEADER_FOLD_DELAY_MS = 1500;
 
 export function StudioHeader({ base = "", current }: { base?: string; current?: string }) {
+  const { cur, setCur } = useContext(CurrencyContext);
   const { resolvedTheme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -225,6 +251,14 @@ export function StudioHeader({ base = "", current }: { base?: string; current?: 
           ))}
         </nav>
         <div className="hd-r">
+          <button
+            className="pill"
+            type="button"
+            aria-label={cur === "ZAR" ? tx("Switch currency, now showing rand") : tx("Switch currency, now showing dollars")}
+            onClick={() => setCur(cur === "ZAR" ? "USD" : "ZAR")}
+          >
+            <b>{cur === "ZAR" ? "R" : "$"}</b> {cur}
+          </button>
           <button
             className="pill ic"
             type="button"
