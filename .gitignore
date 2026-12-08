@@ -65,6 +65,7 @@ next-env.d.ts
 /app/(auth)/register/page.tsx
 /app/(auth)/register/register-view.tsx
 /app/(auth)/return-to.ts
+/app/(auth)/signup-source.ts
 /app/(auth)/tenant-host.ts
 /app/(auth)/tenant-link-database.ts
 /app/(auth)/tenant-link-single.ts
@@ -145,6 +146,7 @@ next-env.d.ts
 /app/lib/i18n/sdk/telemetry.json
 /app/lib/session.ts
 /app/lib/site-metadata.ts
+/app/link-workspace/page.tsx
 /app/llms.txt/route.ts
 /app/manager/layout.tsx
 /app/manager/page.tsx
@@ -246,6 +248,7 @@ next-env.d.ts
 /components/custom/legal/legal-doc.tsx
 /components/custom/legal/legal-frame.tsx
 /components/custom/legal/load-legal-doc.ts
+/components/custom/link-workspace-handoff.tsx
 /components/custom/menu-label.tsx
 /components/custom/nav/admin-nav.tsx
 /components/custom/nav/client-nav.tsx
@@ -316,8 +319,10 @@ next-env.d.ts
 /lib/actions/getSubscriptionPlans.ts
 /lib/drizzle/0000_faulty_black_crow.sql
 /lib/drizzle/0001_safe_mandarin.sql
+/lib/drizzle/0002_drop_chat_storage.sql
 /lib/drizzle/meta/0000_snapshot.json
 /lib/drizzle/meta/0001_snapshot.json
+/lib/drizzle/meta/0002_snapshot.json
 /lib/drizzle/meta/_journal.json
 /lib/site-data/generate.mjs
 /lib/site-data/generated.ts

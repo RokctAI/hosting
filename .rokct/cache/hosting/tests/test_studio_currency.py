@@ -158,9 +158,13 @@ class TestWiring(unittest.TestCase):
         self.assertNotIn("StudioCurrencyBar", home)
         client = read(CLIENT)
         self.assertNotIn("StudioCurrencyBar", client)
-        self.assertNotIn("setCur", client)
-        self.assertNotIn("Switch currency", client)
-        self.assertIn('cur: "ZAR"', client)
+        # 1.30.1 (Ray 2026-12-08): the header pill is back, and only there.
+        header = client.split("export function StudioHeader", 1)[1].split("export function StudioCopyNumber", 1)[0]
+        self.assertIn('onClick={() => setCur(cur === "ZAR" ? "USD" : "ZAR")}', header)
+        self.assertIn('window.localStorage.setItem(KEY, c);', client)
+
+    def test_hero_separator_is_not_a_literal_entity(self):
+        self.assertNotIn("nbsp", read(HOME))
 
 
 if __name__ == "__main__":

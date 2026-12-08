@@ -436,7 +436,7 @@ export function StudioHome({
               <p className="kick">
                 {H.kicker.map((k) => (
                   <Fragment key={k}>
-                    {tx(k)} {tx("&nbsp;·&nbsp;")}{" "}
+                    {tx(k)}{"\u00a0·\u00a0"}{" "}
                   </Fragment>
                 ))}
                 <StudioHeroCurrency />
@@ -461,7 +461,7 @@ export function StudioHome({
                     </a>
                   </div>
                   <p className="phone-line">
-                    <b className="num">{tx(STUDIO_WHATSAPP_DISPLAY)}</b> {tx("&nbsp;·&nbsp;")}{" "}{tx(H.hours)}
+                    <b className="num">{tx(STUDIO_WHATSAPP_DISPLAY)}</b>{"\u00a0·\u00a0"}{tx(H.hours)}
                   </p>
                 </div>
               </div>
