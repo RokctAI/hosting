@@ -31,6 +31,7 @@
 
 import { tx } from "@/app/lib/i18n/phrases";
 
+import { NO_ELEMENTS, type PortfolioElements } from "./studio-portfolio-elements";
 import {
   parseShowcaseEntry,
   sortShowcase,
@@ -93,8 +94,10 @@ export const PORTFOLIO_SHARED: readonly { title: string; line: string }[] = [
 export const PORTFOLIO_COPY = {
   title: "Portfolio",
   kicker: "CORTEX portfolio",
-  heading: "Real work for real clients.",
-  lede: "Websites, apps, brands and print we have made for clients, with what each one does.",
+  heading: "Everything here is intentional.",
+  lede: "Our clients' products, taken apart to show the thinking inside.",
+  elements: "Taken apart",
+  capability: "Built into every site",
   updated: "Last updated from live data on",
   version: "Version",
   pdf: "Download PDF",
@@ -163,6 +166,8 @@ export interface Portfolio {
   print: PortfolioPrintItem[];
   /** The version's PDF, once versioned. */
   pdf: string | null;
+  /** Our curated elements (portfolio/elements.json), shown after each site and on capability pages. */
+  elements: PortfolioElements;
 }
 
 function httpsUrl(v: unknown): string | null {
@@ -226,6 +231,7 @@ export function buildPortfolio(input: {
   changes: string[];
   sites: ShowcaseEntry[];
   print: PortfolioPrintItem[];
+  elements?: PortfolioElements;
 }): Portfolio {
   const sites = sortShowcase(input.sites);
   const websites = sites.filter((s): s is Extract<ShowcaseEntry, { website: true }> => s.website);
@@ -245,11 +251,16 @@ export function buildPortfolio(input: {
     logos,
     print: input.print,
     pdf: input.version ? PORTFOLIO_PDF_ROUTE : null,
+    elements: input.elements ?? NO_ELEMENTS,
   };
 }
 
 /** Parses portfolio/current.json's text; null when it is missing or wrong. */
-export function parseSnapshot(text: string | null, print: PortfolioPrintItem[]): Portfolio | null {
+export function parseSnapshot(
+  text: string | null,
+  print: PortfolioPrintItem[],
+  elements: PortfolioElements = NO_ELEMENTS,
+): Portfolio | null {
   if (!text) return null;
   let raw: unknown;
   try {
@@ -265,7 +276,7 @@ export function parseSnapshot(text: string | null, print: PortfolioPrintItem[]):
   const sites = o.items.map(parseSnapshotItem).filter((s): s is ShowcaseEntry => s !== null);
   const changes = Array.isArray(o.changes) ? o.changes.map((c) => line(c, 120)).filter((c): c is string => !!c) : [];
   const snapPrint = parsePrint(o.print);
-  return buildPortfolio({ version, date, changes, sites, print: snapPrint.length ? snapPrint : print });
+  return buildPortfolio({ version, date, changes, sites, print: snapPrint.length ? snapPrint : print, elements });
 }
 
 /** "22 November 2026" from "2026-11-22" (month name through tx, so Afrikaans readers get theirs). */

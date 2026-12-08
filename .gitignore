@@ -291,8 +291,10 @@ next-env.d.ts
 /components/custom/studio/studio-pay-qr.ts
 /components/custom/studio/studio-pay.ts
 /components/custom/studio/studio-payfast.ts
+/components/custom/studio/studio-portfolio-elements.ts
 /components/custom/studio/studio-portfolio-load.ts
 /components/custom/studio/studio-portfolio-page.tsx
+/components/custom/studio/studio-portfolio-spec.tsx
 /components/custom/studio/studio-portfolio.css
 /components/custom/studio/studio-portfolio.ts
 /components/custom/studio/studio-rates.ts
