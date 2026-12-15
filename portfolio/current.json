@@ -1,9 +1,11 @@
 {
-  "version": "2026.50-c",
-  "date": "2026-12-08",
-  "previous": "2026.50-b",
+  "version": "2026.51",
+  "date": "2026-12-15",
+  "previous": "2026.50-c",
   "changes": [
-    "Updated Sticks"
+    "Updated Polaris",
+    "Updated Sticks",
+    "Updated Supacharge"
   ],
   "notes": [],
   "items": [
@@ -139,8 +141,8 @@
     },
     {
       "repo": "RokctAI/polaris-web",
-      "hash": "934824357d8d78d9d49acdd8b84f7ba906fb2badce66a70b6106a8fe0bf11146",
-      "since": "2026.50",
+      "hash": "679b51af7c0a127d4545e83681b6787e36861400c2e516adfa4316a236be4620",
+      "since": "2026.51",
       "card": {
         "name": "Polaris",
         "kind": "Lender",
@@ -169,9 +171,9 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__polaris-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__polaris-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__polaris-web-phone.webp"
       }
     },
     {
@@ -204,8 +206,8 @@
     },
     {
       "repo": "RokctAI/sticks-web",
-      "hash": "021c2671322d245431b5ad04595e092bf1b0ba9b86b7742d240bb4a51bf46abf",
-      "since": "2026.50-c",
+      "hash": "7ee3d91dc91ba02953527abe52fcf94e63a16226773fae51491bf893a33d326a",
+      "since": "2026.51",
       "card": {
         "name": "Sticks",
         "kind": "AI employees",
@@ -242,18 +244,18 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-desktop.webp",
-        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-0.png",
-        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-1.png",
-        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-2.png",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-desktop.webp",
+        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-feat-1-0.png",
+        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-feat-1-1.png",
+        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-feat-1-2.png",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__sticks-web-phone.webp"
       }
     },
     {
       "repo": "RokctAI/supacharge-web",
-      "hash": "57a7ce9d0483864ebfde5fc8dad5a3822e993c33393a23168c287d6ce6932ccf",
-      "since": "2026.50",
+      "hash": "597c46acbfef5b5c29d6e543e1f438cc544304e498fa6a6d674ef667da68743c",
+      "since": "2026.51",
       "card": {
         "name": "Supacharge",
         "kind": "Learning app",
@@ -286,9 +288,9 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__supacharge-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__supacharge-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.51/rokctai__supacharge-web-phone.webp"
       }
     },
     {
