@@ -209,8 +209,6 @@ next-env.d.ts
 /components/custom/header.tsx
 /components/custom/hero-view.tsx
 /components/custom/hero.tsx
-/components/custom/hosting-features-section.tsx
-/components/custom/hosting-pricing-section.tsx
 /components/custom/install-offer.tsx
 /components/custom/landing-content.tsx
 /components/custom/landing/back-to-top-style.ts
@@ -226,14 +224,11 @@ next-env.d.ts
 /components/custom/landing/hero-sections.ts
 /components/custom/landing/hosting-back-to-top.ts
 /components/custom/landing/hosting-header-menu.ts
-/components/custom/landing/hosting-hero-copy.ts
-/components/custom/landing/hosting-hero-form.tsx
-/components/custom/landing/hosting-page-sections.ts
-/components/custom/landing/hosting-plans-query.ts
 /components/custom/landing/hosting-site-metadata.ts
 /components/custom/landing/install-offer.ts
 /components/custom/landing/landing-config.ts
 /components/custom/landing/landing-page.ts
+/components/custom/landing/landing-redirect.ts
 /components/custom/landing/legal-links.ts
 /components/custom/landing/network-sites.ts
 /components/custom/landing/network-strip.ts
@@ -255,6 +250,7 @@ next-env.d.ts
 /components/custom/nav/client-nav.tsx
 /components/custom/nav/nav-user.tsx
 /components/custom/nav/rpanel-nav.tsx
+/components/custom/nav/sdk-access.ts
 /components/custom/nav/team-switcher.tsx
 /components/custom/network-strip.tsx
 /components/custom/paas-login.tsx
