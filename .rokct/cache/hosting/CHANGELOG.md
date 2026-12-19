@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.32.0
+
+* /landing sends visitors to the studio home page (Ray 2026-12-19: "you
+  can remove it"). It sold the Hosting Basic, Pro and Enterprise plans,
+  which were dropped. Uses base_sdk 1.75.0's landing-redirect registry
+  (needs base_sdk >= 1.75.0). The storefront's landing sections and their
+  copy are removed; the header menu, site metadata and back-to-top style
+  stay for the studio. Built by Claude Duet.
+
 ## 1.31.0
 
 * The portfolio shows off our design and engineering, not a list of sites

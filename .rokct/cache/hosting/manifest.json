@@ -1,6 +1,7 @@
 {
   "name": "hosting_sdk",
-  "version": "1.31.0",
+  "version": "1.32.0",
+  "_comment_version_1_32_0": "1.31.0 -> 1.32.0 (built by Claude Duet, 2026-12-19; Ray: \"you can remove it\", on cortexagency.co/landing): /landing sold the Hosting Basic, Pro and Enterprise plans Ray dropped. It now sends visitors to the studio home page through base_sdk 1.75.0's landing-redirect registry (needs base_sdk >= 1.75.0). The storefront's landing sections and their copy are removed: hosting-features-section, hosting-pricing-section, landing/hosting-page-sections, hosting-hero-copy, hosting-hero-form and hosting-plans-query. The header menu, site metadata and back-to-top style stay (the studio uses them).",
   "_comment_version_1_31_0": "1.31.0: the portfolio shows off our design and engineering (Ray 2026-12-08, \"everything here is intentional\"): each site is a landscape pair, the full site then its real elements taken apart with callouts, read from the shell's portfolio/elements.json (curated by us); shared capabilities get their own page; the PDF prints those pages in A4 landscape. Feature bullets are gone from site pages. Nothing to install by hand.",
   "_comment_version_1_30_3": "1.30.3: the portfolio Download PDF link is our own /portfolio/download route (no raw.githubusercontent.com address; Ray 2026-12-08). Nothing to install by hand.",
   "_comment_version_1_30_2": "1.30.2: built-in showcase cards use cortexagency.co and polaris.cortexagency.co (Ray 2026-12-08, domains moved). Nothing to install by hand.",
@@ -188,26 +189,6 @@
           "to": "public/studio/lift"
         },
         {
-          "from": "templates/components/custom/landing/hosting-page-sections.ts",
-          "to": "components/custom/landing/hosting-page-sections.ts"
-        },
-        {
-          "from": "templates/components/custom/hosting-features-section.tsx",
-          "to": "components/custom/hosting-features-section.tsx"
-        },
-        {
-          "from": "templates/components/custom/hosting-pricing-section.tsx",
-          "to": "components/custom/hosting-pricing-section.tsx"
-        },
-        {
-          "from": "templates/components/custom/landing/hosting-hero-copy.ts",
-          "to": "components/custom/landing/hosting-hero-copy.ts"
-        },
-        {
-          "from": "templates/components/custom/landing/hosting-hero-form.tsx",
-          "to": "components/custom/landing/hosting-hero-form.tsx"
-        },
-        {
           "from": "templates/components/custom/landing/hosting-header-menu.ts",
           "to": "components/custom/landing/hosting-header-menu.ts"
         },
@@ -218,10 +199,6 @@
         {
           "from": "templates/components/custom/landing/hosting-back-to-top.ts",
           "to": "components/custom/landing/hosting-back-to-top.ts"
-        },
-        {
-          "from": "templates/components/custom/landing/hosting-plans-query.ts",
-          "to": "components/custom/landing/hosting-plans-query.ts"
         },
         {
           "from": "templates/rpanel/app/handson/control/rpanel",
@@ -329,26 +306,6 @@
       },
       "integrations": [
         {
-          "target": "components/custom/landing/hero-copy.ts",
-          "placeholder": "// @rokct-sdk-hero-copy-start",
-          "replacement": "  { id: \"hosting-hero-copy\", load: () => import(\"@/components/custom/landing/hosting-hero-copy\") },"
-        },
-        {
-          "target": "components/custom/landing/hero-form.ts",
-          "placeholder": "// @rokct-sdk-hero-form-start",
-          "replacement": "  { id: \"hosting-hero-form\", load: () => import(\"@/components/custom/landing/hosting-hero-form\") },"
-        },
-        {
-          "target": "components/custom/landing/page-sections.ts",
-          "placeholder": "// @rokct-sdk-page-sections-start",
-          "replacement": "  { id: \"hosting-features-section\", load: () => import(\"@/components/custom/hosting-features-section\") },"
-        },
-        {
-          "target": "components/custom/landing/page-sections.ts",
-          "placeholder": "// @rokct-sdk-page-sections-start",
-          "replacement": "  { id: \"hosting-pricing-section\", load: () => import(\"@/components/custom/hosting-pricing-section\") },"
-        },
-        {
           "target": "components/custom/landing/header-menu.ts",
           "placeholder": "// @rokct-sdk-header-menu-start",
           "replacement": "  { id: \"hosting-header-menu\", load: () => import(\"@/components/custom/landing/hosting-header-menu\") },"
@@ -362,11 +319,6 @@
           "target": "components/custom/landing/back-to-top-style.ts",
           "placeholder": "// @rokct-sdk-back-to-top-style-start",
           "replacement": "  { id: \"hosting-back-to-top\", load: () => import(\"@/components/custom/landing/hosting-back-to-top\") },"
-        },
-        {
-          "target": "components/custom/landing/plans-query.ts",
-          "placeholder": "// @rokct-sdk-plans-query-start",
-          "replacement": "  { id: \"hosting-plans\", load: () => import(\"@/components/custom/landing/hosting-plans-query\") },"
         },
         {
           "target": "components/custom/nav/rpanel-nav.tsx",
@@ -402,6 +354,11 @@
           "target": "components/custom/nav/rpanel-nav.tsx",
           "placeholder": "// @rokct-sdk-control-nav-start",
           "replacement": "  {\n    title: \"Cron Jobs\",\n    href: \"/handson/control/rpanel/cron\",\n    icon: RiTimeLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/landing/landing-redirect.ts",
+          "placeholder": "// @rokct-sdk-landing-redirect-start",
+          "replacement": "  { id: \"hosting-landing-redirect\", to: \"/\" },"
         }
       ],
       "requires": [
@@ -436,7 +393,8 @@
         "components/ui/scroll-area.tsx",
         "components/ui/select.tsx",
         "components/ui/table.tsx",
-        "components/ui/tabs.tsx"
+        "components/ui/tabs.tsx",
+        "components/custom/landing/landing-redirect.ts"
       ]
     }
   },
@@ -460,6 +418,7 @@
     "components/custom/flip-card.tsx": "installed by base_sdk >= 1.58.0 (FlipCard, the tutor-card flip lms_sdk drew as LmsFlipCard, moved to base so every shell shares it; the studio portfolio card turns over to its logo process with it, layout=\"stack\"). hosting_sdk 1.8.0 therefore needs base_sdk >= 1.58.0",
     "app/services/control/base.ts": "shipped by this SDK for the hosting shell (in rokctapp the file is host-owned). Same ControlBaseService / routeControlCmd surface as RokctAI_frontend's copy, but over base_sdk's platformCall pinned to the control site (NEXT_PUBLIC_FRAPPE_URL or ROKCT_BASE_URL), because the hosting shell has no app/lib/gateway-rpc.ts and its getControlClient() returns a { app, call } adapter rather than a FrappeApp.",
     "components/custom/header-auth-slot.tsx": "installed by base_sdk >= 1.60.0 (HeaderAuthSlot: the header's Log in / Sign up slot, filled by the SDK that owns sign-in - auth_sdk >= 1.11.0 - and empty without one). StudioHeader renders it on the bar (.hd-r, before WhatsApp us) and at the end of the phone menu (.mnav) with the studio's own classes (Ray, 2026-11-01: sites that compose auth_sdk show Log in / Sign up in the header). hosting_sdk 1.16.0 therefore needs base_sdk >= 1.60.0",
-    "studio order flow": "Since 1.18.0: /order (app/order/page.tsx, components/custom/studio/studio-order-page.tsx and studio-order-form.tsx) posts the studio order form to app/api/studio/order/route.ts, which checks it on the server (studio-order.ts: fields, Terms, a simple per-instance rate limit), builds the order and the client acknowledgement (studio-order-mail.ts) and sends both over SMTP through our own mail VPS with nodemailer (studio-order-send.ts; no Rokct SDK carried a mail helper, so nodemailer and @types/nodemailer are this SDK's npm deps; no third-party mail API). Settings are environment variables only (studio-order-config.ts): SMTP_HOST (default mail.rokct.ai), SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, STUDIO_MAIL_FROM and the optional STUDIO_ORDERS_EMAIL override. The orders address is orders@<the host the site is served on, without www.>, worked out per request; *.vercel.app, localhost and IP hosts fall back to orders@rokct.ai. Without SMTP_USER and SMTP_PASS the form answers 503 with a plain message and a WhatsApp button; it never crashes. Since 1.19.0 the form is a five-step stepper with a live price read only from studio-copy.ts (STUDIO_PRICE_ROWS, STUDIO_DEAL_ZAR, STUDIO_ADDONS); after the order email it can send the browser to PayFast with a plain form POST (studio-pay.ts, the only gateway code; NEXT_PUBLIC_PAYFAST_MERCHANT_ID, NEXT_PUBLIC_PAYFAST_MERCHANT_KEY, NEXT_PUBLIC_PAYFAST_SANDBOX; empty id or key hides the pay button). Since 1.22.0: /startups (app/startups/page.tsx) renders the same StudioOrder form with startup copy; the form posts source=order|startups, the email states the page, and PayFast returns the client to the page the order was placed on (STUDIO_PAY_RETURN_PATHS allowlist, /order otherwise)."
+    "studio order flow": "Since 1.18.0: /order (app/order/page.tsx, components/custom/studio/studio-order-page.tsx and studio-order-form.tsx) posts the studio order form to app/api/studio/order/route.ts, which checks it on the server (studio-order.ts: fields, Terms, a simple per-instance rate limit), builds the order and the client acknowledgement (studio-order-mail.ts) and sends both over SMTP through our own mail VPS with nodemailer (studio-order-send.ts; no Rokct SDK carried a mail helper, so nodemailer and @types/nodemailer are this SDK's npm deps; no third-party mail API). Settings are environment variables only (studio-order-config.ts): SMTP_HOST (default mail.rokct.ai), SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, STUDIO_MAIL_FROM and the optional STUDIO_ORDERS_EMAIL override. The orders address is orders@<the host the site is served on, without www.>, worked out per request; *.vercel.app, localhost and IP hosts fall back to orders@rokct.ai. Without SMTP_USER and SMTP_PASS the form answers 503 with a plain message and a WhatsApp button; it never crashes. Since 1.19.0 the form is a five-step stepper with a live price read only from studio-copy.ts (STUDIO_PRICE_ROWS, STUDIO_DEAL_ZAR, STUDIO_ADDONS); after the order email it can send the browser to PayFast with a plain form POST (studio-pay.ts, the only gateway code; NEXT_PUBLIC_PAYFAST_MERCHANT_ID, NEXT_PUBLIC_PAYFAST_MERCHANT_KEY, NEXT_PUBLIC_PAYFAST_SANDBOX; empty id or key hides the pay button). Since 1.22.0: /startups (app/startups/page.tsx) renders the same StudioOrder form with startup copy; the form posts source=order|startups, the email states the page, and PayFast returns the client to the page the order was placed on (STUDIO_PAY_RETURN_PATHS allowlist, /order otherwise).",
+    "components/custom/landing/landing-redirect.ts": "installed by base_sdk >= 1.75.0 (the landing-redirect registry the hosting-landing-redirect integration targets: /landing goes to the studio home)"
   }
 }
