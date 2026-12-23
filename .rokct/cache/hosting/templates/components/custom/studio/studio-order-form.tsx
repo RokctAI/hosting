@@ -49,7 +49,7 @@ import {
   RiMailSendLine,
   RiShieldCheckLine,
 } from "@remixicon/react";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { useStudioCurrency } from "./studio-client";
 import { StudioColourPicker } from "./studio-colour-picker";
@@ -83,7 +83,6 @@ import {
   studioDomainEnding,
   type StudioDomainCheck,
   type StudioOrderField,
-  type StudioOrderTerm,
 } from "./studio-order";
 import { STUDIO_BANK, STUDIO_PAY_API, STUDIO_PAY_COPY, type StudioPayReturnPath } from "./studio-pay";
 
@@ -449,7 +448,8 @@ export function StudioOrderForm({
   pay = { card: false },
   path = "/order",
 }: {
-  terms: StudioOrderTerm[];
+  /** The terms, their words drawn by the page: an email address in them is hidden from bots (1.34.0). */
+  terms: { b: string; t: ReactNode }[];
   promise: string;
   pay?: StudioOrderPayOptions;
   /** The page the form is on (/order or /startups); sent with the order so the email and the card return agree. */

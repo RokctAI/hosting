@@ -210,6 +210,7 @@ next-env.d.ts
 /components/custom/cortex-auth/cortex-auth-copy.ts
 /components/custom/cortex-auth/cortex-auth.css
 /components/custom/download-buttons.tsx
+/components/custom/email-text.tsx
 /components/custom/flip-card.tsx
 /components/custom/footer-chrome.tsx
 /components/custom/header-auth-slot.tsx
@@ -217,6 +218,7 @@ next-env.d.ts
 /components/custom/header.tsx
 /components/custom/hero-view.tsx
 /components/custom/hero.tsx
+/components/custom/hidden-email.client.tsx
 /components/custom/install-offer.tsx
 /components/custom/landing-content.tsx
 /components/custom/landing/back-to-top-style.ts
@@ -230,6 +232,7 @@ next-env.d.ts
 /components/custom/landing/hero-copy.ts
 /components/custom/landing/hero-form.ts
 /components/custom/landing/hero-sections.ts
+/components/custom/landing/hidden-email.ts
 /components/custom/landing/hosting-back-to-top.ts
 /components/custom/landing/hosting-header-menu.ts
 /components/custom/landing/hosting-site-metadata.ts
