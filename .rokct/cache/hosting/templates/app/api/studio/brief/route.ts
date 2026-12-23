@@ -25,7 +25,7 @@ import {
   studioIntakeMessage,
   type StudioAddonId,
 } from "@/components/custom/studio/studio-copy";
-import { createStudioRateLimiter } from "@/components/custom/studio/studio-order";
+import { STUDIO_EMAIL, createStudioRateLimiter, studioMayThank } from "@/components/custom/studio/studio-order";
 import { studioMailConfig, studioRequestHost } from "@/components/custom/studio/studio-order-config";
 import { buildStudioBriefMails } from "@/components/custom/studio/studio-order-mail";
 import { sendStudioOrderMails } from "@/components/custom/studio/studio-order-send";
@@ -35,7 +35,6 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 const limiter = createStudioRateLimiter();
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const E = STUDIO_INTAKE_FORM.errors;
 
 function reply(status: number, body: Record<string, unknown>): Response {
@@ -63,7 +62,7 @@ export async function POST(request: Request): Promise<Response> {
     const name = str(body.name, 120);
     const email = str(body.email, 200);
     const phone = str(body.phone, 40);
-    if (!name || !EMAIL.test(email)) return reply(400, { ok: false, code: "invalid", message: E.contact });
+    if (!name || !STUDIO_EMAIL.test(email)) return reply(400, { ok: false, code: "invalid", message: E.contact });
 
     const known = STUDIO_INTAKE_FORM.addons.items.map((a) => a.id);
     const addons = (Array.isArray(body.addons) ? body.addons : []).filter((a): a is StudioAddonId => known.includes(a as StudioAddonId));
@@ -76,7 +75,7 @@ export async function POST(request: Request): Promise<Response> {
     }
     const d = new Date();
     const ref = `BR-${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
-    const sent = await sendStudioOrderMails(cfg, buildStudioBriefMails({ name, email, phone, message }, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref));
+    const sent = await sendStudioOrderMails(cfg, buildStudioBriefMails({ name, email, phone, message }, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, studioMayThank(email)));
     if (!sent.ok) return reply(502, { ok: false, code: "send_failed", message: E.failed });
     return reply(200, { ok: true, ref, ack: sent.ack });
   } catch (err) {

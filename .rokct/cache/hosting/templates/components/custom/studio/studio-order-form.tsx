@@ -170,7 +170,7 @@ export const STUDIO_ORDER_STEPS = [
   { title: "Package", lede: "Pick what you are ordering. Prices are once-off, in rand." },
   { title: "Add-ons", lede: "Add what you need. The total updates as you go." },
   { title: "Your business", lede: "Only the starred answers are needed. We fill any gap sensibly and show you in the render." },
-  { title: "Contact", lede: "Where we send your brief, your copy and the terms." },
+  { title: "Contact", lede: "Where we send your brief, your reference and the terms." },
   { title: "Review", lede: "Check your order and accept the terms. Then we email your order and you pay." },
   { title: "Pay", lede: "" },
 ] as const;

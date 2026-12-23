@@ -23,6 +23,7 @@
 
 import { studioOrderZar } from "@/components/custom/studio/studio-copy";
 import { STUDIO_PAY_COPY, studioPayRef, studioPayReturnPath } from "@/components/custom/studio/studio-pay";
+import { studioRequestOrigin } from "@/components/custom/studio/studio-order-config";
 import { studioPayfastConfig, studioPayfastSigned } from "@/components/custom/studio/studio-payfast";
 
 export const runtime = "nodejs";
@@ -38,7 +39,7 @@ function esc(s: string): string {
 // add-ons.
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  return payPage(url.origin, (k) => url.searchParams.get(k) ?? "", false);
+  return payPage(studioRequestOrigin(request.headers, url.origin), (k) => url.searchParams.get(k) ?? "", false);
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -48,7 +49,7 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return Response.json({ ok: false, code: "invalid", message: "Bad request." }, { status: 400 });
   }
-  const origin = new URL(request.url).origin;
+  const origin = studioRequestOrigin(request.headers, new URL(request.url).origin);
   return payPage(origin, (k) => String(form.get(k) ?? ""), true);
 }
 

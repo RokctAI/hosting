@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.33.0
+
+* The thank-you emails of the order form, the brief form and a card payment
+  hold nothing a visitor typed but a name that is only a name (agent queue
+  item 791). Nobody checks that the typed address is the sender's own, so a
+  stranger could have CORTEX email anybody words and links of theirs. Our
+  team's email still holds every answer and file. The thank-you now names
+  the package, add-ons, prices, the number of files, the terms and how to pay,
+  and says what to do when somebody else typed your address.
+* One inbox gets three thank-you emails an hour at most, over both forms.
+  Every order still reaches our team, and their email says when no thank-you
+  went out.
+* The orders address, the From line and the address shown on /order,
+  /startups and /terms follow the Host header only. x-forwarded-host, which
+  any visitor can send, is no longer read.
+* The card link in the email and PayFast's return, cancel and notify
+  addresses name the site. Behind our own web server Next's request.url reads
+  https://localhost:3000, so they pointed there.
+* The brief form takes one plain email address, like the order form.
+* Words on the order form that promised "a copy" now say what is sent.
+  Afrikaans is machine-drafted.
+
 ## 1.32.0
 
 * /landing sends visitors to the studio home page (Ray 2026-12-19: "you

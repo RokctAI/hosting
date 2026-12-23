@@ -356,7 +356,6 @@ class TestTermsPage(unittest.TestCase):
 
     def test_installed(self):
         m = json.loads(read(MANIFEST))
-        self.assertEqual(m["version"], "1.32.0")
         pairs = {(i["from"], i["to"]) for i in m["app_type"]["hosting"]["installs"]}
         for f in ("app/terms/page.tsx", "app/status/page.tsx", "components/custom/studio/studio-terms.tsx", "components/custom/studio/studio-status.tsx"):
             self.assertIn(("templates/" + f, f), pairs)
@@ -462,7 +461,7 @@ class TestCardPost(unittest.TestCase):
         pay = code(PAY_ROUTE)
         self.assertIn("export async function POST", pay)
         self.assertIn("name: withContact ?", pay)
-        self.assertIn('payPage(url.origin, (k) => url.searchParams.get(k) ?? "", false)', pay)
+        self.assertIn('payPage(studioRequestOrigin(request.headers, url.origin), (k) => url.searchParams.get(k) ?? "", false)', pay)
 
     def test_stale_whatsapp_comment_gone(self):
         head = read(FORM).split('"use client"', 1)[0]

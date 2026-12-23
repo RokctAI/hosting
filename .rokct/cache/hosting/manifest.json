@@ -1,6 +1,7 @@
 {
   "name": "hosting_sdk",
-  "version": "1.32.0",
+  "version": "1.33.0",
+  "_comment_version_1_33_0": "1.32.0 -> 1.33.0 (built by Claude Duet, 2026-12-23; agent queue item 791): the studio's thank-you emails hold nothing a visitor typed but a plain name, one inbox gets three an hour at most, the orders address follows the Host header only, and the card link and PayFast's addresses name the site. Nothing to install by hand.",
   "_comment_version_1_32_0": "1.31.0 -> 1.32.0 (built by Claude Duet, 2026-12-19; Ray: \"you can remove it\", on cortexagency.co/landing): /landing sold the Hosting Basic, Pro and Enterprise plans Ray dropped. It now sends visitors to the studio home page through base_sdk 1.75.0's landing-redirect registry (needs base_sdk >= 1.75.0). The storefront's landing sections and their copy are removed: hosting-features-section, hosting-pricing-section, landing/hosting-page-sections, hosting-hero-copy, hosting-hero-form and hosting-plans-query. The header menu, site metadata and back-to-top style stay (the studio uses them).",
   "_comment_version_1_31_0": "1.31.0: the portfolio shows off our design and engineering (Ray 2026-12-08, \"everything here is intentional\"): each site is a landscape pair, the full site then its real elements taken apart with callouts, read from the shell's portfolio/elements.json (curated by us); shared capabilities get their own page; the PDF prints those pages in A4 landscape. Feature bullets are gone from site pages. Nothing to install by hand.",
   "_comment_version_1_30_3": "1.30.3: the portfolio Download PDF link is our own /portfolio/download route (no raw.githubusercontent.com address; Ray 2026-12-08). Nothing to install by hand.",

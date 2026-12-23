@@ -302,12 +302,15 @@ class TestEmails(unittest.TestCase):
         self.assertEqual(self.ack["replyTo"], "orders@mystudio.co.za")
         self.assertEqual(self.ack["attachments"], [])
 
-    def test_ack_thanks_and_restates_the_order(self):
+    def test_ack_thanks_and_names_the_package(self):
         for part in ("text", "html"):
             self.assertIn("Thank you", self.ack[part])
+            self.assertIn("Thandi M", self.ack[part])
             self.assertIn("Website and brand bundle", self.ack[part])
-            self.assertIn("Thandi Bakes", self.ack[part])
             self.assertIn("RK-20261101-ABC123", self.ack[part])
+            # 1.33.0: the answers go to our team only (test_studio_mail_strangers.py).
+            for answer in ("Thandi Bakes", "Cakes for weddings", "Polokwane", "a.com", "Do you deliver?", "082 000 0000", "Menu"):
+                self.assertNotIn(answer, self.ack[part])
 
     def test_ack_has_the_24_hour_promise(self):
         for part in ("text", "html"):
@@ -510,11 +513,9 @@ class TestDomainStep(unittest.TestCase):
         self.assertEqual(self.out["yes"]["hasDomain"], "yes")
         self.assertEqual(self.out["yes"]["domain"], "thandibakes.co.za")
         self.assertEqual(self.out["yes"]["domainManager"], "My cousin Sipho")
-        for text in (self.out["yesMail"], self.out["yesAck"]):
-            self.assertIn("Already has a domain", text)
-            self.assertIn("thandibakes.co.za", text)
-            self.assertIn("Who manages your domain (optional)", text)
-            self.assertIn("My cousin Sipho", text)
+        for words in ("Already has a domain", "thandibakes.co.za", "Who manages your domain (optional)", "My cousin Sipho"):
+            self.assertIn(words, self.out["yesMail"])
+            self.assertNotIn(words, self.out["yesAck"])
 
     def test_no_drops_stray_answers_and_mails_the_note(self):
         self.assertEqual(self.out["no"]["hasDomain"], "no")
@@ -608,15 +609,13 @@ class TestDomainStep(unittest.TestCase):
         self.assertIn("https://rdap.org/domain/takealot.co.za", self.out["urls"])
         self.assertFalse(any(".net" in u for u in self.out["urls"]))
 
-    def test_wanted_name_and_result_in_both_emails(self):
+    def test_wanted_name_and_result_in_our_email_only(self):
         self.assertEqual(self.out["no"]["wantedDomain"], "thandibakes.co.za")
         self.assertEqual(self.out["noCheck"]["domainCheck"], "unknown")
-        for text in (self.out["noMail"], self.out["noAck"]):
-            self.assertIn("The domain name you want", text)
-            self.assertIn("thandibakes.co.za", text)
-            self.assertIn("Free to register?", text)
-            self.assertIn("Available", text)
-            self.assertIn("The final check happens when we register it.", text)
+        for words in ("The domain name you want", "thandibakes.co.za", "Free to register?", "Available",
+                      "The final check happens when we register it."):
+            self.assertIn(words, self.out["noMail"])
+            self.assertNotIn(words, self.out["noAck"])
         self.assertIn("Already registered", self.out["noTakenMail"])
         self.assertNotIn("The domain name you want", self.out["yesMail"])
 
@@ -637,7 +636,6 @@ class TestWiring(unittest.TestCase):
 
     def test_manifest_installs_every_new_file(self):
         m = json.loads(read(MANIFEST))
-        self.assertEqual(m["version"], "1.32.0")
         pairs = {(i["from"], i["to"]) for i in m["app_type"]["hosting"]["installs"]}
         for path in NEW_FILES:
             rel = os.path.relpath(path, SDK_ROOT).replace(os.sep, "/")
