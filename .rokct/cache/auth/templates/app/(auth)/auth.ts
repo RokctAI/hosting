@@ -14,16 +14,25 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin, type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
 import {
   PlatformGatewayError,
   platformCall,
 } from "@/app/services/base/platform-gateway";
+import { envBaseUrl, sameSite } from "@/app/services/base/tenant-hosts";
 
+import { accountEmail, cleanEmail } from "./account-email";
 import { authConfig } from "./auth.config";
 import { loadTenantLink, type TenantLinkRecord } from "./tenant-link";
+import {
+  LOGIN_CMD,
+  VERIFY_LOGIN_OTP_CMD,
+  readTwoFactorChallenge,
+  readTwoFactorFailure,
+  type TwoFactorChallenge,
+} from "./two-factor";
 
 /** Minimum gap between subscription re-checks for a pending session. */
 const SUBSCRIPTION_RETRY_MS = 60_000;
@@ -31,6 +40,8 @@ const SUBSCRIPTION_RETRY_MS = 60_000;
 const SUBSCRIPTION_CALL_TIMEOUT_MS = 5_000;
 // How often a signed-in session reads its business's SDK list again.
 const SDKS_REFRESH_MS = 10 * 60_000;
+/** Where a platform administrator lands: the hub's own control pages. */
+const PLATFORM_HOME = "/handson";
 
 /**
  * The business's SDK list on the one site (Pulsar api.system.my_sdks): SDK
@@ -68,12 +79,75 @@ async function fetchSdks(
   return undefined;
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+/**
+ * A right password whose sign-in needs a two-factor code (queue item 253,
+ * ./two-factor.ts). The login action catches it and shows the code step.
+ * `code` is the only part NextAuth ever puts in a URL, so the challenge and
+ * the set-up link ride on their own fields, which only the server action
+ * reads (server-side signIn rethrows this very error).
+ */
+export class TwoFactorRequired extends CredentialsSignin {
+  code = "two_factor_required";
+  readonly twoFactor: TwoFactorChallenge & { siteName: string | null };
+
+  constructor(challenge: TwoFactorChallenge, siteName: string | null) {
+    super("Two-factor code required");
+    this.twoFactor = { ...challenge, siteName };
+  }
+}
+
+/** A code that did not sign in: `retry` keeps the code step open. */
+export class TwoFactorCodeRejected extends CredentialsSignin {
+  code = "two_factor_rejected";
+  readonly retry: boolean;
+  readonly serverMessage: string;
+
+  constructor(retry: boolean, serverMessage: string) {
+    super("Two-factor code rejected");
+    this.retry = retry;
+    this.serverMessage = serverMessage;
+  }
+}
+
+/**
+ * No answer about the password at all: too many tries (`busy`), or the
+ * platform didn't answer. The login action says so, because "wrong password"
+ * sends a person with the right one round in circles.
+ */
+export class SignInUnanswered extends CredentialsSignin {
+  code = "unanswered";
+  readonly busy: boolean;
+
+  constructor(busy: boolean) {
+    super(busy ? "Too many sign-in tries" : "The platform did not answer the sign-in");
+    this.busy = busy;
+  }
+}
+
+/** The failed call as a sign-in nobody answered, or null when it was a real no. */
+function unanswered(e: unknown): SignInUnanswered | null {
+  if (!(e instanceof PlatformGatewayError)) return null;
+  if (e.status === 429) return new SignInUnanswered(true);
+  return e.reason === "http_error" && !(Number(e.status) >= 500) ? null : new SignInUnanswered(false);
+}
+
+const options = {
   ...authConfig,
   providers: [
     Credentials({
       async authorize(credentials) {
-        const { email, password } = credentials;
+        const { password } = credentials;
+        const email = cleanEmail(credentials.email); // ./account-email.ts
+        // The second step of a two-factor sign-in (./two-factor.ts): the
+        // challenge from the first step and the code typed. No password.
+        const twoFactorChallenge =
+          typeof credentials?.two_factor_challenge === "string"
+            ? credentials.two_factor_challenge.trim()
+            : "";
+        const twoFactorCode =
+          typeof credentials?.two_factor_code === "string"
+            ? credentials.two_factor_code.trim()
+            : "";
         try {
           // 1. Determine Base URL
           let baseUrl = process.env.ROKCT_BASE_URL;
@@ -92,19 +166,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           let link: TenantLinkRecord | null = null;
           let linkLookupFailed = false;
           try {
-            link = await tenantLink.resolveLink(email as string);
+            link = await tenantLink.resolveLink(
+              email as string,
+              siteName || twoFactorChallenge ? undefined : (password as string),
+            );
           } catch (linkError) {
             linkLookupFailed = true;
             console.error(
               "[auth] tenant link lookup failed:",
               linkError,
             );
+            const silence = siteName ? null : unanswered(linkError);
+            if (silence) throw silence;
           }
           // With the lookup down and no site named, the default backend is a
           // guess: on a multi-tenant host it may not be this user's tenant.
           // Refuse rather than sign into the wrong site. A single-tenant host
           // has no lookup to fail (ROKCT_TENANT_LINK=single-tenant).
           if (linkLookupFailed && !siteName) return null;
+          // The server already said no to this email and password.
+          if (link?.refused) return null;
+          // A named site outside the ones this page signs in to gets nothing.
+          if (siteName && tenantLink.allowsSite && !tenantLink.allowsSite(siteName)) {
+            return null;
+          }
 
           if (siteName) {
             // Ensure protocol is present for the URL construction
@@ -145,15 +230,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             // reads; `throwOnError` so a failed call is told apart from a
             // rejected login the same way the raw fetch did (a non-2xx or a
             // connection failure both end in `return null`).
+            // A two-factor second step sends the challenge and the code to
+            // api.user.verify_login_otp instead; its reply is the same login
+            // reply once the code is right (core user_api_v16.py).
             try {
               responseData = await platformCall<any>(
-                "api.user.login",
-                { usr: email, pwd: password },
+                twoFactorChallenge ? VERIFY_LOGIN_OTP_CMD : LOGIN_CMD,
+                twoFactorChallenge
+                  ? { tmp_id: twoFactorChallenge, otp: twoFactorCode }
+                  : { usr: email, pwd: password },
                 {
                   baseUrl,
                   session: null,
                   requireAuth: false,
                   throwOnError: true,
+                  // Wrong passwords count against whoever typed them, not
+                  // against everybody who signs in on this website.
+                  visitor: true,
                 },
               );
             } catch (e) {
@@ -163,6 +256,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               ) {
                 console.warn("PaaS Login connection failed", e);
               }
+              const silence = unanswered(e);
+              if (silence) throw silence;
               return null;
             }
           } else {
@@ -189,6 +284,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           let roles: string[] = [];
           let name = "";
           let homePage = "/"; // Default to root (Chat)
+          // One site (queue item 273): the sign-in was at the platform address,
+          // which takes platform administrators only (core platform_site.py),
+          // and its reply says so. They are the platform's own staff, outside
+          // every business: the hub answers them as its System Manager
+          // (control lib/hub_home.py), and no business's plan is theirs.
+          let platformAdmin = false;
 
           if (isPaaSLogin) {
             // api.user.login answers through api_response: HTTP 200 with
@@ -197,7 +298,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             // already unwrapped Frappe's own `message` envelope). A rejected
             // login carries status_code 401/403 and no data.
             const result = responseData || {};
+            if (twoFactorChallenge) {
+              // A code that did not sign in: wrong (ask again), or the
+              // challenge is spent (sign in again), with the server's line.
+              const failure = readTwoFactorFailure(result);
+              if (failure) {
+                throw new TwoFactorCodeRejected(failure.retry, failure.message);
+              }
+            } else {
+              // A right password that needs a code: no token yet, so the
+              // login action shows the code step for this challenge.
+              const challenge = readTwoFactorChallenge(result);
+              if (challenge) throw new TwoFactorRequired(challenge, siteName);
+            }
             const code = Number(result.status_code ?? 200);
+            if (code === 429 || code >= 500) throw new SignInUnanswered(code === 429);
             if (code >= 400 || !result.data?.access_token) return null;
 
             authData = result.data;
@@ -210,6 +325,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               name = authData.user.firstname || (email as string).split("@")[0];
               if (authData.user.role) roles = [authData.user.role];
               if (authData.user.home_page) homePage = authData.user.home_page;
+              // Only the site this app is configured with can say so.
+              if (
+                authData.user.platform_admin === true &&
+                sameSite(baseUrl, envBaseUrl())
+              ) {
+                platformAdmin = true;
+                roles = ["System Manager"];
+                homePage = PLATFORM_HOME;
+              }
             }
           } else {
             // Standard Login Response: { message: "Logged In", full_name: "...", home_page: "..." }
@@ -218,6 +342,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             name = responseData.full_name || (email as string).split("@")[0];
             if (responseData.home_page) homePage = responseData.home_page;
           }
+
+          // The account the site signed in. After a two-factor code that is
+          // the reply's own user, not the email the browser sent back with it.
+          const account = accountEmail(email, authData.user?.email, !!twoFactorChallenge);
 
           // 2.5 Fetch Subscription Plan
           let plan = "Free";
@@ -231,7 +359,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           // above (Free, no modules) stand until the jwt callback gets an answer.
           let subscriptionPending = false;
 
-          if (isPaaSLogin) {
+          if (platformAdmin) {
+            // The platform address has no plan to read, so nothing is asked.
+            plan = "Ultra";
+            status = "Active";
+            is_free_plan = 0;
+            subscriptionFetched = true;
+          } else if (isPaaSLogin) {
             try {
               // Universal gateway call — cmd is the prefix-free tenant
               // manifest key (never per-method URLs, never app-prefixed).
@@ -310,7 +444,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           // in nextjs"). Unset when there is no answer: every link shows, and
           // the server refuses off-plan calls anyway.
           let sdks: string[] | "*" | undefined;
-          if (isPaaSLogin) {
+          if (platformAdmin) {
+            sdks = "*";
+          } else if (isPaaSLogin) {
             sdks = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);
           }
 
@@ -344,7 +480,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           // same reason the drizzle version was: a login never creates one.
           if (link) {
             try {
-              await tenantLink.rememberLogin(email as string, {
+              await tenantLink.rememberLogin(account, {
                 siteName: siteName || new URL(baseUrl).hostname,
               });
             } catch (rememberError) {
@@ -356,8 +492,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           // 5. Return User Details
           // Note: These fields are transient and not persisted to the DB
           return {
-            id: email as string,
-            email: email as string,
+            id: account,
+            email: account,
             name: name,
             apiKey: apiKey,
             apiSecret: apiSecret,
@@ -374,16 +510,43 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             sdks: sdks,
             allowed_models: allowed_models,
             subscriptionPending: subscriptionPending,
+            platformAdmin: platformAdmin,
           };
         } catch (e) {
+          // These are answers for the login action, not failures.
+          if (e instanceof TwoFactorRequired || e instanceof TwoFactorCodeRejected || e instanceof SignInUnanswered) {
+            throw e;
+          }
           console.error("Frappe Login Error:", e);
           return null;
         }
       },
     }),
   ],
+  events: {
+    // Signing out here ends the sign-in at the server too, so a copy of its
+    // keys opens nothing any more. Only this sign-in: the person's phone and
+    // apps have their own.
+    async signOut(message) {
+      const token = "token" in message ? message.token : null;
+      if (!token?.apiKey || !token.apiSecret || !token.siteName) return;
+      const site = String(token.siteName);
+      const told = platformCall("api.user.logout", undefined, {
+        baseUrl: site.startsWith("http") ? site : `https://${site}`,
+        session: null,
+        requireAuth: false,
+        headers: { Authorization: `token ${token.apiKey}:${token.apiSecret}` },
+      }).catch((e) => console.warn("The server did not hear the sign-out", e));
+      // A server that takes its time doesn't keep anybody signed in here.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      await Promise.race([told, new Promise((done) => { timer = setTimeout(done, SUBSCRIPTION_CALL_TIMEOUT_MS); })]);
+      clearTimeout(timer);
+    },
+  },
   callbacks: {
     async jwt({ token, user }) {
+      // Sign-ins from before 2026-12-23 still carry one; nothing reads it.
+      delete token.refreshToken;
       // A login whose subscription call failed carries the Free defaults
       // (see authorize). Re-ask the backend here, at most once a minute, so
       // a transient outage does not leave the paid plan withheld for the
@@ -446,6 +609,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (
         !user &&
         token.isPaaS &&
+        !token.platformAdmin &&
         token.apiKey &&
         token.apiSecret &&
         token.siteName &&
@@ -466,7 +630,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id;
         token.apiKey = (user as any).apiKey;
         token.apiSecret = (user as any).apiSecret;
-        token.refreshToken = (user as any).refreshToken;
         token.roles = (user as any).roles;
         token.siteName = (user as any).siteName;
         token.isPaaS = (user as any).isPaaS;
@@ -477,16 +640,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.is_ai = (user as any).is_ai;
         token.modules = (user as any).modules;
         token.sdks = (user as any).sdks;
+        token.platformAdmin = (user as any).platformAdmin ?? false;
         token.allowed_models = (user as any).allowed_models;
       }
       return token;
     },
+    // What a page may know about the person. Never their keys: this answer
+    // goes to the browser (/api/auth/session, server actions, page props).
     async session({ session, token }) {
       if (session.user && token.id) {
         session.user.id = token.id as string;
-        (session.user as any).apiKey = token.apiKey;
-        (session.user as any).apiSecret = token.apiSecret;
-        (session.user as any).refreshToken = token.refreshToken;
         (session.user as any).roles = token.roles;
         (session.user as any).siteName = token.siteName;
         (session.user as any).isPaaS = token.isPaaS;
@@ -497,9 +660,33 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         (session.user as any).is_ai = token.is_ai;
         (session.user as any).modules = token.modules;
         (session.user as any).sdks = token.sdks;
+        (session.user as any).platformAdmin = token.platformAdmin;
         (session.user as any).allowed_models = token.allowed_models;
       }
       return session;
     },
   },
+} satisfies NextAuthConfig;
+
+/**
+ * The person's own keys to the backend, for server code only. They are read
+ * from the sign-in cookie, which no page script can open. The one caller is
+ * app/lib/session.ts, which keeps them out of anything sent to the browser;
+ * everything else uses auth() below, which never has them (queue item 584).
+ */
+export const { auth: authWithKeys } = NextAuth({
+  ...options,
+  callbacks: {
+    ...options.callbacks,
+    async session(params: any) {
+      const session = await options.callbacks.session(params);
+      if (session.user && params.token.id) {
+        (session.user as any).apiKey = params.token.apiKey;
+        (session.user as any).apiSecret = params.token.apiSecret;
+      }
+      return session;
+    },
+  },
 });
+
+export const { handlers, auth, signIn, signOut } = NextAuth(options);

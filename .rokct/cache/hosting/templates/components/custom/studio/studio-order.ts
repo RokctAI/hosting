@@ -71,8 +71,8 @@ export const STUDIO_ORDER_COPY = {
   submit: "Send my order",
   sending: "Sending…",
   okTitle: "Thank you. Your order is in.",
-  okText: "We have emailed you a copy with the terms. Our team replies in office hours, SAST.",
-  okNoAck: "We have your order, but we could not email your copy just now. Our team will be in touch in office hours, SAST.",
+  okText: "We have emailed you your reference, the terms and how to pay. Our team replies in office hours, SAST.",
+  okNoAck: "We have your order, but we could not email you just now. Our team will be in touch in office hours, SAST.",
   okRef: "Your reference",
   termsKicker: "The terms",
   termsTitle: "What you agree to when you order.",
@@ -115,7 +115,7 @@ export interface StudioOrderField {
 export const STUDIO_ORDER_FIELDS: readonly StudioOrderField[] = [
   { name: "service", label: "What you are ordering", kind: "select", required: true, max: 80 },
   { name: "name", label: "Your name", kind: "text", required: true, max: 120 },
-  { name: "email", label: "Your email", kind: "email", required: true, max: 200, hint: "We send your copy and the terms here." },
+  { name: "email", label: "Your email", kind: "email", required: true, max: 200, hint: "We send your reference and the terms here." },
   { name: "phone", label: "Your phone number", kind: "tel", max: 40 },
   { name: "business", label: "Business name", kind: "text", required: true, max: 120 },
   { name: "sells", label: "What you sell or do, in one sentence", kind: "text", required: true, max: 300 },
@@ -433,7 +433,8 @@ export type StudioOrderCheck =
   | { ok: true; order: StudioOrder }
   | { ok: false; bot?: true; tooLarge?: true; errors: Record<string, string> };
 
-const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+/** One plain address: no name beside it, no second address. Both forms use it. */
+export const STUDIO_EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 function one(v: string | string[] | undefined): string {
   const s = Array.isArray(v) ? (v[0] ?? "") : (v ?? "");
@@ -482,7 +483,7 @@ export function validateStudioOrder(input: StudioOrderInput, uploads: StudioOrde
   if (isPlan) delete errors.colour;
   else if (!picks.some((p) => p.role === "Primary")) errors.colour = STUDIO_COLOURS_ERROR;
   if (v.service && !STUDIO_ORDER_SERVICES.includes(v.service)) errors.service = "Pick one from the list";
-  if (v.email && !errors.email && !EMAIL.test(v.email)) errors.email = "That email doesn't look right";
+  if (v.email && !errors.email && !STUDIO_EMAIL.test(v.email)) errors.email = "That email doesn't look right";
   if (v.phone && !/^[+()\d\s-]{6,40}$/.test(v.phone)) errors.phone = "Digits, spaces and + only";
 
   const hasDomain = one(input[STUDIO_ORDER_DOMAIN.name]).toLowerCase();
@@ -612,6 +613,29 @@ export function createStudioRateLimiter(limit: number = STUDIO_ORDER_RATE.limit,
       return true;
     },
   };
+}
+
+// ---- Thank-you emails to one address (1.33.0) --------------------------------
+// Nobody checks that the address typed in a form is the sender's own, so one
+// address gets three thank-you emails an hour at most, over both forms and
+// from everybody together. The order itself always reaches our team, and
+// their email says when no thank-you went out. Per server instance, like the
+// limit above; globalThis because Next builds each route with a copy of this file.
+export const STUDIO_THANKS_RATE = { limit: 3, windowMs: 60 * 60 * 1000 } as const;
+
+/** One key for every way to type the same inbox: case, "+anything", and Gmail's dots. */
+export function studioInboxKey(email: string): string {
+  const [local = "", domain = ""] = email.trim().toLowerCase().split("@");
+  const gmail = domain === "gmail.com" || domain === "googlemail.com";
+  const name = local.split("+")[0];
+  return `${gmail ? name.replace(/\./g, "") : name}@${gmail ? "gmail.com" : domain}`;
+}
+
+/** Records one thank-you email to `email`; false when that inbox has had its three this hour. */
+export function studioMayThank(email: string, now: number = Date.now()): boolean {
+  const g = globalThis as { __studioThanks?: ReturnType<typeof createStudioRateLimiter> };
+  g.__studioThanks ??= createStudioRateLimiter(STUDIO_THANKS_RATE.limit, STUDIO_THANKS_RATE.windowMs);
+  return g.__studioThanks.allow(studioInboxKey(email), now);
 }
 
 // ---- The Terms ------------------------------------------------------------------

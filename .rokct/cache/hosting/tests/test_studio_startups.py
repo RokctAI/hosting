@@ -92,7 +92,7 @@ class TestMenus(unittest.TestCase):
 
     def test_footer_links_startups_from_copy(self):
         footer = code_of(HOME).split('<footer className="ft">', 1)[1].split("</footer>", 1)[0]
-        self.assertIn('<nav className="ft-nav" aria-label="Footer">', footer)
+        self.assertIn('<nav className="ft-nav" aria-label={tx("Footer")}>', footer)
         self.assertIn("STUDIO_FOOTER.pages.map", footer)
         block = code_of(COPY).split("export const STUDIO_FOOTER = {", 1)[1].split("] as const,", 1)[0]
         self.assertIn('{ href: "/startups", label: "Startups" },', block)
@@ -107,7 +107,6 @@ class TestMenus(unittest.TestCase):
         manifest = json.loads(read(os.path.join(SDK_ROOT, "manifest.json")))
         pairs = {(i["from"], i["to"]) for i in manifest["app_type"]["hosting"]["installs"]}
         self.assertIn(("templates/app/startups/page.tsx", "app/startups/page.tsx"), pairs)
-        self.assertEqual(manifest["version"], "1.32.0")
 
 
 class TestSharedPageHero(unittest.TestCase):
@@ -154,7 +153,7 @@ class TestOrderSource(unittest.TestCase):
         route = code_of(ORDER_ROUTE)
         self.assertIn('const source = fields.source === "startups" ? "startups" : "order";', route)
         self.assertIn('source === "startups" ? "/startups" : "/order"', route)
-        self.assertIn("{ account: studioBankAccount(), cardUrl }, source);", route)
+        self.assertIn("{ account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email));", route)
 
     def test_email_states_the_page(self):
         mail = code_of(MAIL)

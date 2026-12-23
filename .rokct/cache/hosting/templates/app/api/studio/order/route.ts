@@ -33,12 +33,13 @@ import {
   STUDIO_ORDER_MESSAGES,
   createStudioRateLimiter,
   studioCheckDomain,
+  studioMayThank,
   validateStudioOrder,
   type StudioOrderFileField,
   type StudioOrderInput,
   type StudioOrderUpload,
 } from "@/components/custom/studio/studio-order";
-import { studioMailConfig, studioRequestHost } from "@/components/custom/studio/studio-order-config";
+import { studioMailConfig, studioRequestHost, studioRequestOrigin } from "@/components/custom/studio/studio-order-config";
 import { buildStudioOrderMails, type StudioMailAttachment } from "@/components/custom/studio/studio-order-mail";
 import { studioHasNameservers } from "@/components/custom/studio/studio-domain-dns";
 import { sendStudioOrderMails } from "@/components/custom/studio/studio-order-send";
@@ -137,9 +138,9 @@ export async function POST(request: Request): Promise<Response> {
     // The page the form was sent from (/order or /startups); anything else is /order.
     const source = fields.source === "startups" ? "startups" : "order";
     const cardUrl = studioPayfastConfig().enabled
-      ? studioPayHref(ref, o.service, STUDIO_ADDONS.filter((a) => o.flags[a.name]).map((a) => a.name), new URL(request.url).origin, source === "startups" ? "/startups" : "/order")
+      ? studioPayHref(ref, o.service, STUDIO_ADDONS.filter((a) => o.flags[a.name]).map((a) => a.name), studioRequestOrigin(request.headers, new URL(request.url).origin), source === "startups" ? "/startups" : "/order")
       : null;
-    const mails = buildStudioOrderMails(o, attachments, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, undefined, { account: studioBankAccount(), cardUrl }, source);
+    const mails = buildStudioOrderMails(o, attachments, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, undefined, { account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email));
     const sent = await sendStudioOrderMails(cfg, mails);
     if (!sent.ok) {
       return fail(502, "send_failed", STUDIO_ORDER_MESSAGES.sendFailed, {});

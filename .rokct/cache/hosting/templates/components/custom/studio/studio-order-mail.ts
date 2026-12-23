@@ -19,9 +19,15 @@
 //
 //   * the ORDER, to the orders address: every answer, every file attached,
 //     Reply-To the client so a reply reaches them;
-//   * the ACKNOWLEDGEMENT, to the client: thanks, what they ordered, the
-//     24-hour first render or a full refund, the Terms, and that replies and
-//     extra files go to the orders address (Reply-To it).
+//   * the ACKNOWLEDGEMENT, to the client: thanks, the package with its price,
+//     the 24-hour first render or a full refund, the Terms, how to pay, and
+//     that replies and extra files go to the orders address (Reply-To it).
+//
+// Nobody checks that the address typed in a form belongs to whoever typed it
+// (1.33.0). So a mail to that address holds only our own words, prices and
+// numbers, never an answer: a stranger could send anybody a message of theirs
+// in CORTEX's name. The one thing kept is a first name that is only a name
+// (studioMailName). All answers go to our team alone.
 //
 // No figure for a phase is printed unless every step value is set in
 // studio-order-config.ts (the slot); until then that block is left out.
@@ -80,6 +86,41 @@ function groupZar(n: number): string {
   return "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+/** The price lines and the total, worked out here from the order, never trusted from the browser. */
+function priceRows(order: StudioOrder): [string, string][] {
+  const rows: [string, string][] = [];
+  const picked = STUDIO_ADDONS.filter((a) => order.flags[a.name]);
+  for (const a of picked) {
+    const z = a.zar ?? null;
+    if (z !== null) rows.push([`Price: ${a.label}`, `${groupZar(z)}${a.wasZar ? ` (normally ${groupZar(a.wasZar)})` : ""}`]);
+  }
+  const charged = studioOrderZar(order.service, picked.map((a) => a.name));
+  rows.push(["Total charged (ZAR)", charged === null ? "Quoted" : groupZar(charged)]);
+  return rows;
+}
+
+/** What the client's own email says about the order: the package, add-ons and prices from our lists, and how many files arrived. */
+export function studioAckRows(order: StudioOrder): [string, string][] {
+  const rows: [string, string][] = [["What you are ordering", order.service]];
+  for (const fl of STUDIO_ORDER_FLAGS) if (order.flags[fl.name] && STUDIO_ADDONS.some((a) => a.name === fl.name)) rows.push([fl.label, "Yes"]);
+  rows.push(...priceRows(order));
+  if (order.files.length) rows.push(["Files we received", String(order.files.length)]);
+  return rows;
+}
+
+// The rule of our server's own mails (core pulsar/mail_text.py, `greeting`),
+// letter for letter: tests/test_studio_mail_strangers.py runs both on the same
+// names. A name is at most 40 letters, spaces, hyphens and apostrophes; one
+// with a link, a number or a sign in it is left out.
+const BLANKS = /[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/u;
+const NAME_LENGTH = 40;
+
+/** `raw` when it is only a name, else "". The only thing a visitor typed that may stand in a mail to the typed address. */
+export function studioMailName(raw: string): string {
+  const name = raw.split(BLANKS).filter(Boolean).join(" ");
+  return [...name].length <= NAME_LENGTH && /^[\p{L}\p{M} '\u2019-]+$/u.test(name) ? name : "";
+}
+
 /** Every answer as [label, value] pairs, in the form's order; missing ones say so. */
 export function studioOrderRows(order: StudioOrder): [string, string][] {
   const rows: [string, string][] = [];
@@ -123,16 +164,9 @@ export function studioOrderRows(order: StudioOrder): [string, string][] {
   }
   for (const fl of STUDIO_ORDER_FLAGS) rows.push([fl.label, order.flags[fl.name] ? "Yes" : "No"]);
   if (order.logoKind) rows.push([STUDIO_ORDER_LOGO.rowLabel, STUDIO_ORDER_LOGO.rowText[order.logoKind]]);
-  // 1.20.7: the price lines, worked out here from the order (never trusted
-  // from the browser), in rand: the amount charged. The logo add-on shows
-  // its normal price struck as "normally".
-  const picked = STUDIO_ADDONS.filter((a) => order.flags[a.name]);
-  for (const a of picked) {
-    const z = a.zar ?? null;
-    if (z !== null) rows.push([`Price: ${a.label}`, `${groupZar(z)}${a.wasZar ? ` (normally ${groupZar(a.wasZar)})` : ""}`]);
-  }
-  const charged = studioOrderZar(order.service, picked.map((a) => a.name));
-  rows.push(["Total charged (ZAR)", charged === null ? "Quoted" : groupZar(charged)]);
+  // 1.20.7: the price lines in rand, the amount charged. The logo add-on
+  // shows its normal price as "normally".
+  rows.push(...priceRows(order));
   const warn = order.files.map((f) => studioPhotoWarning(f)).filter((w): w is string => !!w);
   if (warn.length) rows.push(["Photo quality", warn.join("\n")]);
   rows.push(["Files", order.files.length ? order.files.map((f) => `${f.name} (${f.field})`).join(", ") : "None attached"]);
@@ -166,7 +200,11 @@ function p(text: string): string {
   return `<p style="margin:0 0 12px">${esc(text)}</p>`;
 }
 
-/** Builds both emails for one checked order. */
+/** Our team reads this when the thank-you email was held back (studioMayThank). */
+const NOT_THANKED = "No thank-you email went to this address: it had three in the last hour.";
+const NOT_YOU = "Didn't order this? Somebody may have typed your address by mistake. Ignore this email: you owe us nothing.";
+
+/** Builds both emails for one checked order. With `thank` false the client's has no address, so it isn't sent. */
 export function buildStudioOrderMails(
   order: StudioOrder,
   attachments: StudioMailAttachment[],
@@ -177,10 +215,12 @@ export function buildStudioOrderMails(
   pay: { account: string | null; cardUrl: string | null } = { account: null, cardUrl: null },
   /** The page the order was placed on, so the studio can see which deal page converts. */
   source: "order" | "startups" = "order",
+  thank = true,
 ): StudioOrderMails {
   const rows = studioOrderRows(order);
   const sourceLine = source === "startups" ? "Placed on: /startups (startups and SMMEs page)" : "Placed on: /order";
   const who = oneLine(order.name);
+  const hello = studioMailName(order.name);
   const biz = oneLine(order.business);
   const service = oneLine(order.service);
   const terms = studioOrderTerms(cfg.ordersEmail);
@@ -195,6 +235,7 @@ export function buildStudioOrderMails(
     "",
     `Reply to this email to reach ${who} at ${order.email}.`,
     sourceLine,
+    ...(thank ? [] : [NOT_THANKED]),
   ].join("\n");
   const orderHtml = htmlShell(
     orderSubject,
@@ -202,7 +243,8 @@ export function buildStudioOrderMails(
       `<h1 style="margin:0 0 18px;font:700 26px/1.2 Arial,sans-serif">${esc(service)} for ${esc(biz)}</h1>` +
       htmlTable(rows) +
       `<p style="margin:18px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">Reply to this email to reach ${esc(who)} at ${esc(order.email)}. ${attachments.length} file(s) attached.</p>` +
-        `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(sourceLine)}</p>`,
+        `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(sourceLine)}</p>` +
+        (thank ? "" : `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(NOT_THANKED)}</p>`),
   );
 
   // 1.20.7: both payment options, with the order reference as the payment
@@ -217,16 +259,19 @@ export function buildStudioOrderMails(
 
   // ---- The acknowledgement, to the client -----------------------------------
   const ackSubject = `Thank you, we have your order (${ref}) · CORTEX`;
-  const mine = rows.filter(([k]) => k !== "Your email");
+  const mine = studioAckRows(order);
+  const received = `Thank you for your order. Your reference is ${ref}.`;
+  const answers = "We have all your answers. To change or add anything, reply to this email.";
   const valueLines = values ? STUDIO_ORDER_PHASES.map((ph, i) => `${i + 1}. ${ph}: ${groupZar(values[i])}`) : [];
   const ackText = [
-    `Hi ${who},`,
+    hello ? `Hi ${hello},` : "Hi,",
     "",
-    `Thank you for your order. We have everything you sent, and your reference is ${ref}.`,
+    received,
     "",
     "WHAT YOU ORDERED",
-    `${service} for ${biz}.`,
-    ...mine.map(([k, v]) => `${k}: ${v.replace(/\n/g, " ")}`),
+    ...mine.map(([k, v]) => `${k}: ${v}`),
+    "",
+    answers,
     "",
     "WHAT HAPPENS NEXT",
     "We turn your answers into a one-page brief and send it back for you to confirm. Pay the full price (how to pay is below) before work starts.",
@@ -243,17 +288,19 @@ export function buildStudioOrderMails(
     "REPLIES AND EXTRA FILES",
     `Reply to this email, or send replies and extra files (logos, photos) to ${cfg.ordersEmail}, with your reference ${ref}.`,
     "",
+    NOT_YOU,
+    "",
     "CORTEX",
     "Your brand, taken seriously.",
   ].join("\n");
   const ackHtml = htmlShell(
     ackSubject,
     `<p style="margin:0 0 6px;font:600 12px/1.3 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:${ACC}">Order received · ${esc(ref)}</p>` +
-      `<h1 style="margin:0 0 18px;font:700 28px/1.15 Arial,sans-serif">Thank you, ${esc(who)}.</h1>` +
-      p(`Thank you for your order. We have everything you sent, and your reference is ${ref}.`) +
+      `<h1 style="margin:0 0 18px;font:700 28px/1.15 Arial,sans-serif">${hello ? `Thank you, ${esc(hello)}.` : "Thank you."}</h1>` +
+      p(received) +
       h("What you ordered") +
-      `<p style="margin:0 0 12px;font-weight:700">${esc(service)} for ${esc(biz)}</p>` +
       htmlTable(mine) +
+      `<p style="margin:12px 0 0">${esc(answers)}</p>` +
       h("What happens next") +
       p("We turn your answers into a one-page brief and send it back for you to confirm. Pay the full price (how to pay is below) before work starts.") +
       `<p style="margin:0 0 12px;padding:14px 16px;border-left:3px solid ${ACC};background:#FAF9F6;font-weight:700">${esc(STUDIO_ORDER_PROMISE)}</p>` +
@@ -266,7 +313,8 @@ export function buildStudioOrderMails(
       // 1.21.8 (Ray): the 24 hours start on payment; other banks reply with proof of payment.
       `<p style="margin:0 0 12px;padding:14px 16px;border-left:3px solid ${ACC};background:#FAF9F6"><b>${esc(P.startNote)}</b> ${esc(P.popNote)}</p>` +
       h("Replies and extra files") +
-      p(`Reply to this email, or send replies and extra files (logos, photos) to ${cfg.ordersEmail}, with your reference ${ref}.`),
+      p(`Reply to this email, or send replies and extra files (logos, photos) to ${cfg.ordersEmail}, with your reference ${ref}.`) +
+      `<p style="margin:18px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(NOT_YOU)}</p>`,
   );
 
   return {
@@ -281,7 +329,7 @@ export function buildStudioOrderMails(
     },
     ack: {
       from: cfg.from,
-      to: order.email,
+      to: thank ? order.email : "",
       replyTo: cfg.ordersEmail,
       subject: oneLine(ackSubject),
       text: ackText,
@@ -293,7 +341,9 @@ export function buildStudioOrderMails(
 
 // ---- The home page brief (1.20.7) -------------------------------------------
 // Ray: the home page form sends by email, like /order. One mail to the
-// orders address (Reply-To the visitor) and a copy to the visitor.
+// orders address (Reply-To the visitor) and a thank-you to the visitor. The
+// brief text is ours (studioIntakeMessage, from the ticked boxes), so it may
+// stand in both.
 export interface StudioBrief {
   name: string;
   email: string;
@@ -301,8 +351,11 @@ export interface StudioBrief {
   message: string;
 }
 
-export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; ordersEmail: string }, ref: string): StudioOrderMails {
+export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; ordersEmail: string }, ref: string, thank = true): StudioOrderMails {
   const who = oneLine(brief.name);
+  const name = studioMailName(brief.name);
+  const hi = name ? `Hi ${name},` : "Hi,";
+  const notYou = "Didn't ask for this? Somebody may have typed your address by mistake. Then ignore this email.";
   const rows: [string, string][] = [
     ["Name", who],
     ["Email", oneLine(brief.email)],
@@ -315,18 +368,18 @@ export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; o
     to: cfg.ordersEmail,
     replyTo: oneLine(brief.email),
     subject,
-    text: [`New CORTEX brief ${ref}`, "", ...rows.map(([k, v]) => `${k}:\n  ${v.replace(/\n/g, "\n  ")}`)].join("\n"),
-    html: htmlShell(subject, h(`New brief · ${ref}`) + htmlTable(rows)),
+    text: [`New CORTEX brief ${ref}`, "", ...rows.map(([k, v]) => `${k}:\n  ${v.replace(/\n/g, "\n  ")}`), ...(thank ? [] : ["", NOT_THANKED])].join("\n"),
+    html: htmlShell(subject, h(`New brief · ${ref}`) + htmlTable(rows) + (thank ? "" : p(NOT_THANKED))),
     attachments: [],
   };
   const ackSubject = `Thank you, we have your brief (${ref}) · CORTEX`;
   const ack: StudioMail = {
     from: cfg.from,
-    to: oneLine(brief.email),
+    to: thank ? oneLine(brief.email) : "",
     replyTo: cfg.ordersEmail,
     subject: ackSubject,
-    text: [`Hi ${who},`, "", `Thank you. We have your brief, reference ${ref}:`, "", brief.message, "", "Our team replies with the ten questions in office hours.", "", "CORTEX", "Your brand, taken seriously."].join("\n"),
-    html: htmlShell(ackSubject, p(`Hi ${who},`) + p(`Thank you. We have your brief, reference ${ref}:`) + htmlTable([["Brief", brief.message]]) + p("Our team replies with the ten questions in office hours.")),
+    text: [hi, "", `Thank you. We have your brief, reference ${ref}:`, "", brief.message, "", "Our team replies with the ten questions in office hours.", "", notYou, "", "CORTEX", "Your brand, taken seriously."].join("\n"),
+    html: htmlShell(ackSubject, p(hi) + p(`Thank you. We have your brief, reference ${ref}:`) + htmlTable([["Brief", brief.message]]) + p("Our team replies with the ten questions in office hours.") + p(notYou)),
     attachments: [],
   };
   return { order, ack };
@@ -379,7 +432,7 @@ export function buildStudioPaidMails(paid: StudioPaid, cfg: { from: string; orde
     ),
     attachments: [],
   };
-  const first = oneLine(paid.nameFirst);
+  const first = studioMailName(paid.nameFirst);
   const hi = first ? `Hi ${first},` : "Hi,";
   const thanks = `Thank you, we have received your payment of ${amount} for order ${ref}.`;
   const started = "Work on your order has started, and your 24-hour turnaround starts now.";

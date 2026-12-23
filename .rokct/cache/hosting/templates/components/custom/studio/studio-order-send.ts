@@ -80,9 +80,10 @@ export async function sendStudioOrderMails(cfg: StudioMailConfig, mails: StudioO
     transport.close();
     return { ok: false, code };
   }
-  let ack = true;
+  // 1.33.0: no address means no thank-you email this time (studioMayThank).
+  let ack = mails.ack.to !== "";
   try {
-    await transport.sendMail(toMessage(mails.ack));
+    if (ack) await transport.sendMail(toMessage(mails.ack));
   } catch (err) {
     ack = false;
     console.error("[studio-order] acknowledgement not sent:", errorCode(err));

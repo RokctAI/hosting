@@ -54,7 +54,7 @@ class TestStudioFooterCredit(unittest.TestCase):
         self.assertNotIn("SiteCredit", home)
         footer = home.split('<footer className="ft">', 1)[1].split("</footer>", 1)[0]
         self.assertIn('<span className="fine">', footer)
-        self.assertIn('© {new Date().getFullYear()} {STUDIO_FOOTER.siteName}', footer)
+        self.assertIn('© {new Date().getFullYear()} {tx(STUDIO_FOOTER.siteName)}', footer)
         # 1.21.2 (Ray): one rate line only (StudioRateLine), no second prices note.
         self.assertNotIn("STUDIO_FOOTER.prices", footer)
         self.assertNotIn("Built with", footer)

@@ -94,9 +94,28 @@ export function studioOrdersEmail(env?: StudioEnv, host?: string | null): string
   return domain ? `orders@${domain}` : STUDIO_ORDERS_EMAIL_DEFAULT;
 }
 
-/** The host a request was served on: x-forwarded-host (Vercel sets it), else Host. */
+/**
+ * The host a request was served on: Host alone, which our web server (and
+ * Vercel) lets through only for the site's own names. x-forwarded-host is
+ * never read (1.33.0): anybody can send that header with any name in it, and
+ * the orders address and the From line of our emails follow this host.
+ */
 export function studioRequestHost(headers: { get(name: string): string | null }): string | null {
-  return headers.get("x-forwarded-host") || headers.get("host");
+  return headers.get("host");
+}
+
+/**
+ * The site's own address for a link in an email or a payment ("https://<host>").
+ * Next's request.url can't tell it: behind our web server it reads
+ * https://localhost:3000. Plain http only where the site itself is asked over
+ * http; `fallback` when the host is no plain name.
+ */
+export function studioRequestOrigin(headers: { get(name: string): string | null }, fallback: string): string {
+  const host = (headers.get("host") ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?$/.test(host)) return fallback;
+  const proto = (headers.get("x-forwarded-proto") ?? "").split(",")[0].trim().toLowerCase();
+  const plain = proto ? proto === "http" : fallback.startsWith("http:");
+  return `${plain ? "http" : "https"}://${host}`;
 }
 
 export interface StudioMailConfig {
