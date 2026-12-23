@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.34.0
+
+* The orders address on /order, /startups and /terms is hidden from the programs
+  that collect addresses for spam (Ray 2026-12-23: "Hide emails everywhere then
+  so all sites have it hidden to bots"). People see and tap it as before; the
+  page and its scripts carry it in two parts. Needs base_sdk 1.82.0. The emails
+  we send are unchanged.
+
 ## 1.33.0
 
 * The thank-you emails of the order form, the brief form and a card payment

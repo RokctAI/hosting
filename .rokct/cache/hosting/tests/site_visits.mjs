@@ -190,10 +190,27 @@ await part("addresses", async () => {
   const other = { "x-forwarded-host": "prize.example" };
   await order({ name: "Ann", business: "B", sells: "S", email: "header@made.example" }, other);
   check(theirs("header@").length === 1 && !/prize/.test(JSON.stringify(inbox.slice(-2))) && inbox.at(-2)?.to === `orders@${HOST}`, "addresses 1", JSON.stringify(inbox.slice(-2).map((m) => [m.to, m.from, m.replyTo])));
-  for (const path of ["/order", "/startups", "/terms"]) {
+  // What a program that collects addresses reads is the page as it is sent; what a person sees is made in their browser.
+  const ctx = await browser.newContext({ viewport: VIEW, colorScheme: "light", reducedMotion: "reduce" });
+  await ctx.route((u) => u.hostname !== HOST, (r) => r.abort());
+  const page = await ctx.newPage(); page.setDefaultTimeout(10000);
+  const scripts = new Set(), bot = /[\w.+%-]+@(?:[a-z\d-]+\.)+[a-z]{2,}\b|mailto:/gi;
+  for (const path of ["/", "/order", "/startups", "/terms", "/work", "/portfolio", "/status"]) {
     const { text } = await ask(path, { headers: other });
-    check(text.includes(`orders@${HOST}`) && !text.includes("orders@prize"), `addresses ${path}`, /orders@[\w.]+/.exec(text)?.[0]);
+    const found = [...text.matchAll(bot)].map((m) => m[0]);
+    check(!found.length && !text.includes("prize"), `addresses ${path}`, found.join(" "));
+    for (const m of text.matchAll(/\/_next\/static\/[^"'\\ ]+\.js/g)) scripts.add(m[0]);
   }
+  const said = [];
+  for (const path of scripts) for (const m of (await ask(path)).text.matchAll(bot)) said.push(m[0]);
+  check(scripts.size > 0 && !said.some((a) => a.toLowerCase().endsWith(HOST) || a.endsWith("rokct.ai")), "addresses in the scripts", said.join(" "));
+  for (const path of ["/order", "/startups", "/terms"]) {
+    await page.goto(`${SITE}${path}`, { waitUntil: "networkidle" });
+    check((await page.evaluate(() => document.body.innerText)).includes(`orders@${HOST}`), `addresses a person sees ${path}`);
+    if (path !== "/terms") check(await page.locator(`a[href="mailto:orders@${HOST}"]`).count() === 1, `addresses a tap ${path}`);
+    await page.screenshot({ path: `${OUT}/address${path.replace("/", "-")}-${SIZE}.png`, fullPage: true });
+  }
+  await ctx.close();
 });
 
 await browser.close(); app.kill();

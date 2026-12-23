@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.82.0
+
+* Email addresses on public pages are hidden from the programs that collect them for spam (Ray 2026-12-23: "Hide emails everywhere then so all sites have it hidden to bots", "add it as rule in SDK ecosystem"). `HiddenEmail` for one address, `EmailText` and `EmailHtml` for words and HTML that may hold some: the page and its scripts carry the two parts, the visitor's browser makes the address and the mail link. Nothing changes on a site until a page draws with them. `docs/hidden-email.md` says how. Built by Claude Duet.
+
+## 1.81.0
+
+* The map of which SDK a page belongs to knows "Your business" on usesticks.com (`/handson/business`, erp).
+
+## 1.80.0
+
+* `platformCall` always sends a POST; its `method` option is gone (agent queue item 512). The server refuses a GET at the gateway, so the three calls that chose one were refused each time. Needs auth_sdk and tender_sdk from the same day, which no longer pass it. Built by Claude Duet.
+
 ## 1.79.0
 
 * The map of which SDK a page belongs to knows a business's own pages on usesticks.com: customers, quotes, invoices, products (erp) and tasks (productivity). `scripts/gen_sdk_routes.py` reads a site's own block of a manifest too. A plan without that SDK doesn't show the link.

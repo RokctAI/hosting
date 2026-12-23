@@ -26,6 +26,7 @@
 
 import React from "react";
 
+import { EmailText } from "@/components/custom/email-text";
 import { tx } from "@/app/lib/i18n/phrases";
 /** One legal document as the page renders it. */
 export interface LegalDoc {
@@ -73,7 +74,7 @@ export function LegalDocView({ doc, className = "" }: LegalDocProps) {
         <h1 className="text-3xl font-bold tracking-tight">{tx(doc.title)}</h1>
       </header>
       <div className="whitespace-pre-wrap break-words text-base leading-relaxed opacity-80">
-        {tx(doc.body)}
+        <EmailText text={tx(doc.body)} link={false} />
       </div>
     </article>
   );

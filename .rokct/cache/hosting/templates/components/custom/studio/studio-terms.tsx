@@ -22,6 +22,7 @@
 import "./studio.css";
 
 import { BackToTop } from "@/components/custom/back-to-top";
+import { EmailText } from "@/components/custom/email-text";
 
 import { StudioCurrencyProvider, StudioHeader } from "./studio-client";
 import { StudioFooter } from "./studio-home";
@@ -45,7 +46,7 @@ export function StudioTerms({ fontClassName, ordersEmail }: { fontClassName: str
               {studioOrderTerms(ordersEmail).map((t) => (
                 <li key={t.b}>
                   <b>{tx(t.b)}</b>
-                  <span>{tx(t.t)}</span>
+                  <span><EmailText text={tx(t.t)} link={false} /></span>
                 </li>
               ))}
             </ol>
