@@ -302,7 +302,7 @@ class TestOrderReferenceCheck(unittest.TestCase):
         self.assertIn('const ref = studioPayRef(q("ref", 40));', pay)
         self.assertIn("if (ref === null ||", pay)
         self.assertIn("ref,\n", pay)  # the cleaned value is what studioPayfastSigned gets
-        self.assertIn("/order?paid=${encodeURIComponent(ref)}", pay)
+        self.assertIn("?paid=${encodeURIComponent(ref)}", pay)
 
 
 class TestOrderReference(unittest.TestCase):
@@ -370,8 +370,8 @@ class TestMoneyBackHighlight(unittest.TestCase):
         self.assertRegex(css, r"\.st \.od-money\{[^}]*background:var\(--gold\)")
 
     def test_first_1000_emphasised(self):
-        self.assertIn("<strong>{P.refund.limit}</strong>", read(HOME))
-        self.assertIn("<mark>{C.foreverLimit}</mark>", read(ORDER_PAGE_C))
+        self.assertIn("<strong>{tx(P.refund.limit)}</strong>", read(HOME))
+        self.assertIn("<mark>{tx(C.foreverLimit)}</mark>", read(ORDER_PAGE_C))
         self.assertIn('foreverLimit: "first 1,000 businesses"', read(os.path.join(STUDIO, "studio-order.ts")))
 
 
@@ -515,7 +515,7 @@ class TestWhatsAppContactOnly(unittest.TestCase):
         self.assertIn('primary: "Chat on WhatsApp"', read(COPY))
         home = read(HOME)
         contact = home.split('id="contact"', 1)[1]
-        self.assertIn('<a className="btn btn-acc" href={STUDIO_WHATSAPP_URL}>\n                  {C.primary}', contact)
+        self.assertIn('<a className="btn btn-acc" href={STUDIO_WHATSAPP_URL}>\n                  {tx(C.primary)}', contact)
 
 
 class TestPayStartNoteInEmail(unittest.TestCase):

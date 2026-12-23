@@ -193,7 +193,7 @@ class TestPaymentWiring(unittest.TestCase):
         self.assertIn("<StudioPayStep refCode={state.ref} total={state.total} card={state.card} pay={pay} info={state.info} />", form)
         self.assertIn('<Copy value={refCode} what="payment reference" />', form)
         self.assertIn("navigator.clipboard?.writeText(value)", form)
-        self.assertIn("{P.cardSoon}", form)
+        self.assertIn("{tx(P.cardSoon)}", form)
         self.assertNotIn("studioPay(", form)
         page = read(ORDER_PAGE)
         self.assertIn("const pay = { card: studioPayfastConfig().enabled };", page)  # 1.21.4: no account number on the page

@@ -158,7 +158,7 @@ class TestAwardBadge(unittest.TestCase):
     def test_badge_only_when_the_card_has_an_award(self):
         self.assertIn('{site.award && (\n        <p className="sr-award" data-award="">', self.client)
         self.assertIn('{site.award && (\n          <p className="wk-award" data-award="">', self.client)
-        self.assertIn('{site.award.detail && <span className="sr-award-d"> · {site.award.detail}</span>}', self.client)
+        self.assertIn('{site.award.detail && <span className="sr-award-d"> · {tx(site.award.detail)}</span>}', self.client)
         self.assertIn("<span>{showcaseAwardText(site.award)}</span>", self.client)
 
     def test_row_badge_sits_after_the_caption_and_outside_the_card_face(self):
@@ -170,7 +170,7 @@ class TestAwardBadge(unittest.TestCase):
 
     def test_work_badge_is_in_the_meta_below_the_card(self):
         card_end = self.client.index('<ShowcaseExtLink site={site} className="sr-ext wk-ext" interactive={!leaving} />')
-        tag = self.client.index('<p className="wk-tag">{site.tagline}</p>')
+        tag = self.client.index('<p className="wk-tag">{tx(site.tagline)}</p>')
         badge = self.client.index('<p className="wk-award"')
         svc = self.client.index('<ul className="wk-svc"')
         self.assertLess(card_end, tag)

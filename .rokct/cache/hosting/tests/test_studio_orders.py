@@ -656,7 +656,8 @@ class TestWiring(unittest.TestCase):
 
     def test_changelog_lists_env_vars_by_name(self):
         log = read(CHANGELOG)
-        self.assertTrue(log.startswith("# Changelog\n\n## 1.28.0\n"))
+        with open(MANIFEST, encoding="utf-8") as f:
+            self.assertTrue(log.startswith("# Changelog\n\n## %s\n" % json.load(f)["version"]))
         entry = log.split("## 1.18.0", 1)[1].split("\n## ", 1)[0]
         for name in ENV_VARS:
             self.assertIn(name, entry)

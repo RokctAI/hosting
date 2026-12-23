@@ -62,7 +62,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
     } else if (state.status === "two_factor" && state.twoFactor) {
       setTwoFactor(state.twoFactor);
     } else if (state.status === "failed") {
-      toast.error("Invalid credentials!");
+      toast.error((state.unanswered && state.error) || "Invalid credentials!");
     }
   }, [state, signedIn]);
 
@@ -129,7 +129,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
               </div>
               <div className="mt-2 text-center text-xs">
                 <Link
-                  href={"/forgot" + "-password"}
+                  href={withReturnPath("/forgot-password", next)}
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {t("auth.forgot_password")}

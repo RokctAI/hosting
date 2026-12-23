@@ -56,10 +56,13 @@ next-env.d.ts
 /app/(auth)/api/auth/\[...nextauth\]/route.ts
 /app/(auth)/auth.config.ts
 /app/(auth)/auth.ts
+/app/(auth)/forgot-password/forgot-password-view.tsx
 /app/(auth)/forgot-password/page.tsx
+/app/(auth)/forgot-password/use-password-reset.ts
 /app/(auth)/login/brand-heading.ts
 /app/(auth)/login/login-view.tsx
 /app/(auth)/login/page.tsx
+/app/(auth)/password-reset.ts
 /app/(auth)/platform-staff.ts
 /app/(auth)/register-link.ts
 /app/(auth)/register-provision-default.ts
@@ -168,6 +171,7 @@ next-env.d.ts
 /app/services/base/telemetry.ts
 /app/services/base/tenant-host-control.ts
 /app/services/base/tenant-hosts.ts
+/app/services/base/visitor-call.ts
 /app/services/control/base.ts
 /app/services/control/global_settings.ts
 /app/services/control/rpanel/backups/backups.ts

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.79.0
+
+* The map of which SDK a page belongs to knows a business's own pages on usesticks.com: customers, quotes, invoices, products (erp) and tasks (productivity). `scripts/gen_sdk_routes.py` reads a site's own block of a manifest too. A plan without that SDK doesn't show the link.
+
+## 1.78.0
+
+* Somebody who guesses at passwords on a website is held up alone. `platformCall` takes `visitor: true`: the call goes straight to the server's container with the visitor's own address, which the front door saw, so signing in, signing up and codes are counted for each visitor and not for everybody on that website together. Works where `ROKCT_INNER_ORIGIN` and `ROKCT_INNER_HOSTS` are set; elsewhere nothing changes (agent queue item 697). Built by Claude Duet.
+
 ## 1.77.1
 
 * The Back to top button speaks the visitor's language: "Top" reads "Bo" on an Afrikaans page, and so does its name for screen readers (found with queue item 396). Built by Claude Duet.

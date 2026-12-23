@@ -92,7 +92,7 @@ class TestMenus(unittest.TestCase):
 
     def test_footer_links_startups_from_copy(self):
         footer = code_of(HOME).split('<footer className="ft">', 1)[1].split("</footer>", 1)[0]
-        self.assertIn('<nav className="ft-nav" aria-label="Footer">', footer)
+        self.assertIn('<nav className="ft-nav" aria-label={tx("Footer")}>', footer)
         self.assertIn("STUDIO_FOOTER.pages.map", footer)
         block = code_of(COPY).split("export const STUDIO_FOOTER = {", 1)[1].split("] as const,", 1)[0]
         self.assertIn('{ href: "/startups", label: "Startups" },', block)

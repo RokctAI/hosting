@@ -488,7 +488,7 @@ class TestRowAndPage(unittest.TestCase):
         self.assertIn("<StudioFooter />", work)
         # 1.14.0: the grid's faces (LogoFace, SiteFace, WorkItem) sit just above it.
         client = read(CLIENT).split("function LogoFace(", 1)[1]
-        for needle in ("{site.name}", "{site.kind}", "{site.tagline}", "site.desktop", "site.phone", "<ShowcaseExtLink"):
+        for needle in ("{site.name}", "{tx(site.kind)}", "{tx(site.tagline)}", "site.desktop", "site.phone", "<ShowcaseExtLink"):
             self.assertIn(needle, client, needle)
         # 1.14.0: a "/" link (Portfolio) is used as is; "#" anchors take the base.
         header = read(os.path.join(STUDIO, "studio-client.tsx"))

@@ -83,7 +83,7 @@ class CortexBrandTest(unittest.TestCase):
         self.assertIn('siteName: "CORTEX",', meta)
         self.assertNotIn("Rokct", meta.split("const HOSTING_SITE_METADATA", 1)[1])
         client = (ROOT / "components/custom/studio/studio-client.tsx").read_text()
-        self.assertIn('aria-label="CORTEX, home"', client)
+        self.assertIn('aria-label={tx("CORTEX, home")}', client)
         home = (ROOT / "components/custom/studio/studio-home.tsx").read_text()
         footer = home.split('<footer className="ft">', 1)[1].split("</footer>", 1)[0]
         self.assertIn("CORTEX", footer)

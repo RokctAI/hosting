@@ -73,7 +73,6 @@ KERNEL_TENANT_HOST_CONTROL = os.path.join(KERNEL, "tenant-host-control.ts")
 TENANT_HOST_CONTROL_TESTS = os.path.join(HERE, "tenant-host-control.test.mts")
 # base_sdk 1.30.0: platformCall's one retry on the tenant's other origin.
 KERNEL_PLATFORM_GATEWAY = os.path.join(KERNEL, "platform-gateway.ts")
-PLATFORM_GATEWAY_TESTS = os.path.join(HERE, "platform-gateway.test.mts")
 SITE_METADATA_LIB = os.path.join(SDK_ROOT, "templates", "app", "lib", "site-metadata.ts")
 SITE_METADATA_ICONS_TESTS = os.path.join(HERE, "site-metadata-icons.test.mts")
 HEADER_MENU_REGISTRY = os.path.join(LANDING, "header-menu.ts")
@@ -614,10 +613,11 @@ class TestManifest(unittest.TestCase):
                     )
                 with open(os.path.join(tmp, fname), "w", encoding="utf-8") as f:
                     f.write(staged)
-            shutil.copy(PLATFORM_GATEWAY_TESTS, os.path.join(tmp, "platform-gateway.test.mts"))
+            for name in ("platform-gateway.test.mts", "visitor-call.test.mts"):
+                shutil.copy(os.path.join(HERE, name), os.path.join(tmp, name))
             run = subprocess.run(
                 [node, "--experimental-strip-types", "--no-warnings", "--test",
-                 os.path.join(tmp, "platform-gateway.test.mts")],
+                 os.path.join(tmp, "platform-gateway.test.mts"), os.path.join(tmp, "visitor-call.test.mts")],
                 capture_output=True, text=True, timeout=120,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)

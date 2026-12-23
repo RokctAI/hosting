@@ -87,6 +87,10 @@ NEW_FILES = [
     os.path.join(TEMPLATES, "middleware.ts"),
     os.path.join(AUTH_GROUP, "two-factor.ts"),
     os.path.join(TEMPLATES, "components", "custom", "two-factor-step.tsx"),
+    os.path.join(AUTH_GROUP, "password-reset.ts"),
+    os.path.join(AUTH_GROUP, "forgot-password", "page.tsx"),
+    os.path.join(AUTH_GROUP, "forgot-password", "forgot-password-view.tsx"),
+    os.path.join(AUTH_GROUP, "forgot-password", "use-password-reset.ts"),
     os.path.join(SDK_ROOT, "README.md"),
 ]
 
@@ -485,17 +489,17 @@ class TestTwoFactorSignIn(unittest.TestCase):
         """tenant-link-one-site.ts under the same auth.ts: a business signs in
         at its own address, the platform's people with a code, and a password
         never goes to an address that is not ours."""
-        self.run_staged("one-site-sign-in.test.mts", 8)
+        self.run_staged("one-site-sign-in.test.mts", 11)
 
     def test_pages_by_address_under_node(self):
         """auth.config.ts: what opens for whom when the address is typed."""
-        self.run_staged("signed-in-pages.test.mts", 5)
+        self.run_staged("signed-in-pages.test.mts", 7)
 
     def run_staged(self, suite, at_least):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the sign-in")
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts",
+            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "password-reset.ts",
                          "tenant-link-one-site.ts", "tenant-link-single.ts", "platform-staff.ts"):
                 shutil.copy(os.path.join(AUTH_GROUP, name), os.path.join(tmp, name))
             shutil.copy(os.path.join(HERE, suite), os.path.join(tmp, suite))
@@ -510,6 +514,48 @@ class TestTwoFactorSignIn(unittest.TestCase):
         passed = re.search(r"^# pass (\d+)$", run.stdout, re.M)
         self.assertIsNotNone(passed, run.stdout)
         self.assertGreaterEqual(int(passed.group(1)), at_least)
+
+
+class TestForgotPassword(unittest.TestCase):
+    """Queue item 446: the link leads to a working reset."""
+
+    def test_the_link_leads_to_the_steps(self):
+        self.assertIn('href={withReturnPath("/forgot-password", next)}',
+                      read(os.path.join(AUTH_GROUP, "login", "login-view.tsx")))
+        self.assertIn("<ForgotPasswordView next={safeReturnPath(params[RETURN_TO_PARAM])} />",
+                      read(os.path.join(AUTH_GROUP, "forgot-password", "page.tsx")))
+        self.assertNotIn("placeholder_page", read(os.path.join(TEMPLATES, "app", "lib", "i18n", "sdk", "auth.json")))
+
+    def test_every_word_is_in_both_languages(self):
+        view = read(os.path.join(AUTH_GROUP, "forgot-password", "forgot-password-view.tsx"))
+        keys = set(re.findall(r't\("auth\.([a-z_]+)"\)', view))
+        words = json.loads(read(os.path.join(TEMPLATES, "app", "lib", "i18n", "sdk", "auth.json")))
+        for lang in ("en", "af"):
+            with self.subTest(lang=lang):
+                have = set(words[lang]["auth"])
+                self.assertEqual(keys - have, set())
+                self.assertEqual({k for k in have if k.startswith("reset_")} - keys, set(), "words nobody shows")
+
+    def test_loading_shimmers(self):
+        view = read(os.path.join(AUTH_GROUP, "forgot-password", "forgot-password-view.tsx"))
+        self.assertIn("<ShimmerMark />", view)
+        self.assertNotIn("animate-spin", view)
+
+    def test_the_calls_under_node(self):
+        TestTwoFactorSignIn.run_staged(self, "password-reset.test.mts", 8)
+
+
+class TestCountedByVisitor(unittest.TestCase):
+    def test_every_call_a_stranger_can_make_goes_with_their_own_address(self):
+        """Without it one guesser holds up everybody who signs in on the website (agent queue item 697)."""
+        for name, calls in (("auth.ts", 1), ("tenant-link-one-site.ts", 1), ("register-provision-default.ts", 1),
+                            ("password-reset.ts", 1),
+                            ("actions.ts", 2)):
+            src = read(os.path.join(AUTH_GROUP, name))
+            self.assertEqual(src.count("visitor: true"), calls, name)
+            for call in re.findall(r"platformCall(?:<.*?>)?\(.*?\n\s*\);", src, re.S):
+                if "requireAuth: false" in call and "Authorization" not in call:
+                    self.assertIn("visitor: true", call, name)
 
 
 class TestGatewayBypassesAreMarked(unittest.TestCase):

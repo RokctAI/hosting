@@ -116,7 +116,7 @@ class TestRokctCard(unittest.TestCase):
         self.assertIn("<ShowcaseLiftBack m={STUDIO_MARKS_ROKCT} />", HOME)
         self.assertIn('role="img" aria-label={m.final.alt}', lift)
         # 1.11.0: the back is cut to the portfolio row's card; one line on why.
-        self.assertIn("{STUDIO_MARK_COPY.picked}", lift)
+        self.assertIn("{tx(STUDIO_MARK_COPY.picked)}", lift)
 
     def test_final_follows_the_theme(self):
         self.assertIn("mask:var(--mk) center/contain no-repeat", CSS)
