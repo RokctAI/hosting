@@ -25,55 +25,22 @@ import {
   platformCall,
 } from "@/app/services/base/platform-gateway";
 import { TENANT_SITE_HEADER } from "@/app/services/base/tenant-host-control";
-import { signIn, auth } from "./auth";
+import {
+  signIn,
+  auth,
+  TwoFactorCodeRejected,
+  TwoFactorRequired,
+} from "./auth";
+import { cleanEmail } from "./account-email";
 import { linkRegisteredAccount } from "./register-link";
 import { loadRegisterProvisioner } from "./register-provision";
 import { resolveRegisterBaseUrl } from "./register-provision-default";
 import { decodeSource, SIGNUP_SOURCE_COOKIE } from "./signup-source";
 import { loadTenantLink } from "./tenant-link";
+import { cleanCode } from "./two-factor";
 
 export async function getCurrentSession() {
   return await auth();
-}
-
-export async function refreshTokens() {
-  const session = await auth();
-  if (!session || !session.user)
-    return { success: false, error: "No active session" };
-
-  try {
-    const user = session.user as any;
-    const refresh_token = user.refreshToken;
-    const baseUrl = process.env.ROKCT_BASE_URL;
-
-    if (!refresh_token || !baseUrl) {
-      return { success: false, error: "Refresh token or Base URL missing" };
-    }
-
-    // Universal gateway call — cmd is the prefix-free auth manifest key
-    // (`{app_name}.api.auth.refresh`), never a per-method URL.
-    const data = await platformCall<any>(
-      "api.auth.refresh",
-      { refresh_token },
-      { baseUrl },
-    );
-
-    if (!data) {
-      throw new Error("Backend refresh failed");
-    }
-
-    if (data.status === true) {
-      return {
-        success: true,
-        data: data.data, // { access_token, refresh_token, expires_at }
-      };
-    }
-
-    return { success: false, error: data.message || "Token rotation failed" };
-  } catch (error) {
-    console.error("Token refresh failed:", error);
-    return { success: false, error: "Failed to rotate tokens" };
-  }
 }
 
 export type ActionState = {
@@ -85,11 +52,23 @@ export type ActionState = {
     | "invalid_data"
     | "user_exists"
     | "verify_email"
-    | "payment";
+    | "payment"
+    | "two_factor";
   /** With `verify_email`: the site the account was created on, for the code step. */
   siteName?: string | null;
   /** With `payment`: the hosted checkout the page posts the visitor to. */
   payment?: { url: string; fields: Record<string, string> };
+  /**
+   * With `two_factor` (queue item 253): the password was right and the site
+   * wants the code from the authenticator app. The page shows the code step
+   * (components/custom/two-factor-step.tsx) and sends the code with this
+   * challenge to verifyTwoFactorCode. `setupUri` only on the first sign-in.
+   */
+  twoFactor?: {
+    challenge: string;
+    setupUri: string | null;
+    siteName: string | null;
+  };
 };
 
 export async function login(
@@ -114,6 +93,9 @@ export async function login(
     });
     return { status: "success" };
   } catch (error) {
+    if (error instanceof TwoFactorRequired) {
+      return { status: "two_factor", twoFactor: error.twoFactor };
+    }
     if (error instanceof AuthError) {
       switch (error.type) {
         case "CredentialsSignin":
@@ -121,6 +103,53 @@ export async function login(
         default:
           return { status: "failed", error: "Something went wrong." };
       }
+    }
+    throw error;
+  }
+}
+
+/**
+ * The second step of a two-factor sign-in (queue item 253, ./two-factor.ts):
+ * the code from the authenticator app, sent with the challenge the login
+ * gave, to the same site. `two_factor` with an error: a wrong code, type the
+ * newest one (same challenge). `failed`: the challenge is spent (expired, too
+ * many wrong codes), so the page goes back to the password with the line.
+ */
+export async function verifyTwoFactorCode(input: {
+  email: string;
+  challenge: string;
+  code: string;
+  siteName: string | null;
+  setupUri?: string | null;
+}): Promise<ActionState> {
+  const code = cleanCode(input.code ?? "");
+  const challenge = (input.challenge ?? "").trim();
+  const siteName = input.siteName?.trim() || null;
+  const again = (error: string): ActionState => ({
+    status: "two_factor",
+    error,
+    twoFactor: { challenge, setupUri: input.setupUri ?? null, siteName },
+  });
+  if (!challenge) {
+    return { status: "failed", error: "Login session expired, log in again" };
+  }
+  if (code.length !== 6) return again("Type the 6-digit code from your authenticator app.");
+  try {
+    await signIn("credentials", {
+      email: (input.email ?? "").trim(),
+      two_factor_challenge: challenge,
+      two_factor_code: code,
+      ...(siteName ? { site_name: siteName } : {}),
+      is_paas: "true",
+      redirect: false,
+    });
+    return { status: "success" };
+  } catch (error) {
+    if (error instanceof TwoFactorCodeRejected) {
+      return error.retry ? again(error.serverMessage) : { status: "failed", error: error.serverMessage };
+    }
+    if (error instanceof AuthError) {
+      return { status: "failed", error: "Could not sign in. Please sign in again." };
     }
     throw error;
   }
@@ -151,7 +180,7 @@ export async function register(
     const value = formData.get(name);
     return typeof value === "string" ? value.trim() : "";
   };
-  const email = text("email");
+  const email = cleanEmail(text("email"));
   const password = (formData.get("password") as string | null) ?? "";
   const firstName = text("first_name");
   const lastName = text("last_name");
