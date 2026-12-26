@@ -15,7 +15,7 @@
  */
 
 // /order (hosting_sdk 1.19.0): the studio's order page. A short hero with
-// the forever-hosting callout, then the five-step stepper with its live
+// the hosting callout, then the five-step stepper with its live
 // price (studio-order-form.tsx). `?paid=<ref>` and `?cancelled=1` are the
 // PayFast return and cancel states (studio-pay.ts). Server component; the
 // orders address it prints is the one the route sends to
@@ -23,7 +23,7 @@
 
 import "./studio.css";
 
-import { RiCheckboxCircleLine, RiCloseCircleLine, RiInfinityLine, RiShieldCheckLine } from "@remixicon/react";
+import { RiCheckboxCircleLine, RiCloseCircleLine, RiCalendarCheckLine, RiShieldCheckLine } from "@remixicon/react";
 
 import { BackToTop } from "@/components/custom/back-to-top";
 import { EmailText } from "@/components/custom/email-text";
@@ -55,7 +55,7 @@ export function StudioOrder({
   const C = STUDIO_ORDER_COPY;
   const hero = path === STUDIO_STARTUPS_HREF ? STUDIO_STARTUPS_COPY : null;
   // 1.34.0: drawn here, on the server, so that the address in them never reaches the browser in one piece.
-  const terms = studioOrderTerms(ordersEmail).map((t) => ({ b: t.b, t: <EmailText text={tx(t.t)} link={false} /> }));
+  const terms = studioOrderTerms(ordersEmail).map((t) => ({ b: t.b, website: t.website, t: <EmailText text={tx(t.t)} link={false} /> }));
   return (
     <StudioCurrencyProvider>
       <div id="top" className={`st ${fontClassName}`}>
@@ -69,12 +69,12 @@ export function StudioOrder({
                 <p className="lede">{hero ? hero.lede : C.lede}</p>
               </div>
               <div className="od-side-hl">
-                <div className="od-forever">
-                  <RiInfinityLine size={28} aria-hidden="true" />
+                <div className="od-hosting">
+                  <RiCalendarCheckLine size={28} aria-hidden="true" />
                   <div>
-                    <b>{tx(C.foreverTitle)}</b>
+                    <b>{tx(C.hostingTitle)}</b>
                     <span>
-                      {tx(C.foreverText)} <mark>{tx(C.foreverLimit)}</mark>.
+                      {tx(C.hostingText)} <mark>{tx(C.hostingLimit)}</mark>.
                     </span>
                   </div>
                 </div>
@@ -122,7 +122,8 @@ export function StudioOrder({
               <p className="sm od-wa">
                 {/* 1.20.8 (Ray, 13:31Z): the order flow is email only, no WhatsApp. */}
                 {tx("Files can also go to")}{" "}
-                <EmailText text={ordersEmail} />{tx(". Read the full")}{" "}<a href="/terms">terms</a>.
+                <EmailText text={ordersEmail} />{tx(". Read the full")}{" "}<a href={STUDIO_ORDER_COPY.termsHref}>terms</a> {tx("and our")}{" "}
+                <a href={STUDIO_ORDER_COPY.privacyHref}>{tx("privacy policy")}</a>.
               </p>
             </div>
           </section>

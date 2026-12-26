@@ -1012,11 +1012,11 @@ html:has(.st){scroll-behavior:auto}
 .st h1.disp.od-h1{font-size:clamp(46px,6.4vw,96px);margin:0 0 14px}
 .st .od-hero .lede{margin:0;max-width:52ch}
 @media (min-width:980px){.st .od-hero-g{grid-template-columns:7fr 5fr;gap:48px}}
-.st .od-forever{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--acc);color:var(--acc-ink);box-shadow:var(--shadow)}
-.st .od-forever svg{flex:none;margin-top:2px}
-.st .od-forever div{display:grid;gap:4px}
-.st .od-forever b{font:700 19px/1.2 var(--sans);letter-spacing:-.01em}
-.st .od-forever span{font:400 14.5px/1.45 var(--sans);opacity:.92}
+.st .od-hosting{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--acc);color:var(--acc-ink);box-shadow:var(--shadow)}
+.st .od-hosting svg{flex:none;margin-top:2px}
+.st .od-hosting div{display:grid;gap:4px}
+.st .od-hosting b{font:700 19px/1.2 var(--sans);letter-spacing:-.01em}
+.st .od-hosting span{font:400 14.5px/1.45 var(--sans);opacity:.92}
 .st .od-back{padding-bottom:20px}
 .st .od-back-in{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border:1.5px solid var(--rule-2);border-radius:14px;background:var(--card);color:var(--ink)}
 .st .od-back-in.ok{border-color:var(--ok)}
@@ -1202,7 +1202,7 @@ html:has(.st){scroll-behavior:auto}
 .st .od-money div{display:grid;gap:4px}
 .st .od-money b{font:700 19px/1.2 var(--sans)}
 .st .od-money span{font:400 14.5px/1.45 var(--sans)}
-.st .od-forever mark{background:var(--gold);color:var(--gold-ink);font-weight:800;padding:1px 6px;border-radius:4px}
+.st .od-hosting mark{background:var(--gold);color:var(--gold-ink);font-weight:800;padding:1px 6px;border-radius:4px}
 /* 1.20.8: colour-system preview */
 .st .cs{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
 .st .cs-sw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
@@ -1248,6 +1248,9 @@ html:has(.st){scroll-behavior:auto}
 .st .hd .mark i{opacity:0;transition:opacity .25s ease .5s}
 .st .hd.folded .mark i{opacity:1}
 @media (prefers-reduced-motion:reduce){.st .hd .mark .mark-fold,.st .hd .mark i{transition:none}}
+/* 1.37.0: on a phone the whole CORTEXAGENCY.co fits beside the buttons while it is open. */
+@media (max-width:480px){.st .hd-in{gap:8px}.st .hd-r{gap:6px}}
+@media (max-width:385px){.st .hd .mark{font-size:22px}}
 
 /* Section entrance (motion pass, Ray 2026-11-20). CSS scroll-driven, so no
  * JS and nothing hidden where unsupported or under reduced motion: each
@@ -1265,3 +1268,15 @@ html:has(.st){scroll-behavior:auto}
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
+/* 1.37.0: the legal pages, corporate_sdk's article in the CORTEX faces */
+.st .lg{padding:24px 0 40px}
+.st .lg article,.st .lg section{max-width:760px}
+.st .lg header{border-color:var(--rule);margin-bottom:28px;padding-bottom:22px}
+.st .lg h1{font:800 clamp(46px,6.4vw,84px)/.9 var(--disp);letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance}
+.st .lg h2{font:700 21px/1.25 var(--sans);letter-spacing:-.01em;color:var(--ink);margin-top:38px}
+.st .lg p{font:400 17px/1.6 var(--serif);color:var(--ink)}
+.st .lg li{font:400 17px/1.55 var(--serif);color:var(--ink)}
+.st .lg li+li{margin-top:8px}
+.st .lg li::marker{color:var(--acc-text)}
+.st .lg strong{font:700 .94em/1.5 var(--sans)}
+.st .lg a{color:var(--acc-text);overflow-wrap:anywhere}

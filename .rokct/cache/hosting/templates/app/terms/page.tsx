@@ -14,23 +14,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// `/terms` in a shell whose home SDK is hosting_sdk (1.20.8): the Terms on
-// their own page, titled for Cortex. Per request, because the contact line
-// prints the orders address for the host the site is served on.
+// /terms: the terms stand on /legal/terms since 1.37.0 (data/legal/terms.md,
+// drawn by corporate_sdk in the CORTEX frame). Links to
+// the old address still lead there.
 
-import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { permanentRedirect } from "next/navigation";
 
-import { studioFontClassName } from "@/components/custom/studio/studio-fonts";
-import { studioOrdersEmail, studioRequestHost } from "@/components/custom/studio/studio-order-config";
-import { StudioTerms } from "@/components/custom/studio/studio-terms";
+import { STUDIO_ORDER_COPY } from "@/components/custom/studio/studio-order";
 
-export const metadata: Metadata = {
-  title: { absolute: "Terms · CORTEX" },
-  description: "The CORTEX terms in plain language: payment, phases, due dates, the 24-hour first render or a full refund, domains, hosting and your code.",
-};
-
-export default async function Page() {
-  const ordersEmail = studioOrdersEmail(undefined, studioRequestHost(await headers()));
-  return <StudioTerms fontClassName={studioFontClassName} ordersEmail={ordersEmail} />;
+export default function Page(): never {
+  permanentRedirect(STUDIO_ORDER_COPY.termsHref);
 }

@@ -82,6 +82,80 @@
         ]
       }
     ],
+    "RokctAI/polaris-web": [
+      {
+        "title": "The loan calculator",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-calculator-v2.webp",
+        "w": 2320,
+        "h": 1264,
+        "callouts": [
+          {
+            "x": 0.18,
+            "y": 0.31,
+            "side": "L",
+            "title": "One slider, the legal range",
+            "line": "R500 to R8 000, the National Credit Act's short-term cap."
+          },
+          {
+            "x": 0.1,
+            "y": 0.5,
+            "side": "L",
+            "title": "Locked, with the reason",
+            "line": "Terms that can't be offered stay visible, locked, and say why."
+          },
+          {
+            "x": 0.1,
+            "y": 0.76,
+            "side": "L",
+            "title": "The law, drawn",
+            "line": "A bar measures the cost of credit against its legal maximum."
+          },
+          {
+            "x": 0.78,
+            "y": 0.69,
+            "side": "R",
+            "title": "Receipt before the offer",
+            "line": "Every fee line, VAT included, before anyone applies."
+          },
+          {
+            "x": 0.78,
+            "y": 0.84,
+            "side": "R",
+            "title": "The button states the amount",
+            "line": "Apply for R3 000, not just Apply."
+          }
+        ]
+      },
+      {
+        "title": "The loan tracker",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-tracker-v2.webp",
+        "w": 582,
+        "h": 712,
+        "callouts": [
+          {
+            "x": 0.1,
+            "y": 0.2,
+            "side": "L",
+            "title": "Past, ticked",
+            "line": "Done steps get a tick, so progress reads at a glance."
+          },
+          {
+            "x": 0.1,
+            "y": 0.34,
+            "side": "R",
+            "title": "One amber now",
+            "line": "Exactly one step is current, and it says what happens next."
+          },
+          {
+            "x": 0.3,
+            "y": 0.84,
+            "side": "R",
+            "title": "No surprise at the end",
+            "line": "Even how it's collected is named up front."
+          }
+        ]
+      }
+    ],
     "RokctAI/southriver-web": [
       {
         "title": "The pricing card",

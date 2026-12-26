@@ -77,6 +77,7 @@ import {
   STUDIO_PLAN_TYPES,
   STUDIO_STATUS_HREF,
   studioIsPlan,
+  studioIsWebsite,
   studioPhotoWarning,
   studioPlanQuestions,
   studioCleanDomain,
@@ -255,7 +256,7 @@ export function StudioOrderSummary({ service, addons, step }: { service: string;
           })}
           {row?.price.kind === "deal" ? (
             <li className="os-free">
-              <span>{tx("Forever hosting")}</span>
+              <span>{tx("Two years of hosting")}</span>
               <b>{tx("Free")}</b>
             </li>
           ) : null}
@@ -265,7 +266,7 @@ export function StudioOrderSummary({ service, addons, step }: { service: string;
           <b className="num disp">{tx(totalText)}</b>
         </div>
         <p className="fine">
-          {total === null ? "We send you a quote before any payment." : "No monthly fee. Hosting lasts as long as your site is with us."}
+          {total === null ? "We send you a quote before any payment." : "No hosting fee for the first two years."}
         </p>
       </div>
       <div className="os-bar" aria-hidden="true" data-rokct-floating="">
@@ -275,7 +276,7 @@ export function StudioOrderSummary({ service, addons, step }: { service: string;
           </small>
           <b className="num">{tx(totalText)}</b>
         </div>
-        <span className="os-bar-tag">{tx("Forever hosting")}</span>
+        <span className="os-bar-tag">{tx("Two years of hosting")}</span>
       </div>
     </>
   );
@@ -443,13 +444,13 @@ export function StudioPayStep({ refCode, total, card, pay, info = NO_PAY_INFO }:
 }
 
 export function StudioOrderForm({
-  terms,
+  terms: allTerms,
   promise,
   pay = { card: false },
   path = "/order",
 }: {
   /** The terms, their words drawn by the page: an email address in them is hidden from bots (1.34.0). */
-  terms: { b: string; t: ReactNode }[];
+  terms: { b: string; t: ReactNode; website?: true }[];
   promise: string;
   pay?: StudioOrderPayOptions;
   /** The page the form is on (/order or /startups); sent with the order so the email and the card return agree. */
@@ -478,6 +479,9 @@ export function StudioOrderForm({
   const row = STUDIO_PRICE_ROWS.find((r) => r.name === service);
   const total = studioOrderZar(service, addons);
   const totalText = total === null ? "Quoted" : studioMoney(total, cur, usdPerZar);
+  // 1.37.0: only the website bundle runs in phases, with the 24-hour first render.
+  const website = studioIsWebsite(service);
+  const terms = useMemo(() => allTerms.filter((t) => website || !t.website), [allTerms, website]);
   const keyTerms = useMemo(() => terms.filter((t) => /cancel/i.test(t.b)), [terms]);
 
   function check(i: number): Record<string, string> {
@@ -728,7 +732,7 @@ export function StudioOrderForm({
                     <span className="op-card-t">
                       <b>{tx(r.name)}</b>
                       <span className="sm">{tx(r.what)}</span>
-                      {r.lead ? <span className="op-tag">{tx("Forever hosting included")}</span> : null}
+                      {r.lead ? <span className="op-tag">{tx("Two years of hosting included")}</span> : null}
                     </span>
                     <span className="op-card-p num">
                       {r.price.kind === "deal" ? <s>{studioMoney(STUDIO_DEAL_ZAR.normal, cur, usdPerZar)}</s> : null}
@@ -946,10 +950,12 @@ export function StudioOrderForm({
               </div>
             </dl>
             <ul className="op-keys">
-              <li>
-                <RiShieldCheckLine size={20} aria-hidden="true" />
-                <span>{tx(promise)}</span>
-              </li>
+              {website ? (
+                <li>
+                  <RiShieldCheckLine size={20} aria-hidden="true" />
+                  <span>{tx(promise)}</span>
+                </li>
+              ) : null}
               {keyTerms.map((t) => (
                 <li key={t.b}>
                   <RiCheckLine size={20} aria-hidden="true" />

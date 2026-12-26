@@ -57,7 +57,7 @@ const WORK: SiteShotFile[] = ["desktop-light.webp", "desktop-dark.webp", "phone-
 export const STUDIO_SHOT_SITES: Record<StudioShotSiteId, StudioShotSite> = {
   // polaris-web main serves the v3 landing (polaris_sdk 1.8.0); its public
   // address is not recorded anywhere yet, so set it here once it is known.
-  polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...WORK] },
+  polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...OPTION, ...WORK] },
   supacharge: { repo: "RokctAI/supacharge-web", origin: "https://supacharge.school", files: [...OPTION, ...WORK] },
   // southriver-web main has no home page yet ("/" answers 404).
   southriver: { repo: "RokctAI/southriver-web", origin: null, files: OPTION },

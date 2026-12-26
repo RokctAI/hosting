@@ -241,7 +241,7 @@ function DesignCase({ c }: { c: StudioDesignCase }) {
           </div>
           <div className="brief-ask">
             <dt>{tx("The ask")}</dt>
-            <dd>{tx("&ldquo;")}{tx(c.brief.ask)}{tx("&rdquo;")}</dd>
+            <dd>&ldquo;{tx(c.brief.ask)}&rdquo;</dd>
           </div>
         </dl>
         <Swatches id={c.id} />

@@ -349,15 +349,28 @@ class TestStatusPage(unittest.TestCase):
 
 class TestTermsPage(unittest.TestCase):
     def test_page(self):
-        p = read(TERMS_PAGE)
-        self.assertIn('title: { absolute: "Terms · CORTEX" }', p)
-        self.assertIn("<StudioTerms", p)
-        self.assertIn("studioOrderTerms(ordersEmail)", read(os.path.join(STUDIO, "studio-terms.tsx")))
+        # 1.37.0: the full terms are the site's own data/legal/terms.md on /legal/terms.
+        self.assertIn("permanentRedirect(STUDIO_ORDER_COPY.termsHref)", read(TERMS_PAGE))
+        o = read(os.path.join(STUDIO, "studio-order.ts"))
+        self.assertIn('termsHref: "/legal/terms"', o)
+        self.assertNotIn("Draft wording", o)
+        self.assertFalse(os.path.exists(os.path.join(STUDIO, "studio-terms.tsx")))
+
+    def test_legal_pages_wear_the_cortex_frame(self):
+        frame = read(os.path.join(T, "components", "custom", "legal", "legal-frame.tsx"))
+        for part in ("export function LegalFrame", "<StudioHeader", "<StudioFooter", 'className="lg"'):
+            self.assertIn(part, frame)
+        copy = read(os.path.join(STUDIO, "studio-copy.ts"))
+        for href in ("/legal/terms", "/legal/privacy"):
+            self.assertIn(f'href: "{href}"', copy)
+
+    def test_no_order_is_promised_the_status_page(self):
+        self.assertFalse(any("status page" in t for t in out()["source"]["terms"]))
 
     def test_installed(self):
         m = json.loads(read(MANIFEST))
         pairs = {(i["from"], i["to"]) for i in m["app_type"]["hosting"]["installs"]}
-        for f in ("app/terms/page.tsx", "app/status/page.tsx", "components/custom/studio/studio-terms.tsx", "components/custom/studio/studio-status.tsx"):
+        for f in ("app/terms/page.tsx", "app/status/page.tsx", "components/custom/legal/legal-frame.tsx", "components/custom/studio/studio-status.tsx"):
             self.assertIn(("templates/" + f, f), pairs)
 
 
@@ -370,8 +383,8 @@ class TestMoneyBackHighlight(unittest.TestCase):
 
     def test_first_1000_emphasised(self):
         self.assertIn("<strong>{tx(P.refund.limit)}</strong>", read(HOME))
-        self.assertIn("<mark>{tx(C.foreverLimit)}</mark>", read(ORDER_PAGE_C))
-        self.assertIn('foreverLimit: "first 1,000 businesses"', read(os.path.join(STUDIO, "studio-order.ts")))
+        self.assertIn("<mark>{tx(C.hostingLimit)}</mark>", read(ORDER_PAGE_C))
+        self.assertIn('hostingLimit: "first 1,000 businesses"', read(os.path.join(STUDIO, "studio-order.ts")))
 
 
 class TestPortfolioShelves(unittest.TestCase):

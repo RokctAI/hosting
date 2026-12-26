@@ -1,0 +1,27 @@
+{
+  "name": "Polaris",
+  "kind": "Lender",
+  "tagline": "The full cost, on the page before anyone applies.",
+  "url": "https://polaris.cortexagency.co",
+  "repo": "RokctAI/polaris-web",
+  "rank": 8,
+  "shots": {
+    "branch": "site-shots",
+    "desktop": "latest/desktop-dark.webp",
+    "phone": "latest/phone-dark.webp"
+  },
+  "logo_back": null,
+  "apps": [
+    {
+      "name": "Polaris",
+      "repo": "RokctAI/polaris",
+      "branch": "main",
+      "phone": "marketing/tour/store/05-polaris_home.png"
+    }
+  ],
+  "features": [
+    "Live loan calculator with full cost shown",
+    "Four-step online application with uploads",
+    "Contract signed in the browser"
+  ]
+}
