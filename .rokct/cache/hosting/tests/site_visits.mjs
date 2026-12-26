@@ -213,6 +213,11 @@ await part("addresses", async () => {
   await ctx.close();
 });
 
+// ---- what search results and shared links say --------------------------------------
+await part("descriptions", async () => {
+  for (const path of ["/", "/order", "/legal/terms", "/legal/privacy", "/llms.txt"]) check(!/billed monthly or yearly|managed databases|NVMe/i.test((await ask(path)).text), `no old hosting plans ${path}`);
+});
+
 // ---- the terms and the privacy policy --------------------------------------------
 await part("legal pages", async () => {
   const ctx = await browser.newContext({ viewport: VIEW, colorScheme: "light", reducedMotion: "reduce" });

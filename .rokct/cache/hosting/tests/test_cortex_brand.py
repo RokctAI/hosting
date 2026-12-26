@@ -82,6 +82,9 @@ class CortexBrandTest(unittest.TestCase):
         meta = (ROOT / "components/custom/landing/hosting-site-metadata.ts").read_text()
         self.assertIn('siteName: "CORTEX",', meta)
         self.assertNotIn("Rokct", meta.split("const HOSTING_SITE_METADATA", 1)[1])
+        # The hosting plans in dollars are gone: no page, shared link or llms.txt sells them.
+        for old in ("Basic, Pro", "USD", "managed database", "NVMe", "trial"):
+            self.assertNotIn(old, meta.split("const HOSTING_SITE_METADATA", 1)[1])
         client = (ROOT / "components/custom/studio/studio-client.tsx").read_text()
         self.assertIn('aria-label={tx("CORTEX, home")}', client)
         home = (ROOT / "components/custom/studio/studio-home.tsx").read_text()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.1
+
+* A shared link, a search result and llms.txt say what CORTEX makes, no longer
+  the hosting plans in dollars that it dropped. Built by Claude Duet.
+
 ## 1.37.0
 
 * Cortex has full terms and a privacy policy (Ray 2026-12-26: "and cortex as

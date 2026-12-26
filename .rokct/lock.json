@@ -67,10 +67,10 @@
       "git": "https://github.com/RokctAI/hardware",
       "path": "../hardware/hosting/nextjs",
       "ref": "main",
-      "commit": "4ca709fcc7edf649fa41ba57071a4dec653318ce",
-      "version": "1.37.0",
+      "commit": "cc840a49901d6ac3535a3ea2dc1aa5e4c85b31f8",
+      "version": "1.37.1",
       "install_py_sha256": "a2f6b895733cacd18dac6f63228bb5537e4ac6ea20c33009a211db2984b4e25f",
-      "content_sha256": "b1cb1d045af3f1be371ccf9bad8a839b64103e94d8e52d011405a9766f164680"
+      "content_sha256": "6c72374de12ecb16120c69806bdfb6d653fdf9bb3d091911ee260fa82d290572"
     }
   ]
 }
