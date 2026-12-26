@@ -1,16 +1,22 @@
 {
-  "version": "2026.50-c",
-  "date": "2026-12-08",
-  "previous": "2026.50-b",
+  "version": "2026.52",
+  "date": "2026-12-26",
+  "previous": "2026.50-c",
   "changes": [
-    "Updated Sticks"
+    "Updated Juvo Platforms",
+    "Updated Rokct",
+    "Updated Cortex",
+    "Updated Polaris",
+    "Updated South River",
+    "Updated Sticks",
+    "Updated Supacharge"
   ],
   "notes": [],
   "items": [
     {
       "repo": "RokctAI/Juvo-platforms",
-      "hash": "c03b3bc0e48beef2e1eab69de536c185f373ec36b8c99e40abf53d4148b1899c",
-      "since": "2026.50",
+      "hash": "ddab959ef149a03d0d34cea3885e5d7d81f1edfcc3afd51ce517c00c1622de00",
+      "since": "2026.52",
       "card": {
         "name": "Juvo Platforms",
         "kind": "Delivery platform",
@@ -51,17 +57,17 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__juvo-platforms-app-0.png",
-        "app-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__juvo-platforms-app-1.png",
-        "app-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__juvo-platforms-app-2.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__juvo-platforms-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__juvo-platforms-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__juvo-platforms-app-0.png",
+        "app-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__juvo-platforms-app-1.png",
+        "app-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__juvo-platforms-app-2.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__juvo-platforms-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__juvo-platforms-phone.webp"
       }
     },
     {
       "repo": "RokctAI/RokctAI_frontend",
-      "hash": "ff8fdc713246645c3aedfe23f3457c6b5ba3fd2f6af6ab9f93737ac50aa8ba70",
-      "since": "2026.48",
+      "hash": "6e6d4c22f667351e8452fc27fca7fa7a2e1ceb7c2c76d906e75d68716a269294",
+      "since": "2026.52",
       "card": {
         "name": "Rokct",
         "kind": "AI business platform",
@@ -77,14 +83,14 @@
         "logo_back": "rokct"
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.48/rokctai__rokctai_frontend-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.48/rokctai__rokctai_frontend-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__rokctai_frontend-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__rokctai_frontend-phone.webp"
       }
     },
     {
       "repo": "RokctAI/hosting",
-      "hash": "3efb8010401ed94af9884bca8464bb68f7d45a703fd15567133b68d4d2a203df",
-      "since": "2026.50-b",
+      "hash": "3c9d47d633efe01accbf043e4db9839f2a8662cedfabf88c6edb3c5ff4ec2dc3",
+      "since": "2026.52",
       "card": {
         "name": "Cortex",
         "kind": "Our own work",
@@ -105,8 +111,8 @@
         ]
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__hosting-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-b/rokctai__hosting-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__hosting-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__hosting-phone.webp"
       }
     },
     {
@@ -139,8 +145,8 @@
     },
     {
       "repo": "RokctAI/polaris-web",
-      "hash": "934824357d8d78d9d49acdd8b84f7ba906fb2badce66a70b6106a8fe0bf11146",
-      "since": "2026.50",
+      "hash": "30a732b2cc37928835ffdf748905dcea5be5333a62deb5b64334d3f862ae1e5c",
+      "since": "2026.52",
       "card": {
         "name": "Polaris",
         "kind": "Lender",
@@ -169,15 +175,15 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__polaris-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-phone.webp"
       }
     },
     {
       "repo": "RokctAI/southriver-web",
-      "hash": "d0657870a20a9134904774f547f8078f8f95eddb376788cb7f689b84492c6868",
-      "since": "2026.50",
+      "hash": "67291e0b0f00a87112d0a92b7cfc875a8c5c45b25c1e86113f1a9f365c474c39",
+      "since": "2026.52",
       "card": {
         "name": "South River",
         "kind": "Bottled water",
@@ -198,14 +204,14 @@
         ]
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__southriver-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__southriver-web-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__southriver-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__southriver-web-phone.webp"
       }
     },
     {
       "repo": "RokctAI/sticks-web",
-      "hash": "021c2671322d245431b5ad04595e092bf1b0ba9b86b7742d240bb4a51bf46abf",
-      "since": "2026.50-c",
+      "hash": "024eb2ee11a19c04455c14356f15d349054570c32ee27429dd75c6622aac5b5c",
+      "since": "2026.52",
       "card": {
         "name": "Sticks",
         "kind": "AI employees",
@@ -242,18 +248,18 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-desktop.webp",
-        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-0.png",
-        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-1.png",
-        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-feat-1-2.png",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50-c/rokctai__sticks-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-desktop.webp",
+        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-0.png",
+        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-1.png",
+        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-2.png",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-phone.webp"
       }
     },
     {
       "repo": "RokctAI/supacharge-web",
-      "hash": "57a7ce9d0483864ebfde5fc8dad5a3822e993c33393a23168c287d6ce6932ccf",
-      "since": "2026.50",
+      "hash": "27ca7bf1f9188ead435f9bdf21d04deac70659c8b654e280af34993b9d656ac2",
+      "since": "2026.52",
       "card": {
         "name": "Supacharge",
         "kind": "Learning app",
@@ -286,9 +292,9 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.50/rokctai__supacharge-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-phone.webp"
       }
     },
     {
