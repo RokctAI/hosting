@@ -34,9 +34,9 @@
 // no `ogImage`: there is no hosting artwork in the sources, and base's
 // generated card draws the tagline on its own. No `url`: the storefront's
 // host is not fixed in any source yet; base falls back to the shell's
-// NEXT_PUBLIC_SITE_URL. Every number in the description is a plan fixture
-// fact (max_websites 1..100, max_databases 5..200, max_storage 10..500,
-// trial_period_days 14, currency USD).
+// NEXT_PUBLIC_SITE_URL. The words are the front
+// page's own (app/page.tsx); pages without a description of their own, a
+// shared link and llms.txt use them.
 
 /** The subset of base_sdk >= 1.15.0's SiteMetadataCopy this module fills. */
 export interface HostingSiteMetadata {
@@ -57,11 +57,11 @@ export interface HostingSiteMetadata {
 
 const HOSTING_SITE_METADATA: HostingSiteMetadata = {
   siteName: "CORTEX",
-  title: "CORTEX — website deployments, managed databases, NVMe storage",
-  tagline: "Website deployments, managed databases and NVMe storage on one plan",
+  title: "CORTEX: design and hosting for small businesses",
+  tagline: "Websites, logos, business plans and print, at one price before work starts",
   description:
-    "Hosting plans from CORTEX: Basic, Pro and Enterprise, billed monthly or yearly in USD, with 1 to 100 website deployments, 5 to 200 managed databases, 10GB to 500GB of NVMe storage and a 14-day trial on every plan.",
-  keywords: ["hosting", "website deployment", "managed databases", "NVMe storage", "CORTEX"],
+    "CORTEX, design and hosting for small businesses. Websites, logos, business plans, pitch decks, print and social posts, with one price before work starts.",
+  keywords: ["website design", "logo design", "business plan", "pitch deck", "hosting", "small business", "CORTEX"],
   icon: "/studio/brand/c-mark.png",
   locale: "en_ZA",
 };
