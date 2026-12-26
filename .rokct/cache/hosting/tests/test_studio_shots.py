@@ -117,7 +117,6 @@ class TestStudioShotsWiring(unittest.TestCase):
                      ".dark .st .shot .th-d{display:inline}"):
             self.assertIn(rule, css)
         copy = read(COPY)
-        self.assertEqual(copy.count('    site: "polaris",'), 1)
         self.assertEqual(copy.count('    site: "supacharge",'), 1)
 
     def test_footer_rule_untouched(self):
@@ -148,8 +147,8 @@ class TestStudioShotsWiring(unittest.TestCase):
                     "  params: params.map((p) => `${p.site}/${p.file}`),\n"
                     "  fallbacks: Object.fromEntries(params.map((p) => [`${p.site}/${p.file}`, s.studioShotFallback(p.site, p.file)])),\n"
                     "  originDefault: s.resolveStudioShotOrigin('supacharge', {}),\n"
-                    "  originNone: s.resolveStudioShotOrigin('polaris', {}),\n"
-                    "  originEnv: s.resolveStudioShotOrigin('polaris', { STUDIO_SHOTS_ORIGIN_POLARIS: 'https://polaris.example/x/' }),\n"
+                    "  originNone: s.resolveStudioShotOrigin('southriver', {}),\n"
+                    "  originEnv: s.resolveStudioShotOrigin('southriver', { STUDIO_SHOTS_ORIGIN_SOUTHRIVER: 'https://southriver.example/x/' }),\n"
                     "  originOff: s.resolveStudioShotOrigin('supacharge', { STUDIO_SHOTS_ORIGIN_SUPACHARGE: 'off' }),\n"
                     "  originBad: s.resolveStudioShotOrigin('supacharge', { STUDIO_SHOTS_ORIGIN_SUPACHARGE: 'javascript:alert(1)' }),\n"
                     "  src: s.studioShotSrc('studio', 'option-dark.webp'),\n"
@@ -161,10 +160,10 @@ class TestStudioShotsWiring(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         out = json.loads(run.stdout)
         # 1.10.0: the studio is also an "Our work" card (+4 work files).
-        self.assertEqual(len(out["params"]), 18)  # Polaris: no design options (item 1114)
+        self.assertEqual(len(out["params"]), 14)  # Polaris is out (item 1114)
         self.assertEqual(out["originDefault"], "https://supacharge.school")
         self.assertIsNone(out["originNone"])
-        self.assertEqual(out["originEnv"], "https://polaris.example")
+        self.assertEqual(out["originEnv"], "https://southriver.example")
         self.assertIsNone(out["originOff"])
         self.assertIsNone(out["originBad"])
         self.assertEqual(out["src"], "/studio/shots/studio/option-dark.webp")
@@ -173,7 +172,6 @@ class TestStudioShotsWiring(unittest.TestCase):
         # committed work proof, and the file is shipped.
         self.assertEqual(out["fallbacks"]["supacharge/option-light.webp"], "/studio/process/supacharge-c-light.webp")
         self.assertEqual(out["fallbacks"]["studio/option-dark.webp"], "/studio/process/studio-c-dark.webp")
-        self.assertEqual(out["fallbacks"]["polaris/desktop-dark.webp"], "/studio/work/polaris-desktop.webp")
         self.assertEqual(out["fallbacks"]["supacharge/phone-light.webp"], "/studio/work/supacharge-phone.webp")
         self.assertEqual(out["fallbacks"]["studio/desktop-dark.webp"], "/studio/work/studio-desktop.webp")
         for key, src in out["fallbacks"].items():

@@ -28,7 +28,7 @@
 // Options A and B are fixed, committed images.
 //
 // A site with no `origin` (its public address is not known yet) always
-// shows its committed pictures. STUDIO_SHOTS_ORIGIN_<SITE> (POLARIS,
+// shows its committed pictures. STUDIO_SHOTS_ORIGIN_<SITE> (SOUTHRIVER,
 // SUPACHARGE, SOUTHRIVER, STUDIO) sets or replaces an origin for one
 // deployment; "off" turns that site's live pictures off.
 
@@ -39,7 +39,7 @@ import {
 
 import { STUDIO_DESIGN_CASES, STUDIO_IMAGES, studioDesignImage } from "./studio-copy";
 
-export type StudioShotSiteId = "polaris" | "supacharge" | "southriver" | "studio";
+export type StudioShotSiteId = "supacharge" | "southriver" | "studio";
 export type StudioShotTheme = "light" | "dark";
 
 export interface StudioShotSite {
@@ -55,9 +55,6 @@ const OPTION: SiteShotFile[] = ["option-light.webp", "option-dark.webp"];
 const WORK: SiteShotFile[] = ["desktop-light.webp", "desktop-dark.webp", "phone-light.webp", "phone-dark.webp"];
 
 export const STUDIO_SHOT_SITES: Record<StudioShotSiteId, StudioShotSite> = {
-  // polaris-web main serves the v3 landing (polaris_sdk 1.8.0); its public
-  // address is not recorded anywhere yet, so set it here once it is known.
-  polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...WORK] },
   supacharge: { repo: "RokctAI/supacharge-web", origin: "https://supacharge.school", files: [...OPTION, ...WORK] },
   // southriver-web main has no home page yet ("/" answers 404).
   southriver: { repo: "RokctAI/southriver-web", origin: null, files: OPTION },
@@ -120,7 +117,6 @@ export function studioShotFallback(site: StudioShotSiteId, file: SiteShotFile): 
     return c && o ? studioDesignImage(c.id, o, theme) : null;
   }
   const work: Partial<Record<StudioShotSiteId, { desk: string; phone: string }>> = {
-    polaris: { desk: STUDIO_IMAGES.polarisDesk, phone: STUDIO_IMAGES.polarisPhone },
     supacharge: { desk: STUDIO_IMAGES.supaDesk, phone: STUDIO_IMAGES.supaPhone },
     studio: { desk: STUDIO_IMAGES.studioDesk, phone: STUDIO_IMAGES.studioPhone },
   };

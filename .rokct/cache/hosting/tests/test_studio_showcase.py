@@ -193,7 +193,7 @@ class TestListLoading(unittest.TestCase):
         for s in self.out["empty"]["sites"]:
             for key in ("phone", "desktop"):
                 # 1.15.0: the ROKCT and Polaris cards are their dark first screens.
-                m = re.fullmatch(r"/studio/shots/(studio|polaris|supacharge)/((?:phone|desktop)-(?:light|dark)\.webp)", s[key])
+                m = re.fullmatch(r"/studio/shots/(studio|supacharge)/((?:phone|desktop)-(?:light|dark)\.webp)", s[key])
                 self.assertTrue(m, s[key])
                 self.assertIn(f"{m.group(1)}: {{ repo:", shots)
         self.assertIn('const WORK: SiteShotFile[] = ["desktop-light.webp", "desktop-dark.webp", "phone-light.webp", "phone-dark.webp"];', shots)

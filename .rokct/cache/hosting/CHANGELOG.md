@@ -3,8 +3,11 @@
 ## 1.37.1
 
 * Polaris is no longer an example on the site until it is open for loans: an
-  unregistered lender may not advertise credit (agent queue item 1114). Built by
-  Claude Duet.
+  unregistered lender may not advertise credit (agent queue item 1114). Its
+  words and pictures are out everywhere, and a site test says so if they come
+  back. To put it back: revert this change. Built by Claude Duet.
+* A shared link, a search result and llms.txt say what CORTEX makes, no longer
+  the hosting plans in dollars that it dropped. Built by Claude Duet.
 
 ## 1.37.0
 

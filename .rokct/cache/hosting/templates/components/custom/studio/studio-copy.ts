@@ -134,8 +134,6 @@ export const STUDIO_HERO = {
 };
 
 export const STUDIO_IMAGES = {
-  polarisDesk: "/studio/work/polaris-desktop.webp",
-  polarisPhone: "/studio/work/polaris-phone.webp",
   supaDesk: "/studio/work/supacharge-desktop.webp",
   supaPhone: "/studio/work/supacharge-phone.webp",
   studioDesk: "/studio/work/studio-desktop.webp",
@@ -356,7 +354,7 @@ export const STUDIO_MARKS_ROKCT: StudioMarkSet = {
 
 export interface StudioCase {
   /** The site whose live pictures the proofs show (studio-shots.ts); `src` is the committed fallback. */
-  site: "studio" | "polaris" | "supacharge";
+  site: "studio" | "supacharge";
   /** The portfolio tab (1.8.0): its name and the line under it. */
   tab: string;
   sector: string;
@@ -409,24 +407,6 @@ export const STUDIO_CASES: StudioCase[] = [
     look: "Tall condensed capitals, a text serif, one oxblood accent on warm paper",
     logo: [],
     marks: STUDIO_MARKS_ROKCT,
-  },
-  {
-    site: "polaris",
-    tab: "Polaris",
-    sector: "Lender",
-    desk: {
-      src: STUDIO_IMAGES.polarisDesk,
-      alt: "Polaris home page on a desktop: 'The full cost, shown before you apply' beside step one of the loan application",
-      url: "polaris · home",
-      caption: "Polaris · Home",
-    },
-    phone: { src: STUDIO_IMAGES.polarisPhone, alt: "Polaris home page on a phone" },
-    kicker: "Polaris · Lender",
-    title: "A loan with the full cost on the page before anyone applies.",
-    body: "A short-term lender's public site. The first screen puts the full cost in the headline, with step one of the application beside it; the calculator below itemises the amount, the term, the interest, the fees and the total to repay, each under the ceiling the National Credit Act sets. Light and dark themes and a single green accent, every figure in tabular numerals.",
-    made: "Public website, loan calculator, phone and desktop layouts, light and dark themes",
-    look: "Light and dark themes, one accent, a display serif for the headlines",
-    logo: [],
   },
   {
     site: "supacharge",

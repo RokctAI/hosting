@@ -195,10 +195,7 @@ class TestDarkCards(unittest.TestCase):
         self.assertIn('phone: "/studio/shots/supacharge/phone-light.webp",', fallback)
         # The route can serve the dark files for both sites.
         shots = read(SHOTS)
-        self.assertIn(
-            'polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...WORK] },',
-            shots,
-        )
+        self.assertNotIn("polaris-web", shots)
         self.assertIn(
             'studio: { repo: "RokctAI/hosting", origin: null, files: [...OPTION, ...WORK] },',
             shots,
@@ -206,8 +203,6 @@ class TestDarkCards(unittest.TestCase):
 
     def test_committed_shots_keep_their_sizes(self):
         for name, size in (
-            ("polaris-desktop", (1200, 833)),
-            ("polaris-phone", (560, 1149)),
             ("studio-desktop", (1200, 833)),
             ("studio-phone", (560, 1149)),
         ):
@@ -221,8 +216,6 @@ class TestDarkCards(unittest.TestCase):
         except ImportError:
             raise unittest.SkipTest("Pillow not installed")
         for name in (
-            "polaris-desktop",
-            "polaris-phone",
             "studio-desktop",
             "studio-phone",
         ):

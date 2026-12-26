@@ -68,13 +68,12 @@ class TestRokctCard(unittest.TestCase):
 
     def test_rokct_leads_the_row_and_carries_the_marks(self):
         cases = COPY.split("export const STUDIO_CASES", 1)[1]
-        self.assertLess(cases.index('site: "studio"'), cases.index('site: "polaris"'))
+        self.assertLess(cases.index('site: "studio"'), cases.index('site: "supacharge"'))
         self.assertIn("marks: STUDIO_MARKS_ROKCT,", case_block("studio"))
 
-    def test_polaris_does_not_flip(self):
-        block = case_block("polaris")
-        self.assertIn("logo: [],", block)
-        self.assertNotIn("marks:", block)
+    def test_polaris_is_out(self):
+        # Out until it is open for loans (agent queue item 1114).
+        self.assertIsNone(case_block("polaris"))
         self.assertFalse([f for f in os.listdir(LOGO) if f.startswith("polaris")])
 
     def test_four_options_one_picked_and_the_final_is_real(self):

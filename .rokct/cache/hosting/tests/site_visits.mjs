@@ -213,6 +213,18 @@ await part("addresses", async () => {
   await ctx.close();
 });
 
+// ---- no loans on the site --------------------------------------------------------
+// Polaris comes back here only once it may lend (agent queue item 1114). If this fails after a new card or a
+// weekly portfolio version, take RokctAI/polaris-web out of hosting's showcase/ and portfolio/ again.
+await part("no loans", async () => {
+  for (const path of ["/", "/work", "/portfolio", "/portfolio/print", "/startups", "/order", "/legal/terms", "/legal/privacy", "/llms.txt", "/sitemap.xml"]) {
+    const { text } = await ask(path), found = [...text.matchAll(/.{0,40}(?:polaris|\bloans?\b|\blender\b).{0,40}/gi)].map((m) => m[0]);
+    check(text.length > 200 && !found.length, `no loans ${path}`, found.slice(0, 3).join(" | "));
+    check(!/billed monthly or yearly|managed databases|NVMe/i.test(text), `no old hosting plans ${path}`);
+  }
+  for (const path of ["/studio/shots/polaris/desktop-dark.webp", "/studio/process/polaris-c-dark.webp", "/studio/work/polaris-desktop.webp"]) check((await ask(path)).status === 404, `no loans: the picture ${path} is gone`);
+});
+
 // ---- the terms and the privacy policy --------------------------------------------
 await part("legal pages", async () => {
   const ctx = await browser.newContext({ viewport: VIEW, colorScheme: "light", reducedMotion: "reduce" });
