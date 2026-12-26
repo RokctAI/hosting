@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Active Next.js SDK list for the hosting shell (composed by The-Rokct-Protocol core/utils/nextjs/sdk_composer.py)",
   "_comment": "Registry templates are canonical: core/utils/frappe/composer/hosting.json carries an 'sdks' array, so the composer materializes composer.json from it on every compose and that wins over this committed copy (same clobber semantics as the flutter lane). This committed copy is the offline mirror of that template's sdks block, kept as the record of this shell's Next.js composition floor per SDK_ECOSYSTEM.md hard invariant 9. Change the registry template first, then mirror it here so the two do not drift. .rokct/lock.json records what actually composed.",
+  "data": "hybrid",
+  "_data_comment": "Shell-owned key, as in supacharge-web: base_sdk's site-data mode. The one kind here is legal (data/legal/*.md), installed by hosting_sdk at compose; lib/site-data/generate.mjs bundles it in the prebuild.",
   "sdks": [
     {
       "name": "telemetry_sdk",

@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/corporate",
       "path": "../corporate/corporate/nextjs",
       "ref": "main",
-      "commit": "edfb077ced54498b6aedb47e8e3e32d51ce7b307",
-      "version": "1.8.1",
+      "commit": "94b27176275832f15b56b95761a5a5441251670d",
+      "version": "1.8.2",
       "install_py_sha256": "6e03485fd03617ea1e175adc50354a91af25e213908371fa3581083d8aa7d4ba",
-      "content_sha256": "9ec707dfb0dd636ea0c2103cd8cca55b1715c81056f19081fa71cf6d5505486a"
+      "content_sha256": "f2d745d1e9d9e4c2f13b5277effe3e030c422220831684b1dcaa29792b54589b"
     },
     {
       "name": "hosting_sdk",

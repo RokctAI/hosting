@@ -313,7 +313,6 @@ next-env.d.ts
 /components/custom/studio/studio-showcase.ts
 /components/custom/studio/studio-sketch.tsx
 /components/custom/studio/studio-status.tsx
-/components/custom/studio/studio-terms.tsx
 /components/custom/studio/studio-work.tsx
 /components/custom/studio/studio.css
 /components/custom/submit-button.tsx
@@ -324,6 +323,8 @@ next-env.d.ts
 /components/ui/skeleton.module.css
 /components/ui/toast.tsx
 /components/ui/use-toast.ts
+/data/legal/privacy.md
+/data/legal/terms.md
 /db/index.ts
 /db/migrate.ts
 /db/schema.ts
