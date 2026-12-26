@@ -4,41 +4,41 @@
     "RokctAI/sticks-web": [
       {
         "title": "The approval card",
-        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-approval.webp",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-approval-v2.webp",
         "w": 1120,
-        "h": 1370,
+        "h": 1288,
         "callouts": [
           {
             "x": 0.14,
-            "y": 0.08,
+            "y": 0.075,
             "side": "L",
             "title": "Type before content",
             "line": "Read order runs from kind, to headline, to detail."
           },
           {
             "x": 0.5,
-            "y": 0.33,
+            "y": 0.3,
             "side": "R",
             "title": "Provenance chain",
             "line": "Who asked, who did it and who decides, on every action."
           },
           {
             "x": 0.3,
-            "y": 0.62,
+            "y": 0.6,
             "side": "L",
             "title": "No summary layer",
             "line": "The card shows the real message, so what you approve is what goes out."
           },
           {
             "x": 0.4,
-            "y": 0.77,
+            "y": 0.752,
             "side": "R",
             "title": "Human in the loop",
             "line": "Nothing leaves until the owner answers."
           },
           {
             "x": 0.5,
-            "y": 0.89,
+            "y": 0.877,
             "side": "L",
             "title": "Thumb-zone actions",
             "line": "Primary action full width, the two alternatives paired below."
@@ -47,9 +47,9 @@
       },
       {
         "title": "The live team feed",
-        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-team.webp",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/sticks-team-v2.webp",
         "w": 1200,
-        "h": 1226,
+        "h": 1228,
         "callouts": [
           {
             "x": 0.9,
@@ -85,7 +85,7 @@
     "RokctAI/polaris-web": [
       {
         "title": "The loan calculator",
-        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-calculator.webp",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-calculator-v2.webp",
         "w": 2320,
         "h": 1264,
         "callouts": [
@@ -128,7 +128,7 @@
       },
       {
         "title": "The loan tracker",
-        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-tracker.webp",
+        "image": "https://raw.githubusercontent.com/RokctAI/hosting/main/portfolio/elements/polaris-tracker-v2.webp",
         "w": 582,
         "h": 712,
         "callouts": [
