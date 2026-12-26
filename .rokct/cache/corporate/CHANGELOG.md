@@ -1,14 +1,5 @@
 # Changelog
 
-## 1.8.2
-
-* A shell's own legal page (`data/legal/<slug>.md`) is drawn with its headings,
-  lists, bold words and links, as `data/about.md` is. Before, a visitor read the
-  marks themselves ("## 1. ...", "**...**"). What a backend publishes stays the
-  text it is. Supacharge's terms and privacy policy are the first to use it.
-* A mail link may be written `[hello at example.com](email:hello at example.com)`:
-  people see and tap the address, and it stands nowhere in one piece.
-
 ## 1.8.1
 
 * An email address in a legal text or on the about page is hidden from the

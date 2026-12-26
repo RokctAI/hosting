@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "predev": "node lib/site-data/generate.mjs",
-    "prebuild": "node lib/site-data/generate.mjs && node scripts/site-shots-fetch.mjs RokctAI/hosting",
+    "prebuild": "node scripts/site-shots-fetch.mjs RokctAI/hosting",
     "build": "next build",
     "start": "next start",
     "db:migrate": "tsx -r dotenv/config db/migrate",

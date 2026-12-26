@@ -26,7 +26,6 @@
 
 import React from "react";
 
-import { Markdown } from "@/components/custom/company/markdown";
 import { EmailText } from "@/components/custom/email-text";
 import { tx } from "@/app/lib/i18n/phrases";
 /** One legal document as the page renders it. */
@@ -37,8 +36,6 @@ export interface LegalDoc {
   /** The body, as text (the doctype's `terms` field). */
   body: string;
   disabled: boolean;
-  /** The body is a shell's own `data/legal/<slug>.md`, so its headings, lists and links are drawn (1.8.2). */
-  markdown?: boolean;
 }
 
 /**
@@ -66,11 +63,7 @@ export interface LegalDocProps {
   className?: string;
 }
 
-/**
- * The document: an article with its title and its body. A shell's own
- * markdown page is drawn as headings, lists and links; anything a backend
- * published is the text it is, whitespace kept.
- */
+/** The document: an article with its title and its body, whitespace kept. */
 export function LegalDocView({ doc, className = "" }: LegalDocProps) {
   return (
     <article
@@ -80,13 +73,9 @@ export function LegalDocView({ doc, className = "" }: LegalDocProps) {
       <header className="mb-8 border-b border-black/10 dark:border-white/10 pb-6">
         <h1 className="text-3xl font-bold tracking-tight">{tx(doc.title)}</h1>
       </header>
-      {doc.markdown ? (
-        <Markdown source={doc.body} className="break-words text-base [&_h2]:mt-6 [&_h2]:text-xl" />
-      ) : (
-        <div className="whitespace-pre-wrap break-words text-base leading-relaxed opacity-80">
-          <EmailText text={tx(doc.body)} link={false} />
-        </div>
-      )}
+      <div className="whitespace-pre-wrap break-words text-base leading-relaxed opacity-80">
+        <EmailText text={tx(doc.body)} link={false} />
+      </div>
     </article>
   );
 }
