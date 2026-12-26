@@ -1,45 +1,45 @@
 {
   "schema": 1,
   "repo": "RokctAI/hosting",
-  "commit": "5f8fbc6a507ef6a9af39244e5c08ffbe3f4bc833",
-  "taken_at": "2026-12-26T14:52:51Z",
-  "dir": "shots/5f8fbc6a507ef6a9af39244e5c08ffbe3f4bc833",
+  "commit": "47fbfa9ce0e993904d7ff65a4242b5c30541a3aa",
+  "taken_at": "2026-12-26T16:12:31Z",
+  "dir": "shots/47fbfa9ce0e993904d7ff65a4242b5c30541a3aa",
   "files": {
     "desktop-light.webp": {
       "width": 1200,
       "height": 833,
-      "bytes": 45698,
-      "sha256": "2414c4dc51a142b8b30685981b6139f112f7c2e643b5164d10e22edab69e071a"
+      "bytes": 45914,
+      "sha256": "5226d5b3aa7969de03393193f719e011ba6a897c1c1e544df81b6de7396c3f6e"
     },
     "desktop-dark.webp": {
       "width": 1200,
       "height": 833,
-      "bytes": 45486,
-      "sha256": "7b120575cca302db1e5602cc8d4066a587e53a1f3d863de3ed795e11cc2a0368"
+      "bytes": 45652,
+      "sha256": "1aa607e00db790ec85e8943728889e7564d2886ee83c6c9acae182e10555e2d0"
     },
     "option-light.webp": {
       "width": 800,
       "height": 500,
-      "bytes": 26848,
-      "sha256": "92c60139d30ffa490ebce72622f57170e12e444e0b6d2609e039afe97ad2950b"
+      "bytes": 26916,
+      "sha256": "952f3d6e1908f14c22d38f8617abe23adc6f124dbfcdb6fd76f3cbe727baa30a"
     },
     "option-dark.webp": {
       "width": 800,
       "height": 500,
-      "bytes": 26810,
-      "sha256": "8df0b50c760a5bd5ba7db0add9791482ac4d5033f01b0c11f951b83e534d83d5"
+      "bytes": 26874,
+      "sha256": "c6a92ec98fd70792b7a704c58fe5e515e2b2b2cff8579a01273c7f1c87c51983"
     },
     "phone-light.webp": {
       "width": 560,
       "height": 1149,
-      "bytes": 50346,
-      "sha256": "09abcf8153755f9e21f5edc6d8c10046851dec83e68116b253bca2eb47b3bfe6"
+      "bytes": 50362,
+      "sha256": "8d104407a9b7a7c935705c70b35d22a51ae69d576dfc1caefe1a721b9a14a8c7"
     },
     "phone-dark.webp": {
       "width": 560,
       "height": 1149,
-      "bytes": 49916,
-      "sha256": "df05c801a6b0f6203a5dc2c2f440e8f56296948eecd7dd8bc48ce86f09a81c60"
+      "bytes": 49824,
+      "sha256": "3ea64d968a960f377c9a032e5308a35eb886eadeac937dbef87b8f19daec86ce"
     }
   }
 }
