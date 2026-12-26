@@ -161,7 +161,7 @@ class TestStudioShotsWiring(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         out = json.loads(run.stdout)
         # 1.10.0: the studio is also an "Our work" card (+4 work files).
-        self.assertEqual(len(out["params"]), 20)
+        self.assertEqual(len(out["params"]), 18)  # Polaris: no design options (item 1114)
         self.assertEqual(out["originDefault"], "https://supacharge.school")
         self.assertIsNone(out["originNone"])
         self.assertEqual(out["originEnv"], "https://polaris.example")

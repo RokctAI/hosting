@@ -633,24 +633,8 @@ export const studioDesignImage = (id: string, o: StudioDesignOption, theme: "lig
   `/studio/process/${id}-${o.key}-${theme}.webp`;
 
 export const STUDIO_DESIGN_CASES: StudioDesignCase[] = [
-  {
-    id: "polaris",
-    tab: "Polaris",
-    sector: "Online lender",
-    brief: {
-      client: "Polaris, an online short-term lender",
-      sells: "Loans from R500 to R8\u202F000, repaid over one to six months, applied for online.",
-      to: "Working people short for the rent, the car or a tight month.",
-      ask: "Show the full cost before anyone applies, and feel as steady as a bank.",
-    },
-    options: [
-      { key: "a", name: "Calculator first", alt: "Option A for Polaris: a centred serif headline over the loan calculator, with a green italic line" },
-      { key: "b", name: "Itemised statement", alt: "Option B for Polaris: 'Four lines. Nothing else to pay.' beside a dark statement of every fee on a R3 000 loan" },
-      { key: "c", name: "Product first", alt: "Option C for Polaris: 'The full cost, shown before you apply' beside a loan application that checks affordability" },
-    ],
-    chosen: "c",
-    why: "It answers the brief in one screen: the full cost is the headline, and the affordability check sits beside it before anyone applies.",
-  },
+  // Polaris is out until it is open for loans: an unregistered lender may not
+  // advertise credit (agent queue item 1114). Its case stands in git history.
   {
     id: "southriver",
     tab: "South River",

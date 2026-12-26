@@ -181,11 +181,10 @@ class TestListLoading(unittest.TestCase):
         for root in ("empty", "missing", "bad"):
             r = self.out[root]
             self.assertTrue(r["fallback"], root)
-            self.assertEqual([s["name"] for s in r["sites"]], ["CORTEX", "Polaris", "Supacharge"], root)
+            self.assertEqual([s["name"] for s in r["sites"]], ["CORTEX", "Supacharge"], root)
             urls = {s["name"]: s["url"] for s in r["sites"]}
             self.assertEqual(urls, {
                 "CORTEX": "https://cortexagency.co",
-                "Polaris": "https://polaris.cortexagency.co",
                 "Supacharge": "https://supacharge.school",
             })
 
@@ -341,7 +340,7 @@ import { loadShowcase } from './studio-showcase-load.ts';
 import { showcasePhase, showcaseRescueList, showcaseIsLocal, STUDIO_SHOWCASE_FALLBACK } from './studio-showcase.ts';
 const names = (l) => l.map((s) => s.name);
 const remote = STUDIO_SHOWCASE_FALLBACK.map((s, i) => i === 1 ? { ...s, phone: 'https://raw.githubusercontent.com/RokctAI/polaris-web/site-shots/p.webp' } : s);
-const proto = STUDIO_SHOWCASE_FALLBACK.map((s, i) => i === 2 ? { ...s, desktop: '//cdn.example/d.webp' } : s);
+const proto = STUDIO_SHOWCASE_FALLBACK.map((s, i) => i === 1 ? { ...s, desktop: '//cdn.example/d.webp' } : s);
 const reg = loadShowcase('reg', { SITE_SHOTS_REPO: 'RokctAI/hosting' });
 const none = loadShowcase('missing', {});
 console.log(JSON.stringify({
@@ -394,7 +393,7 @@ class TestAllDroppedAtRuntime(unittest.TestCase):
     def test_stand_in_only_when_its_pictures_are_bundled(self):
         o = self.out
         self.assertEqual(o["local"], [True, False, False, False, False])
-        self.assertEqual(o["bundled"], ["CORTEX", "Polaris", "Supacharge"])
+        self.assertEqual(o["bundled"], ["CORTEX", "Supacharge"])
         self.assertEqual(o["alreadyFallback"], [])
         self.assertEqual(o["remotePicture"], [])
         self.assertEqual(o["protocolRelative"], [])
@@ -404,7 +403,7 @@ class TestAllDroppedAtRuntime(unittest.TestCase):
         o = self.out
         self.assertEqual(o["reg"]["fallback"], False)
         self.assertEqual(o["reg"]["sites"], ["Alpha", "Beta"])
-        self.assertEqual(o["reg"]["rescue"], ["CORTEX", "Polaris", "Supacharge"])
+        self.assertEqual(o["reg"]["rescue"], ["CORTEX", "Supacharge"])
         self.assertEqual(o["reg"]["own"], ["RokctAI/hosting"])
         # Already showing the built-in list: nothing further to fall back to.
         self.assertEqual(o["none"], {"fallback": True, "rescue": []})

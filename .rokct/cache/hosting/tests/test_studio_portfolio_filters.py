@@ -168,7 +168,6 @@ class TestServicesAndLogo(unittest.TestCase):
     def test_built_in_list_declares_its_services(self):
         self.assertEqual(self.out["fallback"], [
             ["CORTEX", ["website", "logo"], True, None],
-            ["Polaris", ["website"], True, None],
             ["Supacharge", ["website"], True, None],
         ])
 

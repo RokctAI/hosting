@@ -182,19 +182,21 @@ class TestFlipButtonOneCorner(unittest.TestCase):
 
 
 class TestDarkCards(unittest.TestCase):
-    def test_polaris_and_rokct_fallbacks_are_dark(self):
+    def test_cortex_fallback_is_dark(self):
         rules = read(RULES)
         fallback = rules.split("export const STUDIO_SHOWCASE_FALLBACK", 1)[1].split(
             "\n];", 1
         )[0]
-        for site in ("studio", "polaris"):
+        # Polaris is out until it is open for loans (agent queue item 1114).
+        self.assertNotIn("polaris", fallback)
+        for site in ("studio",):
             for k in ("phone", "desktop"):
                 self.assertIn(f'{k}: "/studio/shots/{site}/{k}-dark.webp",', fallback)
         self.assertIn('phone: "/studio/shots/supacharge/phone-light.webp",', fallback)
         # The route can serve the dark files for both sites.
         shots = read(SHOTS)
         self.assertIn(
-            'polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...OPTION, ...WORK] },',
+            'polaris: { repo: "RokctAI/polaris-web", origin: null, files: [...WORK] },',
             shots,
         )
         self.assertIn(

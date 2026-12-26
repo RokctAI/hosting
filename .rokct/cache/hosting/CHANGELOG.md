@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.1
+
+* Polaris is no longer an example on the site until it is open for loans: an
+  unregistered lender may not advertise credit (agent queue item 1114). Built by
+  Claude Duet.
+
 ## 1.37.0
 
 * Cortex has full terms and a privacy policy (Ray 2026-12-26: "and cortex as
@@ -13,11 +19,6 @@
   yet), what each phase is worth, two rounds of changes, work made with AI, and
   whose the work is. An order without phases (a plan, a logo, print) no longer
   promises a first render in 24 hours. Built by Claude Duet.
-* On a phone the ".co" of the name in the header is no longer cut off while the
-  page opens. Built by Claude Duet.
-* Hosting is free for the first two years, no longer for life (Ray 2026-12-26:
-  "free forever hosting might need to be change to two years"), everywhere the
-  site and its emails said so. Built by Claude Duet.
 
 ## 1.34.2
 
