@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.37.0
+
+* Cortex has full terms and a privacy policy (Ray 2026-12-26: "and cortex as
+  those are the ones that will go live"). The texts stand here in
+  templates/data/legal/ (how-to: docs/legal.md); corporate_sdk 1.8.2 draws them
+  and hosting_sdk gives them the CORTEX header, faces and footer (legal-frame.tsx).
+  /terms, which said "Draft wording", leads to /legal/terms, and its old page is
+  removed. The footer and the order form link both pages.
+* The order form and the customer's email carry the main points of the same
+  terms: due dates come by email (the status page they promised doesn't exist
+  yet), what each phase is worth, two rounds of changes, work made with AI, and
+  whose the work is. An order without phases (a plan, a logo, print) no longer
+  promises a first render in 24 hours. Built by Claude Duet.
+* On a phone the ".co" of the name in the header is no longer cut off while the
+  page opens. Built by Claude Duet.
+* Hosting is free for the first two years, no longer for life (Ray 2026-12-26:
+  "free forever hosting might need to be change to two years"), everywhere the
+  site and its emails said so. Built by Claude Duet.
+
+## 1.34.2
+
+* The client's words on the home page stand between real quote marks, and the
+  colour picker says "don't": both showed the letters of the code (agent queue
+  item 816). A test keeps such codes out of texts given to tx(). Built by
+  Claude Duet.
+
+## 1.34.1
+
+* A backup's time on the hosting panel reads on the reader's own clock, not two hours early. Uses base_sdk 1.84.0's `storedMoment`, so base goes first (queue item 550). Built by Claude Duet.
+
 ## 1.34.0
 
 * The orders address on /order, /startups and /terms is hidden from the programs

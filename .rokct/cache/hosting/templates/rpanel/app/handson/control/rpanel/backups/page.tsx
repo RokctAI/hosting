@@ -69,6 +69,7 @@ import {
 import { getClientWebsites } from "@/app/actions/handson/control/rpanel/websites/get-client-websites";
 import { useToast } from "@/components/ui/use-toast";
 import { useSearchParams } from "next/navigation";
+import { storedMoment } from "@/app/lib/stored-time";
 
 interface Backup {
   name: string;
@@ -347,7 +348,7 @@ function BackupsContent() {
                       {backup.file_size_mb ? `${backup.file_size_mb} MB` : "-"}
                     </TableCell>
                     <TableCell>
-                      {new Date(backup.creation).toLocaleDateString()}
+                      {storedMoment(backup.creation).toLocaleDateString()}
                     </TableCell>
                     <TableCell>
                       <span

@@ -41,8 +41,8 @@ export const STUDIO_ORDER_API = "/api/studio/order";
  */
 export const STUDIO_STARTUPS_COPY = {
   kicker: "For startups and SMMEs",
-  title: "A website and brand for your startup, hosted free for life.",
-  lede: "Brand colours and type, a four-page website and copy written for you, for one once-off price. Hosting is free for life for the first 1,000 small business owners. Order below; we send your brief back to confirm before any work starts.",
+  title: "A website and brand for your startup, hosted free for two years.",
+  lede: "Brand colours and type, a four-page website and copy written for you, for one once-off price. The first two years of hosting are free for the first 1,000 small business owners. Order below; we send your brief back to confirm before any work starts.",
 };
 /** GET ?name=<domain>: is a wanted domain free to register? (1.20.3) */
 export const STUDIO_DOMAIN_API = "/api/studio/domain";
@@ -51,10 +51,10 @@ export const STUDIO_ORDER_COPY = {
   kicker: "Order",
   title: "Order your site.",
   lede: "Three steps: your details, a review, then payment. About two minutes. We turn your answers into a brief and send it back to you to confirm.",
-  foreverTitle: "Forever hosting, free",
-  foreverText: "Your site stays hosted for as long as it is with us. Free for the",
+  hostingTitle: "Two years of hosting, free",
+  hostingText: "The first two years cost you nothing, from the day your site goes live. For the",
   /** 1.20.8 (Ray): the limit, emphasised on its own. */
-  foreverLimit: "first 1,000 businesses",
+  hostingLimit: "first 1,000 businesses",
   moneyBackTitle: "Money-back guarantee",
   moneyBackText: "If your first render is late, you get a full refund.",
   photosNone: "No photos? We use royalty-free photos chosen for your trade, at no extra cost.",
@@ -76,9 +76,10 @@ export const STUDIO_ORDER_COPY = {
   okRef: "Your reference",
   termsKicker: "The terms",
   termsTitle: "What you agree to when you order.",
-  /** 1.21.2: the Review step links the full terms page. */
-  termsHref: "/terms",
-  termsNote: "Draft wording in plain language. Your acknowledgement email carries the same terms.",
+  /** 1.21.2: the Review step links the full terms page; 1.37.0: the site's own legal pages. */
+  termsHref: "/legal/terms",
+  privacyHref: "/legal/privacy",
+  termsNote: "These are the main points. Your acknowledgement email carries them too.",
   filesHint: "Pictures (PNG, JPG, WEBP, GIF, SVG) or PDF. Up to 8 files and 4 MB in all; larger files can follow by email.",
 } as const;
 
@@ -638,37 +639,53 @@ export function studioMayThank(email: string, now: number = Date.now()): boolean
   return g.__studioThanks.allow(studioInboxKey(email), now);
 }
 
-// ---- The Terms ------------------------------------------------------------------
-// website-service/offer-and-intake.md, "Terms" (draft wording, plain
-// language; Ray approved the rules on 30 Oct and 1 Nov, the final text is
-// his to confirm). Point 6 carries no figure: the values are the slot in
-// studio-order-config.ts. Point 10 takes the orders address from config.
+// ---- The main points of the terms --------------------------------------------------
+// The full terms are data/legal/terms.md, shown on /legal/terms
+// (1.37.0). These are their main points, for the order form and the customer's
+// email: whoever changes one changes the other. The five parts of the price
+// stand here once; data/legal/terms.md, section 5, carries the same.
 export interface StudioOrderTerm {
   b: string;
   t: string;
+  /** Only for the website bundle, which runs in the five phases. */
+  website?: true;
+}
+
+/** What each phase is worth, in percent of the price, in phase order. */
+export const STUDIO_PHASE_PARTS = [10, 25, 25, 25, 15] as const;
+
+/** The website bundle is the one order that runs in phases, with the 24-hour first render. */
+export function studioIsWebsite(service: string): boolean {
+  return service === STUDIO_PRICE_ROWS[0].name;
 }
 
 export function studioOrderTerms(ordersEmail: string): StudioOrderTerm[] {
   return [
     { b: "Payment", t: "You pay the full price before work starts." },
-    { b: "Phases", t: "We work in phases. After each phase we send you a render. You approve it before we start the next phase." },
-    { b: "Due dates", t: "We show the due date of each phase on your status page." },
+    { b: "Phases", website: true, t: "We work in phases. After each phase we send you a render. You approve it before we start the next phase." },
+    { b: "Due dates", t: "We email you the due date, and tell you when it moves because we are waiting for you." },
     {
       b: "First render in 24 hours",
-      t: "We send your first render (phase 2) within 24 hours of your confirmed brief. If we miss that, you get a full refund.",
+      website: true,
+      t: "We send your first render (phase 2) within 24 hours of having both your confirmed brief and your payment. If we miss that, you get a full refund.",
     },
     {
       b: "Later phases",
-      t: "Every later phase has a due date on your status page. The clock pauses while we wait for you (a logo, an answer, an approval); that shows as a blocker, and the due date moves. If we miss a due date while the clock was running, that phase is refunded. No refund is due for time lost waiting on you.",
+      website: true,
+      t: "The clock pauses while we wait for you (a logo, an answer, an approval). If we miss a due date while the clock was running, that phase is refunded.",
     },
-    { b: "Step values", t: "Each phase shows what it is worth, so you always know what you have received." },
-    { b: "Cancel anytime", t: "You can cancel at any time. You keep everything we have delivered, but delivered work is not refunded." },
+    { b: "Step values", website: true, t: `The phases are worth ${STUDIO_PHASE_PARTS.slice(0, 4).join("%, ")}% and ${STUDIO_PHASE_PARTS[4]}% of the price, in their order.` },
+    { b: "Changes", website: true, t: "Each phase includes two rounds of changes. More rounds get a price first." },
+    { b: "Cancel anytime", t: "You can cancel at any time. You keep what we have delivered, and we pay back the part we haven't delivered." },
+    { b: "Made with AI", t: "Much of our work is made with artificial intelligence, and we answer for it. Check names, prices and facts before you approve." },
+    { b: "Yours", t: "What we make for you is yours once it is paid for and delivered." },
     {
       b: "Domain",
+      website: true,
       t: "We work with .co.za or .com domains only. The first year of the domain is included in the deal price. We register and hold it for you and renew it each year you pay the yearly renewal; if a renewal is not paid, we do not renew it. If you already have a domain, the deal price stays the same: there is no discount.",
     },
-    { b: "Hosting", t: "Lifetime hosting is included for the life of the site, for the first 1,000 small business owners, under fair use." },
-    { b: "Your code", t: STUDIO_SOURCE_LINE },
+    { b: "Hosting", website: true, t: "The first two years of hosting are free for the first 1,000 small business owners, under fair use. We tell you the price at least 60 days before they end, and you can leave with your code." },
+    { b: "Your code", website: true, t: STUDIO_SOURCE_LINE },
     // 1.20.8 (Ray, 13:31Z): the order flow is email only.
     { b: "Contact", t: `Email ${ordersEmail}, for questions, briefs, logos and photos.` },
   ];
@@ -676,7 +693,7 @@ export function studioOrderTerms(ordersEmail: string): StudioOrderTerm[] {
 
 /** The 24-hour promise, in the words the acknowledgement uses. */
 export const STUDIO_ORDER_PROMISE =
-  "Your first render comes within 24 hours of your confirmed brief. If we miss that, you get a full refund.";
+  "Your first render comes within 24 hours of having both your confirmed brief and your payment. If we miss that, you get a full refund.";
 
 /** The five phases, in order (studio-copy's process), for the step-values slot. */
 export const STUDIO_ORDER_PHASES = ["Brief confirmed", "Colour system and logo", "Page designs", "Site build preview", "Launch"] as const;

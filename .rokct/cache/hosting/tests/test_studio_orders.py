@@ -250,9 +250,11 @@ const cfg = { from: 'CORTEX <orders@mystudio.co.za>', ordersEmail: 'orders@mystu
 const mails = buildStudioOrderMails(ok.order, att, cfg, 'RK-20261101-ABC123');
 const valued = buildStudioOrderMails(ok.order, att, cfg, 'RK-1', [850, 2125, 2125, 2125, 1275]);
 const partial = buildStudioOrderMails(ok.order, att, cfg, 'RK-2', [850, null, 2125, 2125, 1275]);
+const plan = validateStudioOrder({ ...base, service: 'Business plan · Starter', colour: '' }, []);
+const planAck = buildStudioOrderMails(plan.order, [], cfg, 'RK-3').ack;
 const lim = createStudioRateLimiter(2, 1000);
 const out = {
-  ok: ok.ok, order: ok.order, mails, valuedText: valued.ack.text, valuedHtml: valued.ack.html, partialText: partial.ack.text,
+  ok: ok.ok, order: ok.order, mails, valuedText: valued.ack.text, valuedHtml: valued.ack.html, partialText: partial.ack.text, planAck,
   terms: studioOrderTerms('orders@mystudio.co.za'),
   missing: validateStudioOrder({ terms: 'yes' }, []),
   badEmail: validateStudioOrder({ ...base, email: 'nope' }, []),
@@ -314,11 +316,21 @@ class TestEmails(unittest.TestCase):
 
     def test_ack_has_the_24_hour_promise(self):
         for part in ("text", "html"):
-            self.assertIn("within 24 hours of your confirmed brief", self.ack[part])
+            self.assertIn("within 24 hours of having both your confirmed brief and your payment", self.ack[part])
             self.assertIn("full refund", self.ack[part])
 
+    def test_an_order_without_phases_is_promised_none(self):
+        # 1.37.0: a plan, a logo or print has no first render in 24 hours, no phases, no domain.
+        for part in ("text", "html"):
+            self.assertNotIn("24 hours of having", self.out["planAck"][part])
+            for gone in ("Later phases", "Step values", "two years of hosting"):
+                self.assertNotIn(gone, self.out["planAck"][part])
+            for kept in ("Cancel anytime", "Made with AI", "privacy policy"):
+                self.assertIn(kept, self.out["planAck"][part])
+
     def test_ack_shows_every_term(self):
-        self.assertEqual(len(self.out["terms"]), 11)  # 1.20.8: + "Your code"
+        self.assertEqual(len(self.out["terms"]), 14)  # 1.37.0: + "Changes", "Made with AI", "Yours"
+        self.assertIn("10%, 25%, 25%, 25% and 15%", self.ack["text"])
         for t in self.out["terms"]:
             self.assertIn(f"{t['b']}: {t['t']}", self.ack["text"])
             self.assertIn(t["b"], self.ack["html"])
@@ -337,7 +349,8 @@ class TestEmails(unittest.TestCase):
             # 1.20.7: the price lines (amount charged) are the only rand figures.
             plain = re.sub(r"(Total charged \(ZAR\)|Price: [^:\n]+|Amount)[:\s]*R[\d,]+( \(normally R[\d,]+\))?", "", re.sub(r"<[^>]+>", "\n", self.ack[part]))
             self.assertNotRegex(plain, r"R\s?\d")
-            self.assertNotIn("%", re.sub(r"<[^>]+>", "", self.ack[part]))
+            # 1.37.0: the terms say what each phase is worth in parts of the price, once.
+            self.assertEqual(re.sub(r"<[^>]+>", "", self.ack[part]).count("%"), 5)
             self.assertNotIn("What each phase is worth", self.ack[part])
         self.assertNotIn("WHAT EACH PHASE IS WORTH", self.out["partialText"])
         partial = re.sub(r"(Total charged \(ZAR\)|Price: [^:]+|Amount): [^\n]*", "", self.out["partialText"])

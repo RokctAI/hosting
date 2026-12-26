@@ -72,8 +72,8 @@ export function studioPrice(usd: number, fmt: StudioPriceFormat, cur: StudioCurr
 
 // The website and brand bundle is Ray's advert deal, set in RAND (Ray,
 // 30 Oct, website-service/offer-and-intake.md): R10,500 is the normal price (R8,500 until Ray, 2026-11-09),
-// shown struck through, and R2,500 is the offer, with free lifetime hosting
-// for the first 1,000. Outside South Africa the dollar equivalent shows
+// shown struck through, and R2,500 is the offer, with two years
+// of free hosting for the first 1,000 (Ray 2026-12-26). Outside South Africa the dollar equivalent shows
 // ("dollar is fine for outsiders"): each figure converted once at the same
 // fixed rate and rounded to whole dollars, the saving taken as normal minus
 // offer in the shown currency so the three numbers always add up.
@@ -129,7 +129,7 @@ export const STUDIO_HERO = {
     { b: "One price, before we start", t: "Paid in full up front, fixed for the job." },
     { b: "Five phases, five renders", t: "Nothing moves on until you approve." },
     { b: "A status page for your order", t: "Each phase, its due date, any blocker." },
-    { b: "Free hosting for life", t: "For the first 1,000 small business owners." },
+    { b: "Two years of free hosting", t: "For the first 1,000 small business owners." },
   ],
 };
 
@@ -163,19 +163,19 @@ export const STUDIO_SERVICES_HEAD = {
   title: "Six things a small business needs. Done for you.",
   aside:
     "You answer a short form. Our team does the rest, and you approve the result at each step. Prices are shown in rand for South Africa, with the dollar figure beside.",
-  foot: "Free lifetime hosting is for the first 1,000 small business owners, for the life of the site, under fair use. The first year of a .co.za or .com domain name is included in the deal price; if you already have a domain, the price stays the same. We register and hold it for you and renew it each year you pay the yearly renewal; if a renewal isn't paid, we don't renew it.",
+  foot: "The first two years of hosting are free for the first 1,000 small business owners, under fair use. We tell you the price at least 60 days before they end. The first year of a .co.za or .com domain name is included in the deal price; if you already have a domain, the price stays the same. We register and hold it for you and renew it each year you pay the yearly renewal; if a renewal isn't paid, we don't renew it.",
 };
 
 export const STUDIO_SERVICES: StudioService[] = [
   {
     name: "Website and brand",
-    flag: "Free lifetime hosting · first 1,000",
+    flag: "Two years of free hosting · first 1,000",
     body: "A finished business website and the brand to go with it: colours and type. Four pages, every word written for you from your answers, a WhatsApp button on every page, laid out for phones, tablets and computers.",
     includes: [
       "Colours and type (a logo is an add-on)",
       "Home, about, services, contact",
       "Copy written from your answers",
-      "Hosting free for life, for the first 1,000",
+      "Two years of hosting free, for the first 1,000",
     ],
     ask: { label: "Ask about a website", text: "Hi CORTEX, I'm asking about a website and brand" },
     price: { kind: "deal", unit: "once-off" },
@@ -732,8 +732,8 @@ export interface StudioPriceRow {
 export const STUDIO_PRICE_ROWS: StudioPriceRow[] = [
   {
     name: "Website and brand bundle",
-    tag: "Free lifetime hosting · first 1,000 owners",
-    what: "Brand colours and type, four-page website, copy written for you, hosted for life. Logo design is an add-on.",
+    tag: "Two years of free hosting · first 1,000 owners",
+    what: "Brand colours and type, four-page website, copy written for you, two years of hosting. Logo design is an add-on.",
     price: { kind: "deal", unit: "once-off" },
     lead: true,
   },
@@ -858,8 +858,8 @@ export const STUDIO_HOSTING_HEAD = {
 
 export const STUDIO_HOSTING_COST = {
   kicker: "What it costs",
-  big: "Hosting is free for the life of your site, for the first 1,000 small business owners.",
-  lines: ["Fair use. No monthly hosting fee.", "The first year of your .co.za or .com domain is included. After that you pay its yearly renewal, or we don't renew it."],
+  big: "The first two years of hosting are free, for the first 1,000 small business owners.",
+  lines: ["Fair use. The two years start on the day your site goes live, and we tell you the price at least 60 days before they end.", "The first year of your .co.za or .com domain is included. After that you pay its yearly renewal, or we don't renew it."],
   lasts:
     "All of this lasts for as long as your site is hosted with us. You get the app shell repo we clone for you, so if you ever move your site elsewhere, its code is yours to take, and the weekly care stops.",
 };
@@ -957,7 +957,7 @@ export const STUDIO_PROCESS = {
     big: "If we miss the due date of your first render, you get a full refund.",
     small: "The first render is the phase 2 colour system and logo. Its due date is on your status page from the day you pay.",
     /** 1.20.8 (Ray): the limit, emphasised in the highlight. */
-    limit: "Free lifetime hosting: first 1,000 businesses only.",
+    limit: "Two years of free hosting: first 1,000 businesses only.",
   },
   terms: [
     { b: "Payment", t: "You pay the full price before work starts. No deposit split." },
@@ -967,7 +967,7 @@ export const STUDIO_PROCESS = {
       t: "If we are waiting on you for a logo, an answer or an approval, the due date moves and no refund is due. You see it as a blocker.",
     },
     { b: "Domain", t: "We work with .co.za or .com only. The first year of the domain is included in the deal price; if you already have one, the price stays the same, with no discount. We hold it and renew it each year the renewal is paid. If it isn't paid, we don't renew it." },
-    { b: "Hosting", t: "Free for the life of the site for the first 1,000 small business owners, under fair use." },
+    { b: "Hosting", t: "The first two years are free for the first 1,000 small business owners, under fair use. We tell you the price at least 60 days before they end." },
   ],
   intake: {
     kicker: "What we ask you",
@@ -1008,7 +1008,7 @@ export const STUDIO_INTAKE_FORM = {
   special: {
     kicker: "The special",
     name: "Website and brand bundle",
-    covers: "Brand colours and type, a four-page website, copy written for you, and free lifetime hosting for the first 1,000 owners. A logo is not included: add it below at a discount.",
+    covers: "Brand colours and type, a four-page website, copy written for you, and two years of free hosting for the first 1,000 owners. A logo is not included: add it below at a discount.",
   },
   addons: {
     legend: "Add to your brief",
@@ -1106,7 +1106,8 @@ export const STUDIO_FOOTER = {
     { href: "/startups", label: "Startups" },
     { href: "/work", label: "Portfolio" },
     { href: "/order", label: "Order" },
-    { href: "/terms", label: "Terms" },
+    { href: "/legal/terms", label: "Terms" },
+    { href: "/legal/privacy", label: "Privacy" },
   ] as const,
   // The copyright and credit come from base_sdk's SiteCredit (1.5.1, Ray,
   // 2026-10-31: "all site will be copyright sitename then built with love

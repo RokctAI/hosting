@@ -195,7 +195,7 @@ await part("addresses", async () => {
   await ctx.route((u) => u.hostname !== HOST, (r) => r.abort());
   const page = await ctx.newPage(); page.setDefaultTimeout(10000);
   const scripts = new Set(), bot = /[\w.+%-]+@(?:[a-z\d-]+\.)+[a-z]{2,}\b|mailto:/gi;
-  for (const path of ["/", "/order", "/startups", "/terms", "/work", "/portfolio", "/status"]) {
+  for (const path of ["/", "/order", "/startups", "/legal/terms", "/legal/privacy", "/work", "/portfolio", "/status"]) {
     const { text } = await ask(path, { headers: other });
     const found = [...text.matchAll(bot)].map((m) => m[0]);
     check(!found.length && !text.includes("prize"), `addresses ${path}`, found.join(" "));
@@ -204,12 +204,51 @@ await part("addresses", async () => {
   const said = [];
   for (const path of scripts) for (const m of (await ask(path)).text.matchAll(bot)) said.push(m[0]);
   check(scripts.size > 0 && !said.some((a) => a.toLowerCase().endsWith(HOST) || a.endsWith("rokct.ai")), "addresses in the scripts", said.join(" "));
-  for (const path of ["/order", "/startups", "/terms"]) {
+  for (const path of ["/order", "/startups", "/legal/terms", "/legal/privacy"]) {
     await page.goto(`${SITE}${path}`, { waitUntil: "networkidle" });
     check((await page.evaluate(() => document.body.innerText)).includes(`orders@${HOST}`), `addresses a person sees ${path}`);
-    if (path !== "/terms") check(await page.locator(`a[href="mailto:orders@${HOST}"]`).count() === 1, `addresses a tap ${path}`);
-    await page.screenshot({ path: `${OUT}/address${path.replace("/", "-")}-${SIZE}.png`, fullPage: true });
+    check(await page.locator(`a[href="mailto:orders@${HOST}"]`).count() >= 1, `addresses a tap ${path}`);
+    await page.screenshot({ path: `${OUT}/address${path.replaceAll("/", "-")}-${SIZE}.png`, fullPage: true });
   }
+  await ctx.close();
+});
+
+// ---- the terms and the privacy policy --------------------------------------------
+await part("legal pages", async () => {
+  const ctx = await browser.newContext({ viewport: VIEW, colorScheme: "light", reducedMotion: "reduce" });
+  await ctx.route((u) => u.hostname !== HOST, (r) => r.abort());
+  const page = await ctx.newPage(); page.setDefaultTimeout(10000);
+  const broken = []; page.on("pageerror", (x) => broken.push(x.message));
+  await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
+  await page.locator(".ft-nav a", { hasText: "Privacy" }).click(); await page.waitForURL(/legal\/privacy$/);
+  await page.locator(".ft-nav a", { hasText: "Terms" }).click(); await page.waitForURL(/legal\/terms$/);
+  await page.goto(`${SITE}/terms`, { waitUntil: "networkidle" });
+  check(page.url() === `${SITE}/legal/terms`, "legal: the old address of the terms leads to the new one", page.url());
+  for (const path of ["/legal/terms", "/legal/privacy"]) {
+    await page.goto(`${SITE}${path}`, { waitUntil: "networkidle" });
+    const got = await page.evaluate(() => {
+      const main = document.querySelector("main.lg"), bad = [];
+      for (const e of main?.querySelectorAll("p,li,h1,h2,a") ?? []) { const b = e.getBoundingClientRect(); if (b.right > innerWidth + 1 || b.left < -1) bad.push(e.textContent.slice(0, 40)); }
+      return { heads: main?.querySelectorAll("h2").length ?? 0, text: main?.innerText ?? "", bad, wide: document.documentElement.scrollWidth - innerWidth, frame: !!document.querySelector(".st .hd") && !!document.querySelector(".st .ft"), ones: document.querySelectorAll("h1").length };
+    });
+    check(got.frame && got.ones === 1 && got.heads >= 8, `legal ${path}: drawn with its headings between Cortex's header and foot`, JSON.stringify({ ...got, text: "" }));
+    check(!/\]\(|\*\*|^#|\bdraft\b|\[/im.test(got.text), `legal ${path}: no marks or blanks left in the text`, got.text.slice(0, 300));
+    check(!got.bad.length && got.wide <= 0, `legal ${path}: nothing runs off the page`, `${got.bad} ${got.wide}`);
+    await page.screenshot({ path: `${OUT}/legal-top${path.replaceAll("/", "-")}-${SIZE}.png` });
+  }
+  await page.goto(`${SITE}/legal`, { waitUntil: "networkidle" });
+  check((await page.locator('main.lg a[href^="/legal/"]').count()) === 2, "legal: the list holds both pages");
+  for (const width of SIZE === "phone" ? [390, 360] : [VIEW.width]) {
+    await page.setViewportSize({ width, height: VIEW.height });
+    const cut = await page.evaluate(() => {
+      document.querySelector(".st .hd").classList.remove("folded"); // as it opens, before the name folds to CORTEX
+      const fold = document.querySelector(".hd .mark-fold").getBoundingClientRect(), tld = document.querySelector(".hd .mark-tld").getBoundingClientRect();
+      return Math.round(tld.right - fold.right);
+    });
+    check(cut <= 1, `the whole name fits in the header at ${width}`, `${cut} px cut off`);
+  }
+  await page.screenshot({ path: `${OUT}/header-${SIZE}.png`, clip: { x: 0, y: 0, width: page.viewportSize().width, height: 80 } });
+  check(!broken.length, "legal: no error in the pages", broken.join("; "));
   await ctx.close();
 });
 

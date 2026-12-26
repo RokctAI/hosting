@@ -84,7 +84,7 @@ class TestStudioIntakeForm(unittest.TestCase):
             addons, r"R\s?\d|\$\s?\d|usd|price", "no price on an add-on"
         )
         self.assertIn('name: "Website and brand bundle"', block)
-        self.assertIn("free lifetime hosting", block)
+        self.assertIn("two years of free hosting", block)
         for word in ("AI", "artificial", "Claude", "GPT", "automat"):
             self.assertNotRegex(block, r"\b" + word, word)
 

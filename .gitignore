@@ -153,6 +153,7 @@ next-env.d.ts
 /app/lib/i18n/sdk/telemetry.json
 /app/lib/session.ts
 /app/lib/site-metadata.ts
+/app/lib/stored-time.ts
 /app/link-workspace/page.tsx
 /app/llms.txt/route.ts
 /app/manager/layout.tsx
@@ -313,7 +314,6 @@ next-env.d.ts
 /components/custom/studio/studio-showcase.ts
 /components/custom/studio/studio-sketch.tsx
 /components/custom/studio/studio-status.tsx
-/components/custom/studio/studio-terms.tsx
 /components/custom/studio/studio-work.tsx
 /components/custom/studio/studio.css
 /components/custom/submit-button.tsx
@@ -322,8 +322,11 @@ next-env.d.ts
 /components/ui/date-range-picker.tsx
 /components/ui/loading-shapes.tsx
 /components/ui/skeleton.module.css
+/components/ui/stored-time.tsx
 /components/ui/toast.tsx
 /components/ui/use-toast.ts
+/data/legal/privacy.md
+/data/legal/terms.md
 /db/index.ts
 /db/migrate.ts
 /db/schema.ts

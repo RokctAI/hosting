@@ -49,6 +49,7 @@ import {
   STUDIO_PLAN_MISSING,
   studioPhotoWarning,
   studioPlanQuestions,
+  studioIsWebsite,
   studioOrderTerms,
   type StudioOrder,
 } from "./studio-order";
@@ -202,6 +203,7 @@ function p(text: string): string {
 
 /** Our team reads this when the thank-you email was held back (studioMayThank). */
 const NOT_THANKED = "No thank-you email went to this address: it had three in the last hour.";
+const FULL_TERMS = "These are the main points. The full terms and our privacy policy stand at the foot of our website.";
 const NOT_YOU = "Didn't order this? Somebody may have typed your address by mistake. Ignore this email: you owe us nothing.";
 
 /** Builds both emails for one checked order. With `thank` false the client's has no address, so it isn't sent. */
@@ -223,7 +225,8 @@ export function buildStudioOrderMails(
   const hello = studioMailName(order.name);
   const biz = oneLine(order.business);
   const service = oneLine(order.service);
-  const terms = studioOrderTerms(cfg.ordersEmail);
+  const website = studioIsWebsite(order.service);
+  const terms = studioOrderTerms(cfg.ordersEmail).filter((t) => website || !t.website);
   const values = stepValues === undefined ? studioStepValues() : studioStepValues(stepValues);
 
   // ---- The order, to the studio --------------------------------------------
@@ -275,11 +278,12 @@ export function buildStudioOrderMails(
     "",
     "WHAT HAPPENS NEXT",
     "We turn your answers into a one-page brief and send it back for you to confirm. Pay the full price (how to pay is below) before work starts.",
-    STUDIO_ORDER_PROMISE,
+    ...(website ? [STUDIO_ORDER_PROMISE] : []),
     "",
     ...(values ? ["WHAT EACH PHASE IS WORTH", ...valueLines, ""] : []),
     "THE TERMS",
     ...terms.map((t, i) => `${i + 1}. ${t.b}: ${t.t}`),
+    FULL_TERMS,
     "",
     "HOW TO PAY",
     ...payLines,
@@ -303,11 +307,12 @@ export function buildStudioOrderMails(
       `<p style="margin:12px 0 0">${esc(answers)}</p>` +
       h("What happens next") +
       p("We turn your answers into a one-page brief and send it back for you to confirm. Pay the full price (how to pay is below) before work starts.") +
-      `<p style="margin:0 0 12px;padding:14px 16px;border-left:3px solid ${ACC};background:#FAF9F6;font-weight:700">${esc(STUDIO_ORDER_PROMISE)}</p>` +
+      (website ? `<p style="margin:0 0 12px;padding:14px 16px;border-left:3px solid ${ACC};background:#FAF9F6;font-weight:700">${esc(STUDIO_ORDER_PROMISE)}</p>` : "") +
       // @studio-step-values-slot: printed only when every value is set in config.
       (values ? h("What each phase is worth") + `<ol style="margin:0 0 12px;padding-left:20px">${valueLines.map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : "") +
       h("The terms") +
       `<ol style="margin:0 0 12px;padding-left:20px">${terms.map((t) => `<li style="margin:0 0 8px"><b>${esc(t.b)}:</b> ${esc(t.t)}</li>`).join("")}</ol>` +
+      p(FULL_TERMS) +
       h("How to pay") +
       payLines.map((l) => p(l)).join("") +
       // 1.21.8 (Ray): the 24 hours start on payment; other banks reply with proof of payment.

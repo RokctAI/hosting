@@ -73,8 +73,8 @@ class TestStudioHostingCopy(unittest.TestCase):
 
     def test_single_condition_and_costs(self):
         cost = hosting_copy()[1]
-        self.assertIn("free for the life of your site, for the first 1,000 small business owners", cost)
-        self.assertIn("No monthly hosting fee.", cost)
+        self.assertIn("The first two years of hosting are free, for the first 1,000 small business owners", cost)
+        self.assertIn("at least 60 days before they end", cost)
         self.assertIn("The first year of your .co.za or .com domain is included.", cost)
         self.assertNotIn("never hold", cost)
         self.assertIn(

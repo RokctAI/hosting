@@ -351,7 +351,7 @@ export function StudioColourPicker({ error }: { error?: string }) {
                     ))}
                   </div>
                 ) : s.text ? (
-                  <small className="fine">{tx("We don&apos;t know that colour yet. Try a plain name or a hex code.")}</small>
+                  <small className="fine">{tx("We don't know that colour yet. Try a plain name or a hex code.")}</small>
                 ) : null}
               </div>
               {i >= 3 ? (
