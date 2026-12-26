@@ -1,14 +1,9 @@
 {
-  "version": "2026.52",
+  "version": "2026.52-b",
   "date": "2026-12-26",
-  "previous": "2026.50-c",
+  "previous": "2026.52",
   "changes": [
-    "Updated Juvo Platforms",
     "Updated Rokct",
-    "Updated Cortex",
-    "Updated Polaris",
-    "Updated South River",
-    "Updated Sticks",
     "Updated Supacharge"
   ],
   "notes": [],
@@ -66,12 +61,12 @@
     },
     {
       "repo": "RokctAI/RokctAI_frontend",
-      "hash": "6e6d4c22f667351e8452fc27fca7fa7a2e1ceb7c2c76d906e75d68716a269294",
-      "since": "2026.52",
+      "hash": "ef8e82254f67da05c958fbbe9a7a2c5e22be67f92baaab81da514918738e0d0c",
+      "since": "2026.52-b",
       "card": {
         "name": "Rokct",
         "kind": "AI business platform",
-        "tagline": "Everything is a chat away.",
+        "tagline": "One company. Many divisions.",
         "url": "https://rokct.ai",
         "repo": "RokctAI/RokctAI_frontend",
         "rank": 9,
@@ -83,8 +78,8 @@
         "logo_back": "rokct"
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__rokctai_frontend-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__rokctai_frontend-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52-b/rokctai__rokctai_frontend-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52-b/rokctai__rokctai_frontend-phone.webp"
       }
     },
     {
@@ -258,12 +253,12 @@
     },
     {
       "repo": "RokctAI/supacharge-web",
-      "hash": "27ca7bf1f9188ead435f9bdf21d04deac70659c8b654e280af34993b9d656ac2",
-      "since": "2026.52",
+      "hash": "b8e67fad856fe92f6327501e9d1e311cea404414171d02a3232044951da2176f",
+      "since": "2026.52-b",
       "card": {
         "name": "Supacharge",
         "kind": "Learning app",
-        "tagline": "A site that sends learners to the app store in one screen.",
+        "tagline": "One lesson. Two teaching styles.",
         "url": "https://supacharge.school",
         "repo": "RokctAI/supacharge-web",
         "rank": 9,
@@ -292,9 +287,9 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__supacharge-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52-b/rokctai__supacharge-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52-b/rokctai__supacharge-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52-b/rokctai__supacharge-web-phone.webp"
       }
     },
     {
