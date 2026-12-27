@@ -191,7 +191,7 @@ class TestPayStepV2(unittest.TestCase):
     def test_after_send_details_and_qr(self):
         route = read(os.path.join(SDK_ROOT, "templates", "app", "api", "studio", "order", "route.ts"))
         self.assertIn("const payInfo = await studioPayAfterSend(ref,", route)
-        self.assertIn("reply(200, { ok: true, ref, ack: sent.ack, pay: payInfo })", route)
+        self.assertIn("reply(200, { ok: true, ref, ack: sent.ok && sent.ack, pay: payInfo })", route)
         qr = read(os.path.join(STUDIO, "studio-pay-qr.ts"))
         self.assertIn('import QRCode from "qrcode";', qr)
         self.assertIn("account ? svg(studioBankQrText(", qr)  # no account, no bank QR

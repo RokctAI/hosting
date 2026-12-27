@@ -29,6 +29,7 @@ import { STUDIO_EMAIL, createStudioRateLimiter, studioMayThank } from "@/compone
 import { studioMailConfig, studioRequestHost } from "@/components/custom/studio/studio-order-config";
 import { buildStudioBriefMails } from "@/components/custom/studio/studio-order-mail";
 import { sendStudioOrderMails } from "@/components/custom/studio/studio-order-send";
+import { keepStudioEnquiry } from "@/components/custom/studio/studio-enquiry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,15 +69,23 @@ export async function POST(request: Request): Promise<Response> {
     const addons = (Array.isArray(body.addons) ? body.addons : []).filter((a): a is StudioAddonId => known.includes(a as StudioAddonId));
     const message = studioIntakeMessage(addons, body.logo === true);
 
+    const d = new Date();
+    const ref = `BR-${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+    // 1.35.0: kept in the studio's own business in Sticks first, so our email
+    // can say when it wasn't. Either of the two is enough for the visitor.
+    const kept = await keepStudioEnquiry({ ref, subject: `Brief ${ref}`, name, email, phone, text: message }, request);
+
     const cfg = studioMailConfig(undefined, studioRequestHost(request.headers));
     if (!cfg.configured) {
       console.warn("[studio-brief] SMTP is not configured; missing:", cfg.missing.join(", "));
+      if (kept === "yes") return reply(200, { ok: true, ref, ack: false });
       return reply(503, { ok: false, code: "not_configured", message: E.notConfigured });
     }
-    const d = new Date();
-    const ref = `BR-${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
-    const sent = await sendStudioOrderMails(cfg, buildStudioBriefMails({ name, email, phone, message }, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, studioMayThank(email)));
-    if (!sent.ok) return reply(502, { ok: false, code: "send_failed", message: E.failed });
+    const sent = await sendStudioOrderMails(cfg, buildStudioBriefMails({ name, email, phone, message }, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, studioMayThank(email), kept !== "no"));
+    if (!sent.ok) {
+      if (kept === "yes") return reply(200, { ok: true, ref, ack: false });
+      return reply(502, { ok: false, code: "send_failed", message: E.failed });
+    }
     return reply(200, { ok: true, ref, ack: sent.ack });
   } catch (err) {
     console.error("[studio-brief] unexpected failure:", err instanceof Error ? err.name : "unknown");

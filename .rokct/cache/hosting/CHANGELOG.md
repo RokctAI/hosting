@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.38.0
+
+* A brief and an order are also kept as an enquiry in the studio's own business
+  in Sticks (Ray 2026-12-23: "Cortex use it's sticks backend"): who it is from,
+  every answer, and which files came along. The emails stay as they are, and the
+  files go by email only. `STUDIO_BACKEND_URL` names the business's address;
+  without it nothing changes.
+* When that business doesn't answer, nothing is lost: the visitor's brief or
+  order goes out by email as before, and our team's email says that it may not
+  be in Sticks. When our mail is down and Sticks kept it, the visitor is no
+  longer told to try again, except for an order with files.
+
 ## 1.37.1
 
 * A shared link, a search result and llms.txt say what CORTEX makes, no longer

@@ -43,18 +43,30 @@ import { sendStudioPaidMails } from "@/components/custom/studio/studio-order-sen
 
 // 1.21.10 (Ray): a VALID, COMPLETE ITN sends two emails: "Card payment
 // received" to the orders inbox and "Payment received, work has started" to
-// the payer (Reply-To the orders inbox). A failed send never changes the 200
-// to PayFast; only the ref is logged. Repeat ITNs for the same pf_payment_id
-// are skipped in this process only (no database yet), so a restart or a
-// second server instance can still send twice.
-const studioPaidSent = new Set<string>();
+// the payer (Reply-To the orders inbox). Our inbox is the only place where a
+// payment is told, so while that email doesn't go, PayFast gets an error and
+// sends its message again later (agent queue item 638). The payer's goes only
+// after ours, so a message that is sent again never thanks them twice; one
+// that fails is logged by its ref alone. Repeat ITNs for the same
+// pf_payment_id are skipped in this process only (no database yet), so a
+// restart or a second server instance can still send twice.
+const studioPaidTold = new Map<string, Promise<boolean>>();
 
-async function studioSendPaid(request: Request, get: (k: string) => string, ref: string): Promise<void> {
+/** Whether our orders inbox has been told of this payment. */
+async function studioSendPaid(request: Request, get: (k: string) => string, ref: string): Promise<boolean> {
   const pfId = get("pf_payment_id").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
   const key = pfId || ref;
-  if (studioPaidSent.has(key)) return;
-  studioPaidSent.add(key);
-  if (studioPaidSent.size > 5000) studioPaidSent.delete(studioPaidSent.values().next().value as string);
+  const before = studioPaidTold.get(key);
+  if (before) return before; // told, or on its way: PayFast can send the same message twice at once
+  const telling = studioTellPaid(request, get, ref, pfId);
+  studioPaidTold.set(key, telling);
+  if (studioPaidTold.size > 5000) studioPaidTold.delete(studioPaidTold.keys().next().value as string);
+  const told = await telling;
+  if (!told) studioPaidTold.delete(key);
+  return told;
+}
+
+async function studioTellPaid(request: Request, get: (k: string) => string, ref: string, pfId: string): Promise<boolean> {
   try {
     const cfg = studioMailConfig(undefined, studioRequestHost(request.headers));
     const mails = buildStudioPaidMails(
@@ -63,8 +75,10 @@ async function studioSendPaid(request: Request, get: (k: string) => string, ref:
     );
     const sent = await sendStudioPaidMails(cfg, mails);
     if (!sent.order || !sent.ack) console.warn("[studio-payfast] payment email not sent", { ref, order: sent.order, ack: sent.ack });
+    return sent.order;
   } catch {
     console.warn("[studio-payfast] payment email not sent", { ref });
+    return false;
   }
 }
 
@@ -117,6 +131,6 @@ export async function POST(request: Request): Promise<Response> {
     return new Response("not validated", { status: 400 });
   }
   console.info("[studio-payfast] ITN", { ref, status, amount: get("amount_gross"), confirmed });
-  if (status === "COMPLETE") await studioSendPaid(request, get, ref);
+  if (status === "COMPLETE" && !(await studioSendPaid(request, get, ref))) return new Response("not handled yet", { status: 503 });
   return new Response("ok", { status: 200 });
 }
