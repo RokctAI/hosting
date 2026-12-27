@@ -122,33 +122,52 @@ export default { createTransport: () => ({
 """
 
 
+# The server that keeps an enquiry (studio-enquiry.ts): what it was asked, and what it answers next.
+GATEWAY = """
+export const asked: any[] = [];
+export const server = { answers: [] as any[] };
+export async function platformCall(cmd: string, payload: any, options: any) {
+  asked.push({ cmd, payload, options: { ...options, request: undefined, visitor: options.visitor && options.request.headers.get('x-forwarded-for') } });
+  const answer = server.answers.length ? server.answers.shift() : { saved: true };
+  if (answer === 'throws') throw new Error('away');
+  return answer;
+}
+"""
+
+
 def read(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
 
 
-@functools.cache
-def run_probe():
+def in_node(probe_text, **env):
+    """What the probe prints last, run beside the real routes and studio files with a made-up mail sender and server."""
     node = shutil.which("node")
     if not node:
         raise unittest.SkipTest("node not found")
     with tempfile.TemporaryDirectory() as tmp:
         files = {os.path.basename(p): read(p) for p in glob.glob(os.path.join(STUDIO, "studio-*.ts"))}
         files |= {f"{name}-route.ts": read(os.path.join(API, name, "route.ts")) for name in ("order", "brief", "pay")}
-        files |= {"nodemailer.ts": NODEMAILER, "qrcode.ts": "export default { toString: async () => '', toDataURL: async () => '' };\n"}
+        files |= {"nodemailer.ts": NODEMAILER, "qrcode.ts": "export default { toString: async () => '', toDataURL: async () => '' };\n",
+                  "platform-gateway.ts": GATEWAY}
         for name, body in files.items():
             body = re.sub(r'from "(?:\./|@/components/custom/studio/)(studio-[a-z-]+)";', r'from "./\1.ts";', body)
-            body = re.sub(r'from "(nodemailer|qrcode)";', r'from "./\1.ts";', body)
+            body = re.sub(r'from "(?:@/app/services/base/)?(nodemailer|qrcode|platform-gateway)";', r'from "./\1.ts";', body)
             with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                 f.write(body)
         probe = os.path.join(tmp, "probe.mts")
         with open(probe, "w", encoding="utf-8") as f:
-            f.write(PROBE)
+            f.write(probe_text)
         run = subprocess.run([node, "--experimental-strip-types", "--no-warnings", probe], capture_output=True, text=True,
-                             timeout=60, cwd=tmp, env=dict(os.environ, NAMES=json.dumps(NAMES)), check=False)
+                             timeout=60, cwd=tmp, env=dict(os.environ, **env), check=False)
     if run.returncode != 0:
         raise AssertionError(run.stderr)
     return json.loads(run.stdout.strip().splitlines()[-1])
+
+
+@functools.cache
+def run_probe():
+    return in_node(PROBE, NAMES=json.dumps(NAMES))
 
 
 class TestStrangersWords(unittest.TestCase):

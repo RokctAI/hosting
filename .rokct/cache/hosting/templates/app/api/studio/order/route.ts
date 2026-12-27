@@ -40,9 +40,10 @@ import {
   type StudioOrderUpload,
 } from "@/components/custom/studio/studio-order";
 import { studioMailConfig, studioRequestHost, studioRequestOrigin } from "@/components/custom/studio/studio-order-config";
-import { buildStudioOrderMails, type StudioMailAttachment } from "@/components/custom/studio/studio-order-mail";
+import { buildStudioOrderMails, studioOrderEnquiryText, type StudioMailAttachment } from "@/components/custom/studio/studio-order-mail";
 import { studioHasNameservers } from "@/components/custom/studio/studio-domain-dns";
 import { sendStudioOrderMails } from "@/components/custom/studio/studio-order-send";
+import { keepStudioEnquiry } from "@/components/custom/studio/studio-enquiry";
 import { STUDIO_ADDONS, studioOrderZar } from "@/components/custom/studio/studio-copy";
 import { studioPayAfterSend } from "@/components/custom/studio/studio-pay-qr";
 import { studioOrderRef, studioPayHref } from "@/components/custom/studio/studio-pay";
@@ -140,15 +141,22 @@ export async function POST(request: Request): Promise<Response> {
     const cardUrl = studioPayfastConfig().enabled
       ? studioPayHref(ref, o.service, STUDIO_ADDONS.filter((a) => o.flags[a.name]).map((a) => a.name), studioRequestOrigin(request.headers, new URL(request.url).origin), source === "startups" ? "/startups" : "/order")
       : null;
-    const mails = buildStudioOrderMails(o, attachments, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, undefined, { account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email));
+    // 1.35.0: kept in the studio's own business in Sticks first, so our email
+    // can say when it wasn't.
+    const kept = await keepStudioEnquiry(
+      { ref, subject: `Order ${ref}: ${o.service}`, name: o.name, email: o.email, phone: o.phone, text: studioOrderEnquiryText(o, source) },
+      request,
+    );
+    const mails = buildStudioOrderMails(o, attachments, { from: cfg.from, ordersEmail: cfg.ordersEmail }, ref, undefined, { account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email), kept !== "no");
     const sent = await sendStudioOrderMails(cfg, mails);
-    if (!sent.ok) {
+    // Kept in Sticks is enough, unless files came along: those go by email only.
+    if (!sent.ok && (kept !== "yes" || attachments.length > 0)) {
       return fail(502, "send_failed", STUDIO_ORDER_MESSAGES.sendFailed, {});
     }
     // 1.21.4: the Pay step's account number, PayShap, Capitec QR and QR
     // codes, only now that the order is sent.
     const payInfo = await studioPayAfterSend(ref, studioOrderZar(o.service, STUDIO_ADDONS.filter((a) => o.flags[a.name]).map((a) => a.name)), cardUrl);
-    return reply(200, { ok: true, ref, ack: sent.ack, pay: payInfo });
+    return reply(200, { ok: true, ref, ack: sent.ok && sent.ack, pay: payInfo });
   } catch (err) {
     console.error("[studio-order] unexpected failure:", err instanceof Error ? err.name : "unknown");
     return fail(500, "error", STUDIO_ORDER_MESSAGES.sendFailed);

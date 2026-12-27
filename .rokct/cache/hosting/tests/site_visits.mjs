@@ -29,7 +29,7 @@ import tls from "node:tls";
 const { chromium } = createRequire(process.env.TOOLS + "/package.json")("playwright");
 const { FOLDER, SIZE } = process.env, OUT = `${process.env.OUT}/build/render`, KEYS = `${process.env.OUT}/keys`;
 const VIEW = { phone: { width: 390, height: 844 }, computer: { width: 1440, height: 900 } }[SIZE];
-const HOST = "cortexagency.co", SITE = `http://${HOST}`, MAIL = 2525, APP = 3001, DOOR = 3002;
+const HOST = "cortexagency.co", SITE = `http://${HOST}`, MAIL = 2525, APP = 3001, DOOR = 3002, KEEPER = 3003;
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(KEYS, { recursive: true });
 
@@ -87,11 +87,23 @@ function letter(raw) {
 }
 net.createServer((s) => talk(s, false)).listen(MAIL);
 
+// ---- the server that keeps an enquiry, on the inside way the site has to it (core base visitor-call.ts) ----
+const kept = [], away = new Set();
+http.createServer((req, res) => {
+  const all = []; req.on("data", (d) => all.push(d)); req.on("end", () => {
+    const asked = JSON.parse(Buffer.concat(all).toString("utf8") || "{}"), sent = asked.payload ?? {};
+    const gone = away.has(sent.sender);
+    if (asked.cmd === "frappe.www.contact.send_message") kept.push({ ...sent, gone, host: req.headers.host, visitor: req.headers["x-forwarded-for"], signedIn: Boolean(req.headers.authorization || req.headers.cookie) });
+    res.writeHead(gone ? 503 : 200, { "content-type": "application/json" }); res.end(JSON.stringify(gone ? { error: "away" } : { message: { saved: true } }));
+  });
+}).listen(KEEPER);
+
 // ---- the site, and the door in front of it: Host and the visitor's address set, everything else passed on, as our nginx does ----
 const log = fs.openSync(`${process.env.OUT}/site.log`, "a");
 const app = spawn("node", ["node_modules/next/dist/bin/next", "start", "-p", String(APP)], { cwd: FOLDER, stdio: ["ignore", log, log], env: {
   ...process.env, NODE_ENV: "production", HOSTNAME: "0.0.0.0", AUTH_SECRET: "made-up-for-this-test", AUTH_TRUST_HOST: "true", AUTH_URL: `https://${HOST}`,
   SMTP_HOST: "localhost", SMTP_PORT: String(MAIL), SMTP_USER: "u", SMTP_PASS: "p", NODE_EXTRA_CA_CERTS: `${KEYS}/cert.pem`,
+  STUDIO_BACKEND_URL: "https://studio.made.example", ROKCT_INNER_ORIGIN: `http://127.0.0.1:${KEEPER}`, ROKCT_INNER_HOSTS: "studio.made.example",
   PAYFAST_MERCHANT_ID: "10000100", PAYFAST_MERCHANT_KEY: "made-up", PAYFAST_SANDBOX: "true", STUDIO_BANK_ACCOUNT: "1234567890" } });
 http.createServer((req, res) => {
   const headers = { ...req.headers, "x-forwarded-for": req.headers["x-test-visitor"] ?? "41.0.0.1", "x-forwarded-proto": "https" };
@@ -183,6 +195,33 @@ await part("another address", async () => {
   for (let i = 0; i < 5; i++) await (i % 2 ? order({ name: "Ann", business: "B", sells: "S", email: "many@made.example" }) : ask("/api/studio/brief", { body: JSON.stringify({ name: "Ann", email: "MANY+x@made.example" }) }));
   check(ours().length - before === 5, "several orders: our team gets them all", ours().length - before);
   check(inbox.filter((m) => /^many/i.test(m.to)).length === 3, "several orders: the thank-yous are as agreed", inbox.filter((m) => /^many/i.test(m.to)).length);
+});
+
+// ---- the enquiry beside the emails ----------------------------------------------
+await part("enquiries", async () => {
+  const one = kept.find((k) => k.sender === "thandi@made.example");
+  check(one?.host === "studio.made.example" && one.visitor === "41.0.0.1" && !one.signedIn, "enquiries: sent as the visitor", JSON.stringify(one));
+  check(one?.full_name === "Thandi Mokoena" && one.phone === "082 000 0000" && ["Thandi's Bakes", "Wedding cakes", "Musina", "Do you deliver?"].every((w) => one.message.includes(w)), "enquiries: an order is whole", JSON.stringify(one));
+  check(ours()[0]?.text.includes(one?.reference), "enquiries: the same number as the email", one?.reference);
+  check(new Set(kept.map((k) => k.reference)).size === kept.length && kept.length === ours().length, "enquiries: one for each email", `${kept.length} ${ours().length}`);
+  check(!inbox.some((m) => /Sticks/.test(m.text + m.html)), "enquiries: the emails are as before");
+  away.add("away@made.example");
+  // In the browser: a visitor's brief while the server is away.
+  const ctx = await browser.newContext({ viewport: VIEW, locale: "en-ZA", colorScheme: "light", reducedMotion: "reduce" });
+  await ctx.route((u) => u.hostname !== HOST, (r) => r.abort());
+  const page = await ctx.newPage(); page.setDefaultTimeout(15000);
+  await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
+  const form = page.locator("form").filter({ has: page.locator("input[name=email]") }).first();
+  await form.locator("input[name=name]").fill("Ann"); await form.locator("input[name=email]").fill("away@made.example");
+  await form.locator("button[type=submit]").click();
+  await page.getByText("Sent. Thank you").first().waitFor();
+  check(true, "enquiries: server away, the visitor sees that it was sent");
+  const told = ours().at(-1);
+  check(told?.replyTo.includes("away@") && /may not be in Sticks/.test(told.text), "enquiries: server away, our team is told", told?.text);
+  check(theirs("away@").length === 1 && !/Sticks/.test(theirs("away@")[0].text), "enquiries: server away, the thank-you is as agreed", theirs("away@")[0]?.text);
+  const tries = kept.filter((k) => k.sender === "away@made.example");
+  check(tries.length === 2 && tries[0].reference === tries[1].reference, "enquiries: server away, two tries with one number", tries.length);
+  await ctx.close();
 });
 
 // ---- the site's own address ----------------------------------------------------

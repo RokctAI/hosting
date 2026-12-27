@@ -206,6 +206,20 @@ const NOT_THANKED = "No thank-you email went to this address: it had three in th
 const FULL_TERMS = "These are the main points. The full terms and our privacy policy stand at the foot of our website.";
 const NOT_YOU = "Didn't order this? Somebody may have typed your address by mistake. Ignore this email: you owe us nothing.";
 
+/** 1.35.0: our team reads this when the studio has a business in Sticks and that did not keep the enquiry. */
+export function studioNotKept(ref: string): string {
+  return `This one may not be in Sticks. Look there for ${ref}, and add it by hand if it is missing.`;
+}
+
+/** One order as the text of its enquiry: every answer, and where its files are. */
+export function studioOrderEnquiryText(order: StudioOrder, source: "order" | "startups"): string {
+  return [
+    ...studioOrderRows(order).map(([k, v]) => `${k}: ${v}`),
+    ...(order.files.length ? ["The files are attached to the order email."] : []),
+    source === "startups" ? "Placed on: /startups" : "Placed on: /order",
+  ].join("\n");
+}
+
 /** Builds both emails for one checked order. With `thank` false the client's has no address, so it isn't sent. */
 export function buildStudioOrderMails(
   order: StudioOrder,
@@ -218,6 +232,8 @@ export function buildStudioOrderMails(
   /** The page the order was placed on, so the studio can see which deal page converts. */
   source: "order" | "startups" = "order",
   thank = true,
+  /** False when the studio's business in Sticks did not keep it: our team's email says so. */
+  kept = true,
 ): StudioOrderMails {
   const rows = studioOrderRows(order);
   const sourceLine = source === "startups" ? "Placed on: /startups (startups and SMMEs page)" : "Placed on: /order";
@@ -239,6 +255,7 @@ export function buildStudioOrderMails(
     `Reply to this email to reach ${who} at ${order.email}.`,
     sourceLine,
     ...(thank ? [] : [NOT_THANKED]),
+    ...(kept ? [] : [studioNotKept(ref)]),
   ].join("\n");
   const orderHtml = htmlShell(
     orderSubject,
@@ -247,7 +264,8 @@ export function buildStudioOrderMails(
       htmlTable(rows) +
       `<p style="margin:18px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">Reply to this email to reach ${esc(who)} at ${esc(order.email)}. ${attachments.length} file(s) attached.</p>` +
         `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(sourceLine)}</p>` +
-        (thank ? "" : `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(NOT_THANKED)}</p>`),
+        (thank ? "" : `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(NOT_THANKED)}</p>`) +
+        (kept ? "" : `<p style="margin:6px 0 0;font:14px/1.5 Arial,sans-serif;color:${MUTED}">${esc(studioNotKept(ref))}</p>`),
   );
 
   // 1.20.7: both payment options, with the order reference as the payment
@@ -356,7 +374,7 @@ export interface StudioBrief {
   message: string;
 }
 
-export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; ordersEmail: string }, ref: string, thank = true): StudioOrderMails {
+export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; ordersEmail: string }, ref: string, thank = true, kept = true): StudioOrderMails {
   const who = oneLine(brief.name);
   const name = studioMailName(brief.name);
   const hi = name ? `Hi ${name},` : "Hi,";
@@ -373,8 +391,8 @@ export function buildStudioBriefMails(brief: StudioBrief, cfg: { from: string; o
     to: cfg.ordersEmail,
     replyTo: oneLine(brief.email),
     subject,
-    text: [`New CORTEX brief ${ref}`, "", ...rows.map(([k, v]) => `${k}:\n  ${v.replace(/\n/g, "\n  ")}`), ...(thank ? [] : ["", NOT_THANKED])].join("\n"),
-    html: htmlShell(subject, h(`New brief · ${ref}`) + htmlTable(rows) + (thank ? "" : p(NOT_THANKED))),
+    text: [`New CORTEX brief ${ref}`, "", ...rows.map(([k, v]) => `${k}:\n  ${v.replace(/\n/g, "\n  ")}`), ...(thank ? [] : ["", NOT_THANKED]), ...(kept ? [] : ["", studioNotKept(ref)])].join("\n"),
+    html: htmlShell(subject, h(`New brief · ${ref}`) + htmlTable(rows) + (thank ? "" : p(NOT_THANKED)) + (kept ? "" : p(studioNotKept(ref)))),
     attachments: [],
   };
   const ackSubject = `Thank you, we have your brief (${ref}) · CORTEX`;

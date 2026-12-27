@@ -92,8 +92,9 @@ export async function sendStudioOrderMails(cfg: StudioMailConfig, mails: StudioO
   return { ok: true, ack };
 }
 
-// 1.21.10: the two card-payment emails. Each is sent on its own (one failing
-// does not stop the other); the result says which went. Never throws.
+// 1.21.10: the two card-payment emails. Ours goes first, and the payer's only
+// after it: without ours, PayFast sends its message again (agent queue item
+// 638). The result says which went. Never throws.
 export async function sendStudioPaidMails(cfg: StudioMailConfig, mails: StudioOrderMails): Promise<{ order: boolean; ack: boolean; code?: string }> {
   if (!cfg.configured) return { order: false, ack: false, code: "NOT_CONFIGURED" };
   let transport: ReturnType<typeof nodemailer.createTransport>;
@@ -113,17 +114,15 @@ export async function sendStudioPaidMails(cfg: StudioMailConfig, mails: StudioOr
   } catch (err) {
     return { order: false, ack: false, code: errorCode(err) };
   }
-  const out: { order: boolean; ack: boolean; code?: string } = { order: true, ack: true };
+  const out: { order: boolean; ack: boolean; code?: string } = { order: false, ack: false };
   for (const k of ["order", "ack"] as const) {
-    if (!mails[k].to) {
-      out[k] = false;
-      continue;
-    }
+    if (!mails[k].to) break;
     try {
       await transport.sendMail(toMessage(mails[k]));
+      out[k] = true;
     } catch (err) {
-      out[k] = false;
       out.code = errorCode(err);
+      break;
     }
   }
   transport.close();

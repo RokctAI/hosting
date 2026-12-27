@@ -153,7 +153,7 @@ class TestOrderSource(unittest.TestCase):
         route = code_of(ORDER_ROUTE)
         self.assertIn('const source = fields.source === "startups" ? "startups" : "order";', route)
         self.assertIn('source === "startups" ? "/startups" : "/order"', route)
-        self.assertIn("{ account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email));", route)
+        self.assertIn("{ account: studioBankAccount(), cardUrl }, source, studioMayThank(o.email), kept !== \"no\");", route)
 
     def test_email_states_the_page(self):
         mail = code_of(MAIL)
