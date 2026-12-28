@@ -8,5 +8,10 @@ import { Toaster } from "sonner";
 
 export function SiteToaster() {
   const { resolvedTheme } = useTheme();
-  return <Toaster position="top-center" theme={resolvedTheme === "light" ? "light" : "dark"} />;
+  return (
+    <Toaster
+      position="top-center"
+      theme={resolvedTheme === "light" ? "light" : "dark"}
+    />
+  );
 }

@@ -2,11 +2,7 @@
   "version": "2026.53",
   "date": "2026-12-28",
   "previous": "2026.52-b",
-  "changes": [
-    "Updated Cortex",
-    "Updated Polaris",
-    "Updated Sticks"
-  ],
+  "changes": ["Updated Cortex", "Updated Polaris", "Updated Sticks"],
   "notes": [],
   "items": [
     {
