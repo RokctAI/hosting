@@ -157,11 +157,11 @@ class TestCorporateNextjs(unittest.TestCase):
         self.assertIn("sdk_name = 'corporate_sdk'", read(INSTALL_PY))
         self.assertTrue(read(INSTALL_PY).startswith("# " + LICENSE_HEAD))
         # Same shape as the sibling halves: one flat installs list, no
-        # app_type persona blocks, no home_sdk claim of its own (1.4.0: the
+        # app_type persona block but usesticks.com's own (1.8.3, below), no home_sdk claim of its own (1.4.0: the
         # "home" block applies only where a shell flags corporate_sdk home).
         for key in ("installs", "dependencies", "devDependencies", "integrations", "requires", "_comment"):
             self.assertIn(key, self.manifest)
-        self.assertNotIn("app_type", self.manifest)
+        self.assertEqual(list(self.manifest.get("app_type", {})), ["sticks"])
         self.assertNotIn("home_sdk", self.manifest)
         self.assertEqual(self.manifest["integrations"], [])
         self.assertEqual(self.manifest["dependencies"], {})
@@ -433,7 +433,7 @@ class TestCorporateNextjs(unittest.TestCase):
         self.assertIn('import type { LoadedSection } from "@/components/custom/landing/landing-page";', src)
         self.assertIn('import { LANDING_CONFIG } from "@/components/custom/landing/landing-config";', src)
         for prop in ("id={domId}", "signupUrl={LANDING_CONFIG.signupUrl}", "loginUrl={LANDING_CONFIG.loginUrl}",
-                     "session={session}", "plans={[]}", "nav={[]}", "dataMode={dataMode}"):
+                     "session={visitor}", "plans={[]}", "nav={[]}", "dataMode={dataMode}"):
             self.assertIn(prop, src, prop)
         self.assertIn("if (sections.length === 0) return null;", src)
 
@@ -1042,6 +1042,26 @@ class TestHeroBottleAsks(unittest.TestCase):
         handle = art.split("const handle=")[1].split("const runs=")[0]
         self.assertNotIn("${ht-3}", handle)
         self.assertNotIn("${ht-6}", handle)
+
+
+class TestSticksBlock(unittest.TestCase):
+    """1.8.3: usesticks.com takes the legal pages and nothing else."""
+
+    def setUp(self):
+        self.block = load_manifest()["app_type"]["sticks"]
+
+    def test_only_the_legal_pages(self):
+        self.assertIs(self.block["common"], False)
+        self.assertEqual([i["to"] for i in self.block["installs"] if i["to"].startswith("app/") and "/actions/" not in i["to"]], ["app/legal"])
+
+    def test_every_file_is_there(self):
+        for item in self.block["installs"]:
+            self.assertTrue(os.path.exists(os.path.join(SDK_ROOT, item["from"])), item["from"])
+
+    def test_the_frame_is_the_sites_own(self):
+        frame = "components/custom/legal/legal-frame.tsx"
+        self.assertNotIn(frame, [i["to"] for i in self.block["installs"]])
+        self.assertIn(frame, self.block["requires"])
 
 
 if __name__ == "__main__":

@@ -59,6 +59,10 @@ next-env.d.ts
 /app/(auth)/forgot-password/forgot-password-view.tsx
 /app/(auth)/forgot-password/page.tsx
 /app/(auth)/forgot-password/use-password-reset.ts
+/app/(auth)/invite.ts
+/app/(auth)/join/join-view.tsx
+/app/(auth)/join/page.tsx
+/app/(auth)/join/use-join.ts
 /app/(auth)/login/brand-heading.ts
 /app/(auth)/login/login-view.tsx
 /app/(auth)/login/page.tsx
@@ -183,6 +187,8 @@ next-env.d.ts
 /app/services/control/rpanel/ftp/ftp.ts
 /app/services/control/rpanel/logs/logs.ts
 /app/services/control/rpanel/websites/websites.ts
+/app/site-chat/head/\[key\]/route.ts
+/app/site-chat/route.ts
 /app/site-shots/\[file\]/route.ts
 /app/startups/page.tsx
 /app/status/page.tsx
@@ -193,6 +199,7 @@ next-env.d.ts
 /app/team/page.tsx
 /app/terms/page.tsx
 /app/twitter-image.tsx
+/app/website-chat.json/route.ts
 /app/work/page.tsx
 /components/admin/GenericReport.tsx
 /components/custom/app-sidebar.tsx
@@ -247,6 +254,9 @@ next-env.d.ts
 /components/custom/landing/page-sections.ts
 /components/custom/landing/plans-query.ts
 /components/custom/landing/platform-glyphs.tsx
+/components/custom/landing/site-chat-desk.ts
+/components/custom/landing/site-chat-heads.ts
+/components/custom/landing/site-chat.ts
 /components/custom/landing/site-credit.ts
 /components/custom/landing/site-frame.ts
 /components/custom/landing/site-metadata.ts
@@ -273,6 +283,9 @@ next-env.d.ts
 /components/custom/rpanel/status-badge.tsx
 /components/custom/session-provider.tsx
 /components/custom/site-back-to-top.ts
+/components/custom/site-chat.client.tsx
+/components/custom/site-chat.css
+/components/custom/site-chat.tsx
 /components/custom/site-credit.tsx
 /components/custom/site-frame.tsx
 /components/custom/site-shell.tsx

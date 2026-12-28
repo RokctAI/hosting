@@ -1,6 +1,6 @@
 {
   "name": "corporate_sdk",
-  "version": "1.8.2",
+  "version": "1.8.4",
   "installs": [
     {
       "from": "templates/app/legal",
@@ -114,6 +114,54 @@
     "lib/site-data/generated.ts": "installed by base_sdk >= 1.53.0",
     "lib/site-data/site-theme.ts": "installed by base_sdk >= 1.53.0",
     "app/lib/i18n/phrases.ts": "installed by base_sdk >= 1.66.0: tx(), the phrase translation every page here draws its words through (1.8.0)."
+  },
+  "app_type": {
+    "sticks": {
+      "_comment": "usesticks.com (RokctAI/sticks-web), 1.8.3: only the legal pages, /legal and /legal/<id>, with the site's own texts from its data/legal/ (Ray 2026-12-26: \"Give sticks legal docs too\"). \"common\": false leaves the other company pages out (The-Rokct-Protocol sticks_web.json, \"waiting\"). legal-frame.tsx isn't installed here: agent_sdk's Sticks block, the site's home, brings its own at the same place, with the site's header and foot. Needs agent_sdk's web part from the same day.",
+      "common": false,
+      "installs": [
+        {
+          "from": "templates/app/legal",
+          "to": "app/legal"
+        },
+        {
+          "from": "templates/app/actions/corporate/legal.ts",
+          "to": "app/actions/corporate/legal.ts"
+        },
+        {
+          "from": "templates/components/custom/legal/legal-doc.tsx",
+          "to": "components/custom/legal/legal-doc.tsx"
+        },
+        {
+          "from": "templates/components/custom/legal/load-legal-doc.ts",
+          "to": "components/custom/legal/load-legal-doc.ts"
+        },
+        {
+          "from": "templates/components/custom/company/markdown-parser.ts",
+          "to": "components/custom/company/markdown-parser.ts"
+        },
+        {
+          "from": "templates/components/custom/company/markdown.tsx",
+          "to": "components/custom/company/markdown.tsx"
+        }
+      ],
+      "requires": [
+        "app/actions/base/legal.ts",
+        "app/lib/i18n/phrases.ts",
+        "app/lib/site-metadata.ts",
+        "app/services/base/platform-gateway.ts",
+        "app/services/base/session.ts",
+        "components/custom/email-text.tsx",
+        "components/custom/hidden-email.client.tsx",
+        "components/custom/landing/hidden-email.ts",
+        "components/custom/landing/legal-links.ts",
+        "components/custom/landing/site-frame.ts",
+        "components/custom/legal/legal-frame.tsx",
+        "components/custom/site-frame.tsx",
+        "lib/site-data/kinds.ts",
+        "lib/site-data/read-site-data.ts"
+      ]
+    }
   },
   "home": {
     "installs": [
