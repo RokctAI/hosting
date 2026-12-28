@@ -2,10 +2,7 @@
   "version": "2026.52-b",
   "date": "2026-12-26",
   "previous": "2026.52",
-  "changes": [
-    "Updated Rokct",
-    "Updated Supacharge"
-  ],
+  "changes": ["Updated Rokct", "Updated Supacharge"],
   "notes": [],
   "items": [
     {
