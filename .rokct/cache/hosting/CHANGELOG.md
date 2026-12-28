@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.39.0
+
+* usesticks.com: My websites, over `api.hosting.sites.*` (agent queue items 896; Ray 2026-12-27: "Yes"). Needs agent_sdk's Next.js half 1.52.0. Built by Claude Duet.
+
 ## 1.38.0
 
 * A brief and an order are also kept as an enquiry in the studio's own business

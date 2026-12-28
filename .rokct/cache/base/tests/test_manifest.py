@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDK_ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
@@ -805,7 +806,7 @@ class TestManifest(unittest.TestCase):
         self.assertIn("<SiteTheme />", entry)
         self.assertIn(
             "<ThemeProviderClient {...props}>\n        <BackToTopProvider value={backToTop}>\n"
-            "          {children}\n          <BackToTop scope=\"root\" />\n        </BackToTopProvider>\n"
+            "          {children}\n          <BackToTop scope=\"root\" />\n          <SiteChat />\n        </BackToTopProvider>\n"
             "      </ThemeProviderClient>",
             entry,
         )
@@ -856,8 +857,13 @@ class TestManifest(unittest.TestCase):
             'from "@/components/custom/site-back-to-top"': 'from "./site-back-to-top"',
             'from "@/components/custom/landing/back-to-top-style"': 'from "./back-to-top-style"',
             'from "@/components/custom/landing/site-metadata"': 'from "./site-metadata"',
+            'from "@/components/custom/site-chat"': 'from "./site-chat"',
+            'from "@/components/custom/site-chat.client"': 'from "./site-chat.client"',
+            'from "@/components/custom/landing/site-chat"': 'from "./site-chat-rules"',
         }
         staged = {
+            "site-chat.tsx": os.path.join(SDK_ROOT, "templates", "components", "custom", "site-chat.tsx"),
+            "site-chat-rules.ts": os.path.join(LANDING, "site-chat.ts"),
             "site-back-to-top.ts": SITE_BACK_TO_TOP,
             "back-to-top-style.ts": BACK_TO_TOP_STYLE_REGISTRY,
             "site-metadata.ts": os.path.join(LANDING, "site-metadata.ts"),
@@ -881,6 +887,9 @@ class TestManifest(unittest.TestCase):
                     text = text.replace(old, new)
                 with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                     f.write(text)
+            # The chat's page half has a stage of its own (test_site_chat.py).
+            with open(os.path.join(tmp, "site-chat.client.tsx"), "w", encoding="utf-8") as f:
+                f.write("export function SiteChatClient(_: Record<string, unknown>) { return null; }\n")
             with open(os.path.join(tmp, "stubs.d.ts"), "w", encoding="utf-8") as f:
                 f.write(TSC_THEME_STAGE_STUBS)
             config = dict(TSC_THEME_STAGE_CONFIG, include=["*.tsx", "*.ts", "*.d.ts"])
@@ -1208,9 +1217,9 @@ class TestManifest(unittest.TestCase):
                      "loginUrl={LANDING_CONFIG.loginUrl}", "signupUrl={LANDING_CONFIG.signupUrl}",
                      "session={session}", "dataMode={dataMode}"):
             self.assertIn(prop, wrapper, prop)
-        self.assertIn("<FrameSections sections={layout.before} session={session} dataMode={dataMode} />", wrapper)
+        self.assertIn("<FrameSections sections={layout.before} session={visitor} dataMode={dataMode} />", wrapper)
         self.assertIn('<main className="flex-1">{children}</main>', wrapper)
-        self.assertIn("<FrameSections sections={layout.after} session={session} dataMode={dataMode} />", wrapper)
+        self.assertIn("<FrameSections sections={layout.after} session={visitor} dataMode={dataMode} />", wrapper)
         self.assertIn("<BackToTop />", wrapper)
         for prop in ("id={domId}", "plans={[]}", "nav={[]}"):
             self.assertIn(prop, wrapper, prop)
@@ -1872,6 +1881,8 @@ class TestRegistryMarkers(unittest.TestCase):
         "raw.githubusercontent.com",
         # 1.65.0: where the maker's name in the site credit links (Ray 2026-11-21), a link and no asset.
         "cortexagency.co",
+        # 1.89.0: the name of the SVG language in an xmlns, not an address: nothing is ever loaded from it.
+        "www.w3.org",
     }
 
     def test_no_base_default_references_a_third_party_cdn(self):
@@ -4315,6 +4326,29 @@ class TestSiteShotsFetch(unittest.TestCase):
         run = self.fetch("Acme/young")
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertFalse(os.path.exists(self.out))
+
+    def test_no_tidying_in_the_background_and_no_stop_when_the_folder_stays(self):
+        """28 December 2026: a build of usesticks.com stopped after its pictures were ready. git still wrote in the temporary
+        clone while the script took it away."""
+        self.repo("shop")
+        real, tools = shutil.which("git"), os.path.join(self.host, "tools")
+        os.makedirs(tools)
+        with open(os.path.join(tools, "git"), "w", encoding="utf-8") as f:
+            f.write(f'#!/bin/sh\necho "$@" >> "{self.host}/asked"\nexec "{real}" "$@"\n')
+        os.chmod(os.path.join(tools, "git"), 0o755)
+        # A removal that fails as it did there, for the temporary clone only.
+        with open(os.path.join(self.host, "stuck.mjs"), "w", encoding="utf-8") as f:
+            f.write('import fs from "node:fs/promises"; import { syncBuiltinESMExports } from "node:module";\n'
+                    'const rm = fs.rm; fs.rm = async (at, how) => { if (/site-shots-[^/]+$/.test(at)) throw Object.assign('
+                    'new Error("ENOTEMPTY: directory not empty"), { code: "ENOTEMPTY" }); return rm(at, how); }; syncBuiltinESMExports();\n')
+        with unittest.mock.patch.dict(os.environ, {"PATH": tools + os.pathsep + os.environ["PATH"], "TMPDIR": self.host,
+                                                   "NODE_OPTIONS": "--import " + os.path.join(self.host, "stuck.mjs")}):
+            run = self.fetch("Acme/shop")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("is left behind", run.stderr)
+        self.assertEqual(len(os.listdir(self.out)), 7)
+        asked = read(os.path.join(self.host, "asked")).splitlines()
+        self.assertTrue(asked and all("maintenance.auto=false" in line and "gc.auto=0" in line for line in asked), asked)
 
     def test_an_unreadable_repo_or_no_name_stops_the_build(self):
         for repo in (["Acme/gone"], []):
