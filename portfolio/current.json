@@ -1,10 +1,11 @@
 {
-  "version": "2026.52-b",
-  "date": "2026-12-26",
-  "previous": "2026.52",
+  "version": "2026.53",
+  "date": "2026-12-28",
+  "previous": "2026.52-b",
   "changes": [
-    "Updated Rokct",
-    "Updated Supacharge"
+    "Updated Cortex",
+    "Updated Polaris",
+    "Updated Sticks"
   ],
   "notes": [],
   "items": [
@@ -84,8 +85,8 @@
     },
     {
       "repo": "RokctAI/hosting",
-      "hash": "3c9d47d633efe01accbf043e4db9839f2a8662cedfabf88c6edb3c5ff4ec2dc3",
-      "since": "2026.52",
+      "hash": "2189afde71978734f16835ae258210fd0e3de2779e965aecdc11f1ff79db3f84",
+      "since": "2026.53",
       "card": {
         "name": "Cortex",
         "kind": "Our own work",
@@ -106,8 +107,8 @@
         ]
       },
       "pictures": {
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__hosting-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__hosting-phone.webp"
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__hosting-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__hosting-phone.webp"
       }
     },
     {
@@ -140,8 +141,8 @@
     },
     {
       "repo": "RokctAI/polaris-web",
-      "hash": "30a732b2cc37928835ffdf748905dcea5be5333a62deb5b64334d3f862ae1e5c",
-      "since": "2026.52",
+      "hash": "6bb9f8c740e412a01fb30e1303a016a5855fc5d4f8327ca6049590349a37fabc",
+      "since": "2026.53",
       "card": {
         "name": "Polaris",
         "kind": "Lender",
@@ -170,9 +171,9 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-desktop.webp",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__polaris-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__polaris-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__polaris-web-desktop.webp",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__polaris-web-phone.webp"
       }
     },
     {
@@ -205,8 +206,8 @@
     },
     {
       "repo": "RokctAI/sticks-web",
-      "hash": "024eb2ee11a19c04455c14356f15d349054570c32ee27429dd75c6622aac5b5c",
-      "since": "2026.52",
+      "hash": "43c16b7f6f094ac9f7dea57fa8d5c1c1a7fd291ba8e89162990bef8dfd4a6846",
+      "since": "2026.53",
       "card": {
         "name": "Sticks",
         "kind": "AI employees",
@@ -243,12 +244,12 @@
         ]
       },
       "pictures": {
-        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-app-0.png",
-        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-desktop.webp",
-        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-0.png",
-        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-1.png",
-        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-feat-1-2.png",
-        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.52/rokctai__sticks-web-phone.webp"
+        "app-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-app-0.png",
+        "desktop": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-desktop.webp",
+        "feat-1-0": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-feat-1-0.png",
+        "feat-1-1": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-feat-1-1.png",
+        "feat-1-2": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-feat-1-2.png",
+        "phone": "https://raw.githubusercontent.com/RokctAI/hosting/portfolio-assets/2026.53/rokctai__sticks-web-phone.webp"
       }
     },
     {
